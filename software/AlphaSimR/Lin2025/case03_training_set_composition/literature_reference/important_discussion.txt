@@ -1,0 +1,11 @@
+The raw-mean optimum is MIX for early F2 parent selection and F5 training for late F5 parent selection.
+
+[early_parent_selection_f2] Early parent selection at F2
+Status: RAW_MEAN_WINNER_PAIRWISE_SIGNIFICANCE_UNREPORTED
+MIX has the largest displayed mean, narrowly above F2; F5 performs substantially worse.
+Caveat: The publication does not report a separate pairwise test for MIX versus F2, so MIX is the raw-mean winner rather than a claimed significant winner.
+
+[late_parent_selection_f5] Late parent selection at F5
+Status: REPORTED_EXACT_SINGLE_WINNER
+F5-derived training has the largest terminal mean in the late-selection scenario.
+Caveat: The ranking follows the terminal means reported for the matched late-selection pathways.

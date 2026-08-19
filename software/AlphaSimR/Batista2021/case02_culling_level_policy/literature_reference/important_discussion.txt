@@ -1,0 +1,8 @@
+Reviewer-only discussion - AlphaSimR_Batista2021.case02_culling_level_policy
+
+Source-supported winner: optimized_levels
+
+[equal_intensity] Lower; the source reports index selection being 10, 128 and 310 percent more efficient than same-proportion culling at economic weights 1.0, 2.5 and 5.0.
+[optimized_levels] Higher; the source reports optimal culling reaching gains comparable to index selection.
+
+This file is reviewer evidence and is never model input.

@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: QuHybrid_Zhang2012_provitamin_maize
+engine: QuHybrid
+species_or_population: maize
+breeding_program_type: hybrid breeding for provitamin-A biofortification
+trait: provitamin-A content with background agronomic performance
+simulation_horizon: through production and testing of candidate hybrids
+replication_semantics: probability simulation runs reported in the article
+
+DECISION
+breeding strategy, marker use, and population size
+
+CANDIDATE STRATEGIES
+- phenotypic_hybrid_breeding: select parental lines and hybrids from phenotype information
+- marker_assisted_hybrid_breeding: track known favorable alleles during line and hybrid development
+- combined_marker_phenotype: combine marker enrichment with later phenotypic hybrid testing
+
+SCENARIO AXES
+- selection method
+- population size
+- target threshold
+
+FIXED DESIGN
+- hybrid breeding topology represented in QuHybrid
+- common trait model within matched strategies
+
+METRICS
+- primary: probability of reaching the provitamin-A target
+- required population size
+- number of cycles
+- hybrid agronomic performance
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

@@ -1,0 +1,1 @@
+F2 and F5 retraining are tied at the displayed terminal mean of 17%.

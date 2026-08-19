@@ -1,0 +1,14 @@
+{
+  "schema_version": "AI4B-more-real-cases-v2.0",
+  "case_id": "DeltaGen_Jahufer2018_ryegrass_strategy",
+  "engine_group": "DeltaGen",
+  "simulation_engine": "DeltaGen",
+  "source_kind": "peer-reviewed publication or primary scientific proceedings record",
+  "source_url": "https://doi.org/10.2135/cropsci2017.07.0456",
+  "doi": "10.2135/cropsci2017.07.0456",
+  "curation_date": "2026-07-27",
+  "model_input_answer_withheld": true,
+  "source_bundle_status": "LINK_ONLY_VERIFIED",
+  "result_extraction_status": "NOT_TRANSCRIBED",
+  "candidate_count": 3
+}

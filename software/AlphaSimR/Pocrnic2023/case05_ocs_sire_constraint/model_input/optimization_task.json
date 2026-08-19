@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Pocrnic2023.case05_ocs_sire_constraint",
+  "objective": "At a 45-degree gain-versus-coancestry target, does constraining GOCS to 120 sires or allowing UGOCS to choose 20–200 sires maximize conversion efficiency over the 20-year evaluation?",
+  "decision_variable": "ocs_sire_count_constraint",
+  "decision_variable_definition": {
+    "id": "ocs_sire_count_constraint",
+    "type": "categorical",
+    "unit": "constraint policy",
+    "description": "Fixed 120-sire constraint or endogenous sire-count optimization within the publication's feasible interval."
+  },
+  "primary_metric": "conversion_efficiency; slope of achieved genetic gain regressed on lost genic standard deviation, averaged across replicates; selection candidates over the 20-year evaluation trajectory; regression over evaluation years 11 through 30",
+  "primary_metric_definition": {
+    "id": "conversion_efficiency",
+    "statistic": "slope of achieved genetic gain regressed on lost genic standard deviation, averaged across replicates",
+    "population": "selection candidates over the 20-year evaluation trajectory",
+    "measurement_time": "regression over evaluation years 11 through 30",
+    "direction": "maximize",
+    "unit": "genetic-gain units per unit genic-SD loss"
+  },
+  "secondary_metrics": [
+    "terminal genetic gain",
+    "terminal genic standard deviation",
+    "realized mean sire count",
+    "rate of inbreeding"
+  ],
+  "trait": "three-trait commercial layer selection index",
+  "species": "laying hens",
+  "breeding_program_type": "intense closed-nucleus layer breeding with genomic optimal contribution selection",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "10-year 120-sire burn-in followed by 20 evaluation years (30 years total).",
+  "replication": "10 biological simulation replicates",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use ssGBLUP genomic breeding values and a 45-degree trigonometric penalty target.",
+      "Optimize male contributions only and use random pairing to realize contributions.",
+      "Start both candidates from the shared 120-sire burn-in endpoint.",
+      "Keep 1,080 dams and all genome, trait and stochastic conditions matched.",
+      "For the unconstrained candidate, enforce the source's biological interval of 20–200 sires."
+    ],
+    "candidate_effect_boundary": "Only ocs_sire_count_constraint may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "fixed_120_sires",
+      "description": "Constrain GOCS to 120 sires per generation."
+    },
+    {
+      "id": "optimized_20_to_200_sires",
+      "description": "Allow UGOCS to optimize the sire count subject to 20–200 sires per generation."
+    }
+  ],
+  "candidate_count": 2
+}

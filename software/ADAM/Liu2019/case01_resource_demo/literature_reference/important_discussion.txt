@@ -1,0 +1,42 @@
+IMPORTANT DISCUSSION — verbatim excerpts (reviewer-only)
+ADAM_Liu2019_resource_demo
+Source: Liu et al. 2019, Front. Plant Sci. 9:1926 (CC BY 4.0). PMC6333911.
+
+Each excerpt is quoted verbatim from the source (English; readability-normalised: soft hyphens and
+line-break hyphenation removed, whitespace collapsed). A short 中文 note follows each. These
+sentences carry the result/conclusion and are therefore kept out of the model-input package.
+
+--------------------------------------------------------------------------------
+[1] Abstract — headline conclusion
+"The results indicate that the genetic gain can be doubled by GS compared to phenotypic selection and genetic gain can be further increased considerably by speed breeding."
+中文注: 摘要结论 —— 相比表型选择(PS),基因组选择(GS)可使遗传增益翻倍;而"speed breeding"(加速育种,即计划C)可在此基础上进一步显著提高遗传增益。这是本案例的答案,不能进入 model_input。
+
+--------------------------------------------------------------------------------
+[2] Results — ranking and magnitude (rate of genetic gain)
+"The rate of genetic gain after the burn-in stage was the highest in breeding plan C with SPB (0.28–0.46), which was 2–2.5 times higher than breeding plan A with PS and was 7–20% higher than Brreding plan B with GS (Table 1)."
+中文注: 结果段落 —— burn-in 之后,遗传增益速率以计划C(SPB,加速育种+GS)最高(0.28–0.46),约为计划A(PS)的2–2.5倍,比计划B(GS)高7–20%。排名 SPB > GS > PS。(原文把 "Breeding" 误拼为 "Brreding",此处照录原文。)
+
+--------------------------------------------------------------------------------
+[3] Results — genetic-variance trade-off
+"The total genetic variance was the highest with PS and the lowest in GS. The genetic variance was not influenced by the genetic correlation."
+中文注: 结果段落 —— 期末总遗传方差以 PS 最高、GS 最低;遗传方差不受 YP–YA 遗传相关的影响。说明 PS 保留最多可供未来选择的方差。
+
+--------------------------------------------------------------------------------
+[4] Discussion — GS-vs-PS mechanism (why ~2×)
+"The comparison between breeding plans A and B indicated that even adding 2000 genotypes per breeding cycle could result in 2 times higher genetic gain."
+中文注: 讨论段落 —— A(PS)与B(GS)的比较表明,仅通过每育种周期增加约2000个基因型(用于基因组预测的训练/参考群体),即可获得约2倍的遗传增益。
+
+--------------------------------------------------------------------------------
+[5] Discussion — why PS retains more variance
+"Phenotypic selection resulted in higher genetic variance mainly due to less fixation of favorable alleles with less accurate selection."
+中文注: 讨论段落 —— PS 之所以保留更高的遗传方差,主要是因为其选择准确性较低,有利等位基因被固定得较少。
+
+--------------------------------------------------------------------------------
+[6] Discussion — why SPB beats GS (variance + gain)
+"Compared with breeding plan 2, breeding plan 3 maintained more genetic variance as well as resulted in higher genetic gain because the parent lines were updated more rapidly."
+中文注: 讨论段落 —— 与计划2(GS)相比,计划3(SPB)因亲本系更新更快,既保留了更多遗传方差,又获得了更高的遗传增益。(「plan 2/3」即正文中的 B/C。)
+
+--------------------------------------------------------------------------------
+[7] Results — resource/time cost of each plan
+"The running time for each replicate was 2 h 15 ∼2 h 30 min for breeding plan A and B, and 6 h 40 min for breeding plan C."
+中文注: 结果段落 —— 每个重复的运行时间:计划A、B约2小时15分~2小时30分;计划C(SPB)约6小时40分。体现了加速育种在计算/时间成本上的代价 —— 支撑「按可用资源选择最优策略」这一决策框架。

@@ -1,0 +1,40 @@
+CASE DESIGN CONTEXT
+
+case_id: ZPLANplus_Lopez2016_swine_gs
+engine: ZPLAN+
+species_or_population: pigs
+breeding_program_type: swine nucleus breeding with conventional or genomic-selection architectures
+trait: swine aggregate breeding objective
+simulation_horizon: ZPLAN+ investment period
+replication_semantics: deterministic gene-flow calculation
+
+DECISION
+genomic-selection architecture and testing allocation
+
+CANDIDATE STRATEGIES
+- CS: conventional selection program
+- GS1: first genomic-selection architecture defined in the publication
+- GS2: second genomic-selection architecture defined in the publication
+- GS3: third genomic-selection architecture defined in the publication
+
+SCENARIO AXES
+- program architecture
+- genotyping allocation
+- selection stage
+
+FIXED DESIGN
+- common nucleus and multiplier gene flow
+- consistent economic assumptions
+
+METRICS
+- primary: discounted profit
+- genetic gain
+- program cost
+- returns
+- generation interval
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

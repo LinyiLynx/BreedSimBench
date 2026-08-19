@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "XSim_Kerr2004_forest_hybrid",
+  "engine_group": "XSim",
+  "simulation_engine": "XSim",
+  "doi": "10.1139/x03-180",
+  "source_url": "",
+  "candidate_count": 4,
+  "decision_variable": "Hybrid tree-breeding strategy",
+  "model_input_answer_withheld": true
+}

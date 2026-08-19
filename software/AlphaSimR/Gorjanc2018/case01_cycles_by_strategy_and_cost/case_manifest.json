@@ -1,0 +1,46 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Gorjanc2018.case01_cycles_by_strategy_and_cost",
+  "publication_id": "AlphaSimR_Gorjanc2018",
+  "atomic_case_number": 1,
+  "atomic_question_slug": "cycles_by_strategy_and_cost",
+  "grade": "C",
+  "grade_reason": "Every scenario is scored on doubled-haploid product-development lines, which AlphaSimPy cannot produce. The OCS scenarios additionally require AlphaMate-style joint contribution and cross-allocation optimization, another optimization state absent from the current architecture.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR with AlphaMate for optimal cross selection",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1007/s00122-018-3125-3",
+  "doi": "10.1007/s00122-018-3125-3",
+  "model_input_answer_withheld": true,
+  "candidate_count": 6,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 6,
+  "input_image_count": 1,
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "literature_scenario_statuses": [
+    {
+      "scenario_id": "ts_constrained",
+      "status": "REPORTED_EXACT"
+    },
+    {
+      "scenario_id": "tsplus_constrained",
+      "status": "REPORTED_EXACT"
+    },
+    {
+      "scenario_id": "ocs_constrained",
+      "status": "REPORTED_EXACT"
+    },
+    {
+      "scenario_id": "ts_unconstrained",
+      "status": "QUALITATIVE_CONCLUSION"
+    },
+    {
+      "scenario_id": "tsplus_unconstrained",
+      "status": "REPORTED_EXACT"
+    },
+    {
+      "scenario_id": "ocs_unconstrained",
+      "status": "REPORTED_EXACT"
+    }
+  ]
+}

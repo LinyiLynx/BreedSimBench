@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "MATLAB-LAS.Moeinizade2021.case01_rl_allocation",
+  "software": "MATLAB-LAS",
+  "study_id": "Moeinizade2021",
+  "case_dir": "case01_rl_allocation",
+  "source_collection": "more_real_v1",
+  "original_case_id": "MATLAB-LAS_Moeinizade2021_rl_allocation",
+  "doi": "10.1016/j.iswa.2022.200076",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "MATLAB-LAS",
+  "granularity": "paper_level"
+}

@@ -1,0 +1,18 @@
+Breeding-program context
+
+Engine: AlphaSimR
+Species or population: hybrid rice (Oryza sativa L.)
+
+Program and simulation details:
+- Figure 2 identifies the tester-based hybrid evaluation and parental feedback path in the traditional program.
+- The source evaluates fixed versus cycle-updated testers at program size III using the same terminal endpoint.
+- Reviewer-side statistical adjudication is withheld from model input.
+- Genomic prediction, program size and number of testers are held fixed or assigned to sibling atomic cases.
+
+Atomicity boundary:
+- The only candidate-varying field is `tester_update_policy`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other decision variables belong to separate atomic tasks.
+
+Image interpretation:
+- `fig2.jpg`: Figure 2 methods diagram defining tester-based traditional hybrid evaluation and recurrent parental feedback.

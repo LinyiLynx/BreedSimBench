@@ -1,0 +1,86 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Seck2024.case02_two_year_prediction_basis_medium_term",
+  "objective": "For a two-year parent-recycling program over the first 15 years, does between-cohort or within-cohort genomic prediction maximize gain per year at each GEI variance level?",
+  "decision_variable": "two_year_prediction_basis",
+  "decision_variable_definition": {
+    "id": "two_year_prediction_basis",
+    "type": "categorical",
+    "unit": "cohort relationship",
+    "description": "Whether the two-year recycling decision predicts a new cohort from older cohorts or predicts within the current cohort."
+  },
+  "primary_metric": "genetic_gain_per_year; mean slope over the first 15 future breeding years; recycled rice breeding parents; medium-term years 1 through 15",
+  "primary_metric_definition": {
+    "id": "genetic_gain_per_year",
+    "statistic": "mean slope over the first 15 future breeding years",
+    "population": "recycled rice breeding parents",
+    "measurement_time": "medium-term years 1 through 15",
+    "direction": "maximize",
+    "unit": "genetic-value units per year"
+  },
+  "secondary_metrics": [
+    "genomic-prediction accuracy",
+    "genetic variance remaining",
+    "rate of genetic gain per year (%)"
+  ],
+  "trait": "rice yield performance across target environments",
+  "species": "rice (Oryza sativa L.)",
+  "breeding_program_type": "two-year rapid-cycling rice program with genomic parent recycling",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "30 future breeding years, with the primary comparison calculated over the first 15 years.",
+  "replication": "100 stochastic simulation replicates per scheme-by-GEI scenario",
+  "evaluation_scenario_count": 3,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the publication's two-year recycling schedule for both candidates.",
+      "Use the same post-burn-in founder state, RR-BLUP model, genome, QTL architecture, stage capacities and random seeds.",
+      "Vary only the cohort relationship used for genomic prediction and parent recycling.",
+      "Evaluate GEI variances 0, 4 and 8 as separate preregistered conditions.",
+      "Use 100 stochastic replicates per candidate and GEI level."
+    ],
+    "candidate_effect_boundary": "Only two_year_prediction_basis may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "gei_variance_0",
+      "label": "No GEI variance",
+      "fixed_conditions": [
+        "GEI variance is 0.",
+        "Endpoint is medium-term gain per year through year 15."
+      ]
+    },
+    {
+      "id": "gei_variance_4",
+      "label": "Intermediate GEI variance",
+      "fixed_conditions": [
+        "GEI variance is 4.",
+        "Endpoint is medium-term gain per year through year 15."
+      ]
+    },
+    {
+      "id": "gei_variance_8",
+      "label": "High GEI variance",
+      "fixed_conditions": [
+        "GEI variance is 8.",
+        "Endpoint is medium-term gain per year through year 15."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "between_cohort_BP",
+      "description": "Two-year between-cohort prediction (2-Year-BP)."
+    },
+    {
+      "id": "within_cohort_WP",
+      "description": "Two-year within-cohort prediction (2-Year-WP)."
+    }
+  ],
+  "candidate_count": 2
+}

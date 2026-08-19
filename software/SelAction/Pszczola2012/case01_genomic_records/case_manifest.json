@@ -1,0 +1,14 @@
+{
+  "schema_version": "AI4B-more-real-cases-v2.0",
+  "case_id": "SelAction_Pszczola2012_genomic_records",
+  "engine_group": "SelAction",
+  "simulation_engine": "SelAction",
+  "source_kind": "peer-reviewed publication or primary scientific proceedings record",
+  "source_url": "https://doi.org/10.1186/1297-9686-44-26",
+  "doi": "10.1186/1297-9686-44-26",
+  "curation_date": "2026-07-27",
+  "model_input_answer_withheld": true,
+  "source_bundle_status": "LINK_ONLY_VERIFIED",
+  "result_extraction_status": "NOT_TRANSCRIBED",
+  "candidate_count": 3
+}

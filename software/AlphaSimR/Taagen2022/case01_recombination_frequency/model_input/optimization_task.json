@@ -1,0 +1,98 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Taagen2022.case01_recombination_frequency",
+  "objective": "Should the chromosome-wide recombination frequency remain wild type, increase twofold, or increase twentyfold under each of three preregistered trait-architecture and heritability conditions?",
+  "decision_variable": "recombination_frequency_multiplier",
+  "decision_variable_definition": {
+    "id": "recombination_frequency_multiplier",
+    "type": "categorical",
+    "unit": "multiple of the wild-type genetic map",
+    "description": "Multiplier applied to chromosome-wide crossover frequency during the genomic-selection phase."
+  },
+  "primary_metric": "cycle10_genetic_gain_change_vs_wt; mean genetic-gain difference relative to the matched wild-type map; wheat doubled-haploid genomic-selection population; genomic-selection cycle 10",
+  "primary_metric_definition": {
+    "id": "cycle10_genetic_gain_change_vs_wt",
+    "statistic": "mean genetic-gain difference relative to the matched wild-type map",
+    "population": "wheat doubled-haploid genomic-selection population",
+    "measurement_time": "genomic-selection cycle 10",
+    "direction": "maximize",
+    "unit": "% relative to matched WT"
+  },
+  "secondary_metrics": [
+    "additive genetic variance",
+    "prediction accuracy",
+    "QTL fixation",
+    "Bulmer effect"
+  ],
+  "trait": "additive wheat quantitative trait",
+  "species": "bread wheat (Triticum aestivum L.)",
+  "breeding_program_type": "doubled-haploid wheat recurrent genomic-selection program with controlled recombination",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Source-defined phenotypic burn-in followed by 10 cycles of genomic selection.",
+  "replication": "100 stochastic simulation replicates per parameter setting",
+  "evaluation_scenario_count": 3,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the full set of 26 inbred wheat founders and the publication's empirical SNP and genetic-map data.",
+      "Apply the frequency multiplier across the whole chromosome rather than only the pericentromere.",
+      "Use the causal-variant relationship matrix for every candidate.",
+      "Use high initial repulsion (source scenario 4) and random QTL assignment unless a scenario states a different QTL count.",
+      "Keep burn-in, doubled-haploid production, rolling training-population update, selection intensity and 100 replicate seeds matched.",
+      "Treat the three trait-architecture and heritability settings as distinct preregistered evaluation scenarios."
+    ],
+    "candidate_effect_boundary": "Only recombination_frequency_multiplier may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "polygenic_h2_0p8",
+      "label": "Polygenic trait, heritability 0.8, high repulsion",
+      "fixed_conditions": [
+        "Simulate 200 random QTL per chromosome.",
+        "Set trait heritability to 0.8.",
+        "Use high-repulsion starting scenario 4.",
+        "Use the causal-variant relationship matrix and chromosome-wide map."
+      ]
+    },
+    {
+      "id": "polygenic_h2_0p2",
+      "label": "Polygenic trait, heritability 0.2, high repulsion",
+      "fixed_conditions": [
+        "Simulate 200 random QTL per chromosome.",
+        "Set trait heritability to 0.2.",
+        "Use high-repulsion starting scenario 4.",
+        "Use the causal-variant relationship matrix and chromosome-wide map."
+      ]
+    },
+    {
+      "id": "oligogenic_h2_0p8",
+      "label": "Oligogenic trait, heritability 0.8, high repulsion",
+      "fixed_conditions": [
+        "Simulate 2 random QTL per chromosome.",
+        "Set trait heritability to 0.8.",
+        "Use high-repulsion starting scenario 4.",
+        "Use the causal-variant relationship matrix and chromosome-wide map."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "WT_1x",
+      "description": "Retain the empirical wild-type recombination map."
+    },
+    {
+      "id": "2x",
+      "description": "Double the wild-type chromosome-wide recombination frequency."
+    },
+    {
+      "id": "20x",
+      "description": "Increase chromosome-wide recombination frequency twentyfold."
+    }
+  ],
+  "candidate_count": 3
+}

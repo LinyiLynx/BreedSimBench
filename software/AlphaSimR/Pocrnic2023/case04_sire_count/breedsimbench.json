@@ -1,0 +1,16 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Pocrnic2023.case04_sire_count",
+  "software": "AlphaSimR",
+  "study_id": "Pocrnic2023",
+  "case_dir": "case04_sire_count",
+  "source_collection": "alphasim_atomic",
+  "original_case_id": "AlphaSimR_Pocrnic2023.case04_sire_count",
+  "doi": "10.3389/fgene.2023.1168212",
+  "source_url": "https://doi.org/10.3389/fgene.2023.1168212",
+  "ai4b_v4_grade": "B",
+  "table1_study_id": "",
+  "literature_answer_status": "RAW_MEAN_WINNER_PAIRWISE_SIGNIFICANCE_UNREPORTED",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR"
+}

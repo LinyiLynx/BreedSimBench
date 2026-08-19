@@ -1,0 +1,16 @@
+The raw tested-count winner is 80 in all scenarios; this is deliberately separated from the author's cost-aware 50-or-20 recommendation.
+
+[corr_0p2] initial NE-CE genetic correlation 0.2
+Status: REPORTED_EXACT
+The raw maximum is 80 SG genotypes: 79.70±2.79.
+Caveat: The authors state that more than 50 did not significantly improve gain in this strong-GxE setting; 50 is the cost-aware recommendation.
+
+[corr_0p5] initial NE-CE genetic correlation 0.5
+Status: REPORTED_EXACT
+The raw maximum is 80 SG genotypes: 82.96±2.45.
+Caveat: The operational recommendation remains 50 because the 50-to-80 increment has diminishing value.
+
+[corr_0p8] initial NE-CE genetic correlation 0.8
+Status: REPORTED_EXACT
+The raw maximum is 80 SG genotypes: 83.86±2.81, only 0.34 above 50.
+Caveat: The paper does not report a cell-specific significant 50-versus-80 difference; 20 already recovers 93.2% of NBS gain when GxE is low.

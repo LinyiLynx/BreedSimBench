@@ -1,0 +1,154 @@
+CONTEXT — verbatim simulation & optimisation parameters
+Source: Diot & Iwata (2023) Front. Plant Sci. 13:1050198, "Materials and methods".
+Quoted text is in "double quotes". Bracketed notes are editorial: [explanation], [INFERRED], [NOT REPORTED].
+NOTE: this file describes ONLY the model / method setup. It contains NO results, no
+tuned parameter values, and no statement of which optimiser performed better. Those are withheld.
+
+=== 1. SIMULATION ENGINE ===
+- "The simulation algorithm developed for this study was integrated in the R package
+  'breedSimulatR' (Diot and Iwata, 2020)". [engine = breedSimulatR, NOT AlphaSimR]
+- "the Bayesian optimisations were performed using the package 'mlrMBO' (Bischl et al. 2017)".
+- "All calculations were performed using R programming language (version 4.0.2)".
+- Code repository: "https://github.com/ut-biomet/bayesianOptimizationForBreeding"
+  with an exhaustive package/version list in renv.lock.
+
+=== 2. THE OPTIMISATION PROBLEM ===
+- After a breeding campaign, the mean genotypic value of the trait over the individuals in
+  the final population is written  u = f(x) + eps, where x = all scheme parameters,
+  f(x) = expected genotypic value under x, and eps = residual due to breeding-process randomness.
+- Full scheme parameter vector:
+  X = [B, Cp, Cn, Ngen, Popinit, iinit, i, Brep, phenop]
+    - B     : "total budget for the breeding campaign"
+    - Cp    : "cost for phenotyping one plot"
+    - Cn    : "cost for generating and genotyping one new individual in a breeding population"
+    - Ngen  : "total number of selection cycles (i.e. generations) in the breeding campaign"
+    - Popinit: "genotypes of the initial population (homozygote individuals)"
+    - iinit : "selection intensity for the initial generation (homozygote individuals)"
+    - i     : "selection intensity for all later generations (heterozygote individuals)"
+    - Brep  : "part of the total budget allocated for phenotyping; the rest will be used for
+              generating new individuals"
+    - phenop: "period of phenotyping experiments. Individuals will be phenotyped every phenop
+              generations"
+- "As breeders may not have control over the first five parameters or over eps", the optimised
+  vector is z = [iinit, i, Brep, phenop] and the objective is g(z) = f(z, B, Cp, Cn, Ngen, Popinit)
+  with B, Cp, Cn, Ngen, Popinit fixed by the breeder's constraints.  "we assume that u is the
+  target of selection and that a larger u is preferred."   z* = argmax_z g(z).
+
+=== 3. BAYESIAN OPTIMISATION SETUP ===
+- Three-step cycle: Bayesian analysis (posterior of the objective from evaluated points) ->
+  Sampling (maximise acquisition function) -> Evaluation (run the simulation at the chosen point).
+- Surrogate: Gaussian process with a Gaussian (squared-exponential) kernel
+  k(z,z') = exp(-d^2 / (2 q^2)), d = Euclidean distance between scaled z, z';
+  q = hyperparameter estimated by maximum likelihood.
+- Acquisition: expected improvement (EI), optimised with the Focus Search algorithm (Bischl 2017).
+- Parallel proposals: "we sampled q evaluation points" per iteration using EI + a constant-liar
+  strategy (Ginsbourger et al. 2007) with L = g_min (the minimum observed objective value);
+  "The objective function for the next Bayesian optimisation iteration was then evaluated in
+  parallel on q cores over the selected z_j."
+- Duplicate avoidance: proposed points closer than a threshold filtertol to an existing sample
+  are replaced by a random point.  "we set the minimal distance between two sampled points as
+  filtertol = 10^-3".
+- Stopping: fixed number of iterations niter.
+- Result of an optimisation: "The algorithm returned the point with the highest predicted value
+  based on the Gaussian process model".
+
+=== 4. RANDOM OPTIMISATION (baseline) ===
+- "another naive optimisation algorithm was implemented, in which the q sampled points were
+  selected randomly in the parameter space." Returns "the point with the highest value calculated
+  using the objective function." Same number of objective-function evaluations as Bayesian
+  optimisation.
+
+=== 5. OPTIMISATION-RESULT EVALUATION ===
+- "To compare the optimised breeding schemes, we independently simulated n_evaluation breeding
+  campaigns after each optimisation, according to the [optimiser-returned] breeding scheme parameters."
+  [verbatim methods; "optimiser-returned" replaces the paper's word for the settings each run outputs;
+   this is a procedure description and does NOT state the values or which optimiser performed better.]
+- Initial training design for BO: "a set of five points randomly sampled in a Latin hypercube".
+- Batch 1 (behaviour comparison): "we repeated 16 optimisation runs with niter = 50 iterations of
+  q = 8 parallelly sampled points at each iteration. After each optimisation run, n_evaluation = 32
+  breeding schemes were repeated using the parameters returned by the optimisation run."
+- Batch 2 (resource-limited breeder): "We set the number of iterations to niter = 15 with q = 2
+  parallel sampling points at each iteration. After each run, we simulated a n_evaluation = 1
+  breeding scheme using the parameters returned by the optimisation run." Planned 1024 runs per
+  scenario per method [~0.2% of BO runs failed on a library error and were dropped; 1017 in the
+  worst case].
+- Compute: "two computers, each with 256GB of RAM and an AMD Ryzen Threadripper 3990X @2.9GHz 64
+  cores CPU"; one machine ran all H2=0.3 scenarios, the other all H2=0.7.
+
+=== 6. BREEDING SIMULATION (per cycle t in 1..Ngen) ===
+Simulation uses a re-parameterisation with per-generation quantities nPt, nSt, nnewt.
+- Phenotyping: allocate the nPt phenotyping plots as evenly as possible over the nIt individuals;
+  leftover plots go to randomly chosen individuals (phenotyped one extra time).
+- Genomic prediction: "If nPt != 0 we fit a prediction model using a ridge regression (Friedman et
+  al. 2010) with genome-wide marker genotypes as input variables. The regression model is trained
+  with all available phenotypic and genotypic data collected from the first generation." [i.e. the
+  training set accumulates over cycles]
+- Selection: "The nSt individuals with the highest predicted phenotypic values according to the
+  prediction are selected as parents for the next generation."
+- Crossing / mating: parents ordered by a Travelling-Salesperson-Problem heuristic (Croes 1958)
+  minimising the summed genotype distance between adjacent mated individuals, where distance =
+  Euclidean distance of marker-genotype vectors weighted by the latest estimated marker effects.
+    * nSt >= 4 : TSP ordering -> mate adjacent pairs in the tour (cyclically).
+    * 2 <= nSt <= 3 : all selected individuals mated together.
+    * nSt = 1 : the individual is self-fertilised.
+  The mating table (nCt crosses) generates nnewt offspring, allocated uniformly across crosses with
+  leftovers assigned to randomly chosen crosses.
+- Next cycle considers only the newly generated offspring: nIt = nnew_{t-1} for t >= 2.
+
+=== 7. PHENOTYPING MODEL ===
+- "ysr = Gs b + esr", where Gs = genotype (allele dose 0/1/2) of individual s, b = marker effects,
+  esr ~ N(0, sigma_e^2).  [Main year/location effects and G x E ignored "for simplicity".]
+
+=== 8. CROSSING (gamete) MODEL ===
+- Per chromosome pair: number of crossovers nco ~ Poisson(l_chr), l_chr = chromosome length in
+  Morgans; crossover positions ~ Uniform along the chromosome; two parental gametes merged to form
+  the offspring genotype. [With l_chr = 1 Morgan -> ~1 crossover per chromosome on average.]
+
+=== 9. DERIVING nPt, nSt, nnewt FROM THE OPTIMISED PARAMETERS ===
+- nSt = round-to-nearest-positive-integer( nIt x selection intensity ), using iinit for the initial
+  population and i for later generations.
+- nnewtot = round( B x Brep / Cn )                     [total new individuals over the campaign]
+- nPtot   = floor( (B - nnewtot x Cn) / Cp )           [total phenotyping plots over the campaign]
+- Effective budget Beff = nnewtot x Cn + nPtot x Cp may differ from B by < Cp (rounding).
+- Phenotyping generations: generation 1, then every phenop generations (e.g. [1,3,5,...] for
+  phenop=2; [1,4,7,...] for phenop=3); all others have nPt = 0. Number of phenotyping generations
+  = ceil(Ngen / phenop); nPtot split evenly across them (leftover plots to as many early gens as
+  needed); if nP1 < 3 it is raised to 3 "to avoid errors during creation of the prediction model".
+- nnew1 = nC1 (first generation homozygous, so progeny of a given parent pair are identical);
+  remaining new individuals allocated evenly over later generations (leftovers to random gens).
+
+=== 10. GENETIC ARCHITECTURE / INITIAL POPULATION (verbatim) ===
+- "the whole-genome sequences of the accessions of soybean mini-core collections provided by the
+  National Agricultural Research Organisation, Japan (Kaga et al. 2012)"; "198 accessions of soybean
+  (Glycine Max) with a total of 4,776,813 SNP markers on 20 pairs of chromosomes."
+- "the genotypes of the initial population consisted of a smaller subset of nsnp = 3000 SNPs that
+  were randomly selected."
+- "we arbitrarily set the chromosome length to 1 Morgan (i.e. 100 cM) and calculated the linkage map
+  positions based on physical positions, assuming a linear relationship" -> ~1 crossover / chromosome.
+- QTNs: "we selected a subset of nqtn = 1000 SNPs ... These markers have non-null effects and are
+  known as quantitative trait nucleotides (QTNs)." Effect b_m = a_m x I, a_m ~ Exp(lambda=1),
+  I = +1 or -1 with prob 1/2; the other (nsnp - nqtn) markers have effect 0.
+- Residual variance set from target heritability: H2_t = Var(Gt b) / (Var(Gt b) + sigma_e^2);
+  sigma_e^2 computed at t = 0 using Var(G0 b) and H2_0.
+- "we set H2_0 = 0.7 and H2_0 = 0.3." [the two heritability scenarios]
+
+=== 11. CONSTRAINT SCENARIOS (verbatim) ===
+- "total number of selection cycles for breeding campaigns of ngen = 5 and ngen = 10."
+- "both the costs for phenotyping one plot Cp and for generating and phenotyping one new individual
+  Cn were set as one" [NOTE: the parameter definition in section 2.1 gives Cn = cost to generate AND
+  genotype a new individual; the scenario text sets Cp = 1; downstream the budget uses Cn = 2 via
+  B = ngen x 200 Cp with the two-budget levels below. [INFERRED: Cn = 2 x Cp from the budget/derivation
+  arithmetic; the paper's prose is terse here.]]
+- "two total budgets were tested: B = ngen x 200 Cp and B = ngen x 600 Cp."
+- 8 scenarios (a-h) = {H2 in 0.3,0.7} x {ngen in 5,10} x {B in 200xngen, 600xngen}. [listed in prompt.txt]
+
+=== 12. THINGS NOT REPORTED / LEFT TO THE SOLVER ===
+- [NOT REPORTED] the numeric bounds of the search space for iinit, i, Brep, phenop (only that they are
+  the 4 optimised dimensions and are scaled before the GP kernel; exact ranges are in the code repo,
+  not stated in the paper text).
+- [NOT REPORTED] the exact rrBLUP shrinkage/lambda (uses glmnet ridge, Friedman et al. 2010, defaults
+  implied).
+- [NOT REPORTED] number of QTN vs marker overlap handling beyond "1000 of the 3000 SNPs are QTNs".
+- No G x E, no year/location effects (explicitly simplified away).
+- The tuned parameter values returned by each optimiser, and which optimiser performed better, are
+  results -> withheld from this package.

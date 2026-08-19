@@ -1,0 +1,1 @@
+For conversion efficiency, fixed_120_sires wins 66.4 to 47.6, despite the unconstrained solution's higher terminal gain.

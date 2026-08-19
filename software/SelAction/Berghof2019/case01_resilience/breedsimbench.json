@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "SelAction.Berghof2019.case01_resilience",
+  "software": "SelAction",
+  "study_id": "Berghof2019",
+  "case_dir": "case01_resilience",
+  "source_collection": "more_real_v2",
+  "original_case_id": "SelAction_Berghof2019_resilience",
+  "doi": "10.3389/fgene.2018.00692",
+  "source_url": "https://doi.org/10.3389/fgene.2018.00692",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "SelAction",
+  "granularity": "paper_level"
+}

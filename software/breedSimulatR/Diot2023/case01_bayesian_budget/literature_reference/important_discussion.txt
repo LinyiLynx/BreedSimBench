@@ -1,0 +1,73 @@
+IMPORTANT DISCUSSION — verbatim English excerpts from the source paper (Abstract, Results, Discussion),
+each followed by a short 中文 note. REVIEWER-ONLY. Do NOT expose to the model-input side.
+
+Source: Diot J, Iwata H (2023) "Bayesian optimisation for breeding schemes." Frontiers in Plant Science
+13:1050198. DOI 10.3389/fpls.2022.1050198. CC BY. Engine: breedSimulatR; optimiser: mlrMBO.
+
+=====================================================================================
+[1] Overall result (which optimiser won)
+VERBATIM (Abstract, Results): "The results show that Bayesian optimisation indeed finds breeding scheme
+parametrisations that provide good breeding improvement with regard to the entire parameter space and
+outperforms random optimisation. Moreover, the results also show that the optimised parameter distributions
+differ according to breeder constraints."
+中文注: 核心结论——贝叶斯优化(BO)在整个参数空间上找到"好的"育种方案参数化，并且优于随机优化；且最优参数分布随育种者约束(遗传力/周期数/预算)而变化。BO 在全部 8 个情景(a–h)中都胜过随机搜索。
+
+=====================================================================================
+[2] Magnitude of the advantage (batch 1, Table 1)
+VERBATIM (Results 3.2): "Bayesian optimisation yielded the lowest performance for scenario e. where it was
+better 52.2% of the time (532 comparisons out of 32^2), whereas the highest performance was for scenario f.
+where it was better 86.43% of the time (885 comparisons out of 32^2). For half of the scenarios, Bayesian
+optimisation was better more than 67% of the time."
+中文注: 批次1(niter=50, q=8，每方案 32×32=1024 次两两比较)。BO 最弱情景 e(H2=0.7,Ngen=5,小预算)=52.25%，最强情景 f(H2=0.7,Ngen=5,大预算)=86.43%。半数情景中 BO 胜率超过 67%。胜率>50% 即代表 BO 占优。
+
+=====================================================================================
+[3] Advantage holds in the resource-limited setting (batch 2, Table 2)
+VERBATIM (Results 3.2): "Bayesian optimisation showed the lowest performance for scenario a. where it was
+better in 57% of the cases and was the best for scenario f. where it was better in 75% of the cases. For half
+of the scenarios, the Bayesian optimisation results were better in more than 65.6% of the cases... Overall,
+the Bayesian optimisation method performed better than random optimisation for all scenarios."
+中文注: 批次2(niter=15, q=2, n_eval=1，模拟"算力有限的育种者")。BO 最弱 a=56.99%，最强 f=74.90%；半数情景胜率>65.6%。即使在算力受限、每次只跑一次模拟的现实设定下，BO 在所有情景仍优于随机搜索。
+
+=====================================================================================
+[4] Why BO helps — faster convergence to good regions
+VERBATIM (Results 3.1.1): "Bayesian optimisation yielded results similar to random optimisation for the first
+iteration but quickly explored points with higher objective function evaluation values. Moreover, Bayesian
+optimisation continues to explore points with high objective function values."
+中文注: BO 的机制——第一次迭代与随机搜索相当，但随后迅速转向目标函数值更高的区域，并持续在高值区域探索。在有限的评估预算下更"样本高效"。
+
+=====================================================================================
+[5] The optimal parameters are constraint-dependent (the key scientific message)
+VERBATIM (Results 3.3): "These marginal distributions do not have simple shapes and differ from scenario to
+scenario. For example, the distributions of the parameter iInit are bi-modal and relatively flat for some
+scenarios, and the distributions of the parameter i have different expected values."
+VERBATIM (Discussion): "the empirical distribution of the optimal parameters found using Bayesian optimisation
+differed according to the constraints applied, even if the constraints and breeding parametrisation used were
+relatively simple. Additionally, the shape of those distributions may suggest that some breeding parameters
+may be more or less important depending on the breeding constraints, and that several local optima may be
+present which makes this optimisation difficult."
+中文注: 最优参数(iinit, i, Brep, phenop)的分布形状复杂、且随情景不同而不同(如 iinit 呈双峰、i 的期望值随情景变化)。这说明(1)各参数的重要性依赖于约束条件，(2)目标曲面可能存在多个局部最优——这正是问题之难、也是模型化搜索优于随机搜索之处。
+
+=====================================================================================
+[6] Author recommendation — case-by-case, not a universal rule
+VERBATIM (Discussion): "This last point is particularly important because breeders have different available
+resources, so a 'case by case' approach to optimise breeding schemes is advisable."
+中文注: 作者建议——因为不同育种者资源不同、最优参数随约束而变，应对每个育种情景"逐案"优化，而不是套用一条通用"经验法则"。对 AI4B 的直接含义：应针对每个情景重新优化方案参数，而非记忆固定设置。
+
+=====================================================================================
+[7] Method is engine-agnostic and flexible
+VERBATIM (Discussion): "The method is also quite flexible, and if a breeding simulation algorithm can provide
+an objective function, Bayesian optimisation algorithms can theoretically be applied. Currently, there are
+several computing libraries and software that can ease the creation of breeding simulations, including
+AlphaSimR (Gaynor et al., 2020), BreedingSchemeLanguage (Yabe et al., 2017), and BreedSimulatR (Diot and
+Iwata, 2020). Therefore, breeders can apply Bayesian optimisation to cater to their specific cases."
+中文注: 该 BO 方法与模拟引擎无关——只要模拟器能返回目标函数值即可套用。作者明确点名 AlphaSimR、BreedingSchemeLanguage、breedSimulatR 均可。这正是本案例(breedSimulatR)与姊妹案例 Jannink2023(AlphaSimR)构成"同方法、不同引擎"对照的依据。
+
+=====================================================================================
+[8] Explicit limitation — a proof of concept
+VERBATIM (Discussion): "The proposed approach still has some limitations. First, the breeding scheme
+parametrisation and constraints presented in this paper are simple, and we used only four numeric parameters
+for parametrisation of the breeding scheme."
+VERBATIM (Abstract, Discussion): "The presented approach has some limitations and should be considered as a
+first proof of concept that demonstrates the potential of Bayesian optimisation when applied to breeding
+schemes. Determining a general 'rule of thumb' for breeding optimisation may be difficult..."
+中文注: 作者自我定位——这是"首个概念验证":只优化了 4 个数值参数、约束简单；BO 本身不保证全局最优；目标含噪声；~0.2% 的 BO 运行因库错误被剔除；未建模 G×E 与年份/地点效应；染色体长度固定为 1 Morgan、仅用 3000 SNP 子集。结论需谨慎外推。

@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Lin2025
+
+Publication: Simulations of genomic selection implementation pathways in common bean (Phaseolus vulgaris L.) using parametric and nonparametric models
+Engine: AlphaSimR
+Species or population: common bean (Phaseolus vulgaris L.)
+
+Program and simulation details:
+- The publication compares parametric ridge regression and a nonparametric neural-network model within matched genomic-selection pathways.
+- Figure 1 defines the shared recurrent breeding topology; the model class is the only varying field here.
+- Terminal gain is assessed after three cycles over ten stochastic replicates.
+
+Atomicity boundary:
+- The only candidate-varying field is `prediction_model_class`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the common breeding stages shared by both predictor classes.

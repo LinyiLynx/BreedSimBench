@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Pocrnic2023
+
+Publication: Assessment of long-term trends in genetic mean and variance after the introduction of genomic selection in layers: a simulation study
+Engine: AlphaSimR
+Species or population: laying hens
+
+Program and simulation details:
+- GTS and GTSMF use identical ssGBLUP selection before the mating decision.
+- GTSMF sends breeding values and the pedigree numerator relationship matrix to AlphaMate and minimizes mate coancestry.
+- Conversion efficiency is retained only as a secondary diagnostic.
+
+Atomicity boundary:
+- The only candidate-varying field is `post_selection_mate_allocation_rule`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods schematic defining the common annual layer-program population and genomic parent-selection schedule.

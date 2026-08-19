@@ -1,0 +1,67 @@
+{
+  "case_id": "DeltaGen_Jahufer2018_ryegrass_strategy",
+  "objective": "Choose a selection method that provides an attractive predicted gain-to-cost tradeoff for a forage program.",
+  "decision_variable": "selection method and stage-specific testing intensity",
+  "candidate_options": [
+    {
+      "name": "individual_phenotypic_selection",
+      "description": "select individuals directly from phenotypic performance"
+    },
+    {
+      "name": "family_mean_selection",
+      "description": "select using half-sib family means"
+    },
+    {
+      "name": "among_within_family",
+      "description": "combine among-family and within-family selection"
+    }
+  ],
+  "selection_strategies": [
+    "individual_phenotypic_selection: select individuals directly from phenotypic performance",
+    "family_mean_selection: select using half-sib family means",
+    "among_within_family: combine among-family and within-family selection"
+  ],
+  "primary_metric": "predicted genetic gain per cycle",
+  "secondary_metrics": [
+    "cost per cycle",
+    "cycle length",
+    "gain per year"
+  ],
+  "trait": "perennial-ryegrass forage performance",
+  "species": "perennial ryegrass",
+  "breeding_program_type": "half-sib forage breeding evaluated with real trial estimates",
+  "simulation_engine": "DeltaGen",
+  "simulation_horizon": "one decision cycle with long-term projection fields",
+  "replication": "deterministic prediction from estimated genetic parameters",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "individual_phenotypic_selection",
+      "family_mean_selection",
+      "among_within_family"
+    ],
+    "auxiliary_axes": [
+      "selection method",
+      "testing intensity",
+      "unit cost"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "case-study ryegrass half-sib data",
+      "common economic assumptions across methods"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "predicted genetic gain per cycle for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

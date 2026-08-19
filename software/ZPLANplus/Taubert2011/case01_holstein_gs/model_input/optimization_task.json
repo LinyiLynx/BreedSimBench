@@ -1,0 +1,67 @@
+{
+  "case_id": "ZPLANplus_Taubert2011_holstein_gs",
+  "objective": "Choose a transition from conventional progeny testing to genomic selection based on genetic and economic performance.",
+  "decision_variable": "breeding-program architecture and use of genomic preselection",
+  "candidate_options": [
+    {
+      "name": "conventional_progeny_test",
+      "description": "retain the conventional progeny-testing pathway"
+    },
+    {
+      "name": "strict_genomic_program",
+      "description": "replace progeny testing with early genomic selection"
+    },
+    {
+      "name": "mixed_genomic_program",
+      "description": "combine genomic preselection with a reduced progeny-test pathway"
+    }
+  ],
+  "selection_strategies": [
+    "conventional_progeny_test: retain the conventional progeny-testing pathway",
+    "strict_genomic_program: replace progeny testing with early genomic selection",
+    "mixed_genomic_program: combine genomic preselection with a reduced progeny-test pathway"
+  ],
+  "primary_metric": "discounted profit",
+  "secondary_metrics": [
+    "annual genetic gain",
+    "generation interval",
+    "program cost"
+  ],
+  "trait": "Holstein aggregate breeding objective",
+  "species": "Holstein dairy cattle",
+  "breeding_program_type": "conventional progeny-testing or genomic-selection dairy breeding",
+  "simulation_engine": "ZPLAN+",
+  "simulation_horizon": "ZPLAN+ investment period",
+  "replication": "deterministic gene-flow calculation",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "conventional_progeny_test",
+      "strict_genomic_program",
+      "mixed_genomic_program"
+    ],
+    "auxiliary_axes": [
+      "program architecture",
+      "genomic accuracy",
+      "testing capacity"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "common economic objective",
+      "consistent gene-flow discounting"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "discounted profit for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

@@ -1,0 +1,34 @@
+Breeding-program decision: recurrent sire count in a layer line
+Species or population: laying hens
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+Under genomic truncation selection with random mating and equal contributions, does selecting 40 or 120 sires maximize terminal genetic gain after the 20-year evaluation period?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: selected_sire_count
+- Decision type: categorical
+- Unit: sires per generation
+- Candidate levels:
+  - 40_sires: Select 40 sires per generation.
+  - 120_sires: Select 120 sires per generation.
+- Direction: maximize
+- Primary endpoint: terminal_genetic_gain; mean across biological simulation replicates; selection candidates in the last evaluation generation; year 30, after the 20-year evaluation period
+- Endpoint unit: burn-in terminal genetic standard deviations
+- Simulation horizon: 10-year shared burn-in followed by 20 years of GTS evaluation (30 years total).
+
+Common candidate-invariant conditions:
+- Use genomic truncation selection based on ssGBLUP.
+- Keep the number of dams fixed at 1,080.
+- Use random mating and equal parental contributions.
+- Keep the genome, trait, annual selection opportunities and stochastic seeds matched.
+- Evaluate ten biological simulation replicates.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

@@ -1,0 +1,67 @@
+{
+  "case_id": "QuLine_Wang2009_single_backcross",
+  "objective": "Determine when a single-backcross strategy is an efficient alternative for recovering improved elite lines.",
+  "decision_variable": "introgression cross design and selection schedule",
+  "candidate_options": [
+    {
+      "name": "pedigree_crossing_baseline",
+      "description": "advance a conventional cross without the designated single backcross"
+    },
+    {
+      "name": "single_backcross",
+      "description": "make one backcross to the recurrent parent before line advancement"
+    },
+    {
+      "name": "single_backcross_with_markers",
+      "description": "combine the single backcross with marker-assisted selection"
+    }
+  ],
+  "selection_strategies": [
+    "pedigree_crossing_baseline: advance a conventional cross without the designated single backcross",
+    "single_backcross: make one backcross to the recurrent parent before line advancement",
+    "single_backcross_with_markers: combine the single backcross with marker-assisted selection"
+  ],
+  "primary_metric": "frequency of superior target lines recovered",
+  "secondary_metrics": [
+    "recurrent-parent genome recovery",
+    "population size",
+    "generation requirement"
+  ],
+  "trait": "target donor allele plus elite quantitative background",
+  "species": "self-pollinating crop model",
+  "breeding_program_type": "introgression and line development using a single-backcross design",
+  "simulation_engine": "QuLine",
+  "simulation_horizon": "complete introgression and line-development sequence",
+  "replication": "simulation runs reported in the article",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "pedigree_crossing_baseline",
+      "single_backcross",
+      "single_backcross_with_markers"
+    ],
+    "auxiliary_axes": [
+      "cross design",
+      "selection intensity",
+      "trait genetic architecture"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "same donor and recurrent-parent definitions",
+      "comparable candidate effort across strategies"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "frequency of superior target lines recovered for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

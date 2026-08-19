@@ -1,0 +1,44 @@
+Breeding-program decision: program design across interspecific genetic correlations
+Species or population: paired component crops grown as an intercrop
+
+Required design image input: `fig1.jpg`, `fig2.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+For each declared monocrop-intercrop genetic-correlation scenario, which of the five complete breeding programs maximizes mean intercrop genetic value at the doubled-haploid stage in year 20 under the medium annual budget?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: intercrop_breeding_program
+- Decision type: categorical
+- Unit: program
+- Candidate levels:
+  - Pheno: Phenotypic selection breeding program.
+  - Baseline-GS: Baseline conventional genomic-selection breeding program.
+  - PYT-GS: Conventional genomic-selection program starting genomic selection at the preliminary yield trial.
+  - DH-GS: Conventional genomic-selection program starting genomic selection at the doubled-haploid stage.
+  - Grid-GS: Reorganized genomic-selection program using the intercrop grid stage.
+- Evaluation scenarios (score each independently):
+  - corr_0p4: monocrop-intercrop genetic correlation 0.4
+    - Fix the genetic correlation between monocrop and intercrop grain yield at 0.4.
+  - corr_0p7: monocrop-intercrop genetic correlation 0.7
+    - Fix the genetic correlation between monocrop and intercrop grain yield at 0.7.
+  - corr_0p9: monocrop-intercrop genetic correlation 0.9
+    - Fix the genetic correlation between monocrop and intercrop grain yield at 0.9.
+- Direction: maximize
+- Primary endpoint: mean_intercrop_genetic_value; replicate mean; doubled-haploid lines in the DH stage; year 20 of the future breeding phase
+- Endpoint unit: intercrop genetic-value units
+- Simulation horizon: 20-year phenotypic burn-in followed by 20 years of future breeding-program comparison.
+
+Common candidate-invariant conditions:
+- Fix the annual operating budget at the declared medium level, approximately US$500,000.
+- Use the same founder populations, genome, trait architecture, stage costs and burn-in history for all candidates.
+- Evaluate the five complete program designs shown in Figures 1 and 2 without changing their stage sizes or training-information routes.
+- Use 30 stochastic replicates per program and correlation scenario.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

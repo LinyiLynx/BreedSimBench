@@ -1,0 +1,34 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Taagen2022.case01_recombination_frequency",
+  "publication_id": "AlphaSimR_Taagen2022",
+  "atomic_case_number": 1,
+  "atomic_question_slug": "recombination_frequency",
+  "grade": "C",
+  "grade_reason": "Faithful execution requires stage-specific manipulation of chromosome-scale recombination maps and recombination frequencies during meiosis. The current architecture cannot represent those nonuniform, candidate-dependent genetic-map transitions.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1093/g3journal/jkac291",
+  "doi": "10.1093/g3journal/jkac291",
+  "model_input_answer_withheld": true,
+  "candidate_count": 3,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 3,
+  "input_image_count": 2,
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "literature_scenario_statuses": [
+    {
+      "scenario_id": "polygenic_h2_0p8",
+      "status": "REPORTED_SINGLE_WINNER"
+    },
+    {
+      "scenario_id": "polygenic_h2_0p2",
+      "status": "STATISTICALLY_NONSEPARATED_TIE"
+    },
+    {
+      "scenario_id": "oligogenic_h2_0p8",
+      "status": "STATISTICALLY_NONSEPARATED_TIE"
+    }
+  ]
+}

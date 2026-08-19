@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Sadoun2021
+
+Publication: Integrating genomic selection and mating optimisation in a winter wheat breeding scheme under a fixed budget
+Engine: AlphaSimR-family custom R pipeline
+Species or population: winter bread wheat (Triticum aestivum L.)
+
+Program and simulation details:
+- Genotyping price is an economic input that changes the number of candidates affordable within the annual budget.
+- The paper reports its effect as a marginal comparison over all genomic strategies.
+- The marginal structure is fixed and must not be treated as another decision axis.
+
+Atomicity boundary:
+- The only candidate-varying field is `individual_genotyping_cost`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the stages whose feasible population sizes respond to genotyping cost.

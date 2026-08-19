@@ -1,0 +1,80 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Taagen2022.case02_recombination_distribution",
+  "objective": "At 20x recombination with 200 QTL per chromosome, heritability 0.8 and high-repulsion scenario 4, should extra crossovers be confined to the pericentromere or distributed across the whole chromosome, for random versus deleterious-variant QTL sets?",
+  "decision_variable": "recombination_distribution",
+  "decision_variable_definition": {
+    "id": "recombination_distribution",
+    "type": "categorical",
+    "unit": "genetic-map topology",
+    "description": "Spatial distribution of the 20x recombination increase along each wheat chromosome."
+  },
+  "primary_metric": "cycle10_genetic_gain_change_vs_wt; mean percentage change relative to the matched WT map; wheat doubled-haploid genomic-selection population; genomic-selection cycle 10",
+  "primary_metric_definition": {
+    "id": "cycle10_genetic_gain_change_vs_wt",
+    "statistic": "mean percentage change relative to the matched WT map",
+    "population": "wheat doubled-haploid genomic-selection population",
+    "measurement_time": "genomic-selection cycle 10",
+    "direction": "maximize",
+    "unit": "% relative to matched WT"
+  },
+  "secondary_metrics": [
+    "additive genetic variance",
+    "prediction accuracy",
+    "QTL fixation"
+  ],
+  "trait": "additive wheat quantitative trait",
+  "species": "bread wheat (Triticum aestivum L.)",
+  "breeding_program_type": "doubled-haploid wheat recurrent genomic-selection program with controlled recombination",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Source-defined phenotypic burn-in followed by 10 cycles of genomic selection.",
+  "replication": "100 stochastic simulation replicates per parameter setting",
+  "evaluation_scenario_count": 2,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the full 26-founder wheat population, 200 QTL per chromosome, heritability 0.8 and high-repulsion scenario 4.",
+      "Fix the recombination-frequency multiplier at 20x.",
+      "Use the causal-variant relationship matrix.",
+      "Keep all burn-in, genomic-selection, training-update and replicate conditions matched.",
+      "Evaluate random-QTL and deleterious-variant-QTL definitions as separate preregistered blocks."
+    ],
+    "candidate_effect_boundary": "Only recombination_distribution may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "random_qtl",
+      "label": "Randomly sampled QTL",
+      "fixed_conditions": [
+        "Assign 200 QTL per chromosome at random.",
+        "Use the causal-variant relationship matrix.",
+        "Fix recombination at 20x, heritability at 0.8 and repulsion at scenario 4."
+      ]
+    },
+    {
+      "id": "deleterious_variant_qtl",
+      "label": "SnpEff-derived deleterious-variant QTL",
+      "fixed_conditions": [
+        "Assign 200 QTL per chromosome from the source's deleterious-variant annotation pool.",
+        "Use the causal-variant relationship matrix.",
+        "Fix recombination at 20x, heritability at 0.8 and repulsion at scenario 4."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "pericentromere_only",
+      "description": "Increase recombination only in the source-defined 0.2-M low-recombining region around each centromere."
+    },
+    {
+      "id": "whole_chromosome",
+      "description": "Scale recombination across the entire chromosome while preserving the WT distribution shape."
+    }
+  ],
+  "candidate_count": 2
+}

@@ -1,0 +1,32 @@
+software,language,n_studies,n_cases,summary
+ADAM,Fortran/C++,2,2,Stochastic livestock breeding simulator used for cattle and crop resource studies.
+APSIM-QU-GENE,Fortran/R,1,1,Crop-growth (APSIM) plus QU-GENE genetic-model coupling for environment-aware breeding strategy tests.
+AlphaSimR,R,20,55,Stochastic gene-drop breeding simulator for plants and animals; includes AlphaSim predecessors filed here.
+AlphaSimR-MoBPS,R,1,1,Studies that couple AlphaSimR and MoBPS in one published breeding-program comparison.
+Blib,C++/R,1,1,Hybrid maize breeding simulator used for tester and hybrid-prediction questions.
+ChromaX,Python,1,1,Chromosome-scale plant breeding simulator used for wheat pipeline design.
+CustomFramework,custom,1,1,Author-built simulators that are not a named third-party engine.
+DeltaGen,R,1,1,Forage and perennial-crop breeding strategy simulator.
+GOplan,R,1,1,Crossbreeding and profitability planning simulator.
+MATLAB-LAS,MATLAB,1,1,Look-ahead selection / reinforcement-learning allocation framework.
+MoBPS,R,6,6,Modular Breeding Program Simulator for livestock and crop programs.
+POPSIM,C/Fortran,2,2,Forest-tree population and testing-design simulator.
+PyBrOpS,Python,1,1,Python breeding-operations simulator for multi-objective parent and mate allocation.
+QMSim,C++,10,10,Livestock forward simulator widely used for genomic-selection and mating studies.
+QuHybrid,Fortran/QU-GENE,1,1,QU-GENE hybrid-crop breeding strategy simulator.
+QuLine,Fortran/QU-GENE,4,4,QU-GENE inbred-line breeding strategy simulator.
+QuLinePlus,Fortran/QU-GENE,2,2,QU-GENE extension for cross-pollinated and forage programs.
+QuMARS,Fortran/QU-GENE,1,1,QU-GENE recurrent phenotypic and genomic selection simulator.
+SIMplyBee,R,1,1,Honeybee breeding simulator built on AlphaSimR biology.
+SLiM,C++/Eidos,1,1,Forward population-genetic simulator applied to crop mating systems.
+SelAction,Fortran,7,7,Deterministic selection-index and multi-stage livestock breeding planner.
+SeqBreed,Python,1,1,Forward simulator using real SNP panels with built-in genomic prediction.
+SimpleMating,R,1,1,Mate-allocation and crossing-design simulator.
+XSim,Julia/Fortran,1,1,Original XSim genome simulator for hybrid and forest programs.
+XSimV2,Julia,1,1,XSim version 2 crossbreeding simulator.
+ZPLAN,Fortran,1,1,Deterministic livestock breeding-program planner (ZPLAN).
+ZPLANplus,Fortran,5,5,ZPLAN+ deterministic breeding-program and genomic-selection planner.
+breedSimulatR,R,1,1,R package for Bayesian budget and breeding-program simulation.
+crossword,R/C++,1,1,Selfing-family and crossing-design simulator.
+genomicSimulation,R/C++,1,1,Lightweight genomic breeding simulator used for wheat selection studies.
+pSBVB,R,1,1,Polyploid sequence-based variance and breeding simulator.

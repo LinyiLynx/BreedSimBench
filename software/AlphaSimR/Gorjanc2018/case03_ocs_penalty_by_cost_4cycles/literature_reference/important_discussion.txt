@@ -1,0 +1,11 @@
+The smaller constrained population requires a stronger diversity penalty to reach a similar effective population size.
+
+[constrained_4cycles] constrained OCS at four cycles per year
+Status: REPORTED_EXACT
+Forty degrees is the supported optimum and gives realized Ne 10.8.
+Caveat: Only the optimum endpoint is text-exact.
+
+[unconstrained_4cycles] unconstrained OCS at four cycles per year
+Status: REPORTED_EXACT
+Twenty-five degrees is the supported optimum and gives realized Ne 11.3.
+Caveat: Only the optimum endpoint is text-exact.

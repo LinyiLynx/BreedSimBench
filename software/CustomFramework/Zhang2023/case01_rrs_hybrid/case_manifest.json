@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "CustomFramework_Zhang2023_rrs_hybrid",
+  "engine_group": "CustomFramework",
+  "simulation_engine": "CustomFramework",
+  "doi": "10.3389/fpls.2023.1174168",
+  "source_url": "",
+  "candidate_count": 3,
+  "decision_variable": "Decision-making strategy for RRS hybrid breeding, defined by three jointly chosen factors: (1) predictor used to estimate breeding values for selection {perfect, phenotypic, Bayesian}; (2) mating strategy pairing selected parents across the two heterotic pools {adjacent, complementary}; (3) genomic-selection / combining-ability criterion scoring the A x B cross GEBV matrix {GCA, SCA}.",
+  "model_input_answer_withheld": true
+}

@@ -1,0 +1,77 @@
+BACKGROUND AND SIMULATION CONTEXT (model input; no results included)
+
+Problem
+-------
+Genomic selection (GS) accelerates genetic improvement by choosing parents with the highest
+GEBV. Over multiple generations of truncation selection, however, the rate of inbreeding and
+the frequency of homozygous deleterious alleles can rise, reducing performance and genetic
+diversity. Genomic mating (GM) — optimal allocation of mates to build the best genotypic
+combinations in the offspring — is proposed to sustain genetic gain while controlling
+inbreeding. This case asks which mating scheme to apply after GS.
+
+Simulation engine and pipeline
+------------------------------
+- QMSim is used to build the historical/foundation population and the initial reference
+  population: it simulates pedigree and genome-wide genotypes under random mating and discrete
+  generations, establishing realistic linkage disequilibrium and mutation-drift equilibrium
+  (mutation rate 2.5e-5). The breeding structure and demography follow a previously published
+  pig scheme.
+- Downstream steps (genomic prediction, mate allocation, evaluation) are scripted in R:
+  * GEBV via a BayesB model re-fit each generation on the previous two generations.
+  * Relationship matrices: (i) SNP-based G via VanRaden's formula (rrBLUP A.mat); (ii) ROH
+    segment-based G_ROH = 2x the segment-based kinship (optiSel segIBD) built from phased
+    haplotypes.
+  * Optimal mate allocation via the R package TrainSel.
+
+Genome and traits
+-----------------
+- Genome: 18 autosomes, each 100 cM; 1,700 SNP markers per chromosome (30,600 SNP total) and
+  17 QTL per chromosome (306 QTL total). SNP and QTL biallelic, evenly distributed.
+- Three additive traits per individual, each with phenotypic variance 1000. Heritability is a
+  study factor: 0.1, 0.3, or 0.5. QTL additive effects drawn from a gamma distribution with
+  shape alpha = 0.4; QTL explain 100% of the genetic variance. Genetic variance = h2 x
+  phenotypic variance; environmental variance = phenotypic - genetic.
+- True breeding value of an offspring = 1/2 sire BV + 1/2 dam BV + Mendelian sampling term.
+
+Selection and mating structure
+------------------------------
+- Each generation: select the top 30 sires and top 900 dams by GEBV (truncation).
+- Litter size 10 (simulation study). 5 discrete non-overlapping generations per scenario.
+- Traditional schemes:
+  * RAND: the 30 sires and 900 dams mated at random (no sib restriction).
+  * P_ASSORT: rank sires and dams by GEBV; top sire x the 30 highest dams, ... , 30th sire x
+    the 871-900th dams.
+  * N_ASSORT: rank sires low-to-high and dams high-to-low; top-ranked sire x the 30 lowest
+    dams, and so on.
+- Genomic mating schemes: objective jointly balances a genetic-gain term Gain(P) and an
+  inbreeding term Inbreeding(P) across the candidate mating matrix P. Four GM variants are
+  formed by crossing {gain-focused, inbreeding-focused} x {SNP-based G, ROH-based G_ROH}:
+  GM_G_Gain, GM_G_Inb, GM_GROH_Gain, GM_GROH_Inb. TrainSel settings: 30 sires, 900 dams,
+  900 mating combinations, GA population size 200, 800 iterations, other parameters default.
+
+Evaluation criteria
+-------------------
+- Rate of genetic gain dG: per-generation increase in average GEBV, G = a_u - a_(u-1).
+- Inbreeding measured two ways: pedigree-based F_ped (Wright) and SNP-based F_GRM.
+- Rate of inbreeding dF = 1 - exp(beta), where beta is the slope of the linear regression of
+  ln(1 - F_u) on generation u.
+
+Assumptions
+-----------
+1) No overlap between generations. 2) Environmental variance homogeneous across generations.
+3) Every individual has a phenotypic value for all three traits. 4) Litter size 10 (16 in the
+empirical validation). 5) Reference population for prediction = the previous two generations.
+
+Empirical validation
+--------------------
+The seven schemes are additionally applied to a real purebred Large White pig population
+(litter size set to 16 to match the real mean, so one sire mates ~8.07 dams) to check whether
+the simulation-based ranking holds on real genotypes.
+
+Provided input image
+--------------------
+- image_01_breeding_scheme.png: the study's technical workflow schematic (simulate base
+  population -> select candidate parents -> optimal-solution mate allocation -> mating list ->
+  simulate progeny -> compare schemes, looped over five generations). It conveys only the
+  pipeline structure; it contains no result values, no scheme comparison, and no indication of
+  which scheme performs best.

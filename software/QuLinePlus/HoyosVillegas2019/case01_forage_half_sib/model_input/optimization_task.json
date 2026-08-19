@@ -1,0 +1,62 @@
+{
+  "case_id": "QuLinePlus_HoyosVillegas2019_forage_half_sib",
+  "objective": "Choose a half-sib selection strategy and parent number that maximize long-term response under varying genetic architecture.",
+  "decision_variable": "among-family versus within-family selection allocation and number of selected parents",
+  "candidate_options": [
+    {
+      "name": "among_half_sib",
+      "description": "select parents primarily from half-sib family means"
+    },
+    {
+      "name": "among_within_half_sib",
+      "description": "combine family-mean selection with within-family individual selection"
+    }
+  ],
+  "selection_strategies": [
+    "among_half_sib: select parents primarily from half-sib family means",
+    "among_within_half_sib: combine family-mean selection with within-family individual selection"
+  ],
+  "primary_metric": "cumulative response after recurrent selection",
+  "secondary_metrics": [
+    "genetic variance",
+    "inbreeding",
+    "response per cycle"
+  ],
+  "trait": "quantitative forage trait under additive and nonadditive models",
+  "species": "cross-pollinated forage crop model",
+  "breeding_program_type": "half-sib family recurrent selection",
+  "simulation_engine": "QuLinePlus",
+  "simulation_horizon": "50 recurrent-selection cycles",
+  "replication": "100 simulation replicates",
+  "scenario_count": 2,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "among_half_sib",
+      "among_within_half_sib"
+    ],
+    "auxiliary_axes": [
+      "selection strategy",
+      "heritability",
+      "number of parents",
+      "genetic model"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "cross-pollinated half-sib topology",
+      "three heritability and three parent-number levels"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "cumulative response after recurrent selection for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

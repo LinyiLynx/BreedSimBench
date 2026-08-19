@@ -1,0 +1,67 @@
+{
+  "case_id": "AlphaSimR_Cowling2020_heterotic_pools",
+  "objective": "Determine whether and when splitting a self-pollinating breeding population into heterotic pools improves long-term hybrid performance.",
+  "decision_variable": "population topology and heterotic-pool formation strategy",
+  "candidate_options": [
+    {
+      "name": "single_population",
+      "description": "maintain one undivided improvement population"
+    },
+    {
+      "name": "two_heterotic_pools",
+      "description": "form two pools and select on inter-pool hybrid performance"
+    },
+    {
+      "name": "delayed_pool_split",
+      "description": "improve a common population before forming two pools"
+    }
+  ],
+  "selection_strategies": [
+    "single_population: maintain one undivided improvement population",
+    "two_heterotic_pools: form two pools and select on inter-pool hybrid performance",
+    "delayed_pool_split: improve a common population before forming two pools"
+  ],
+  "primary_metric": "hybrid genetic value after long-term selection",
+  "secondary_metrics": [
+    "heterosis",
+    "within-pool genetic variance",
+    "between-pool divergence"
+  ],
+  "trait": "quantitative performance with additive and dominance components",
+  "species": "self-pollinating crop model",
+  "breeding_program_type": "hybrid breeding with optional formation of two heterotic pools",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "30 selection cycles",
+  "replication": "stochastic replicates reported in the article",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "single_population",
+      "two_heterotic_pools",
+      "delayed_pool_split"
+    ],
+    "auxiliary_axes": [
+      "pool topology",
+      "dominance level",
+      "pool-formation timing"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "same base population within matched scenarios",
+      "symmetric population sizes after pool formation"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "hybrid genetic value after long-term selection for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

@@ -1,0 +1,16 @@
+Grid-GS benefits from direct intercrop information at low correlation, whereas DH-GS increasingly benefits from correlated monocrop records as correlation rises.
+
+[corr_0p4] monocrop-intercrop genetic correlation 0.4
+Status: QUALITATIVE_CONCLUSION
+Grid-GS is the supported winner at low correlation.
+Caveat: Author-reported 1.2-fold and 2.3-fold comparisons are approximate ratios, not endpoint means.
+
+[corr_0p7] monocrop-intercrop genetic correlation 0.7
+Status: QUALITATIVE_CONCLUSION
+DH-GS is the supported winner at medium correlation.
+Caveat: The paper does not state a complete strict ordering of all five programs at correlation 0.7 in text.
+
+[corr_0p9] monocrop-intercrop genetic correlation 0.9
+Status: QUALITATIVE_CONCLUSION
+DH-GS is the supported winner at high correlation.
+Caveat: Author-reported 1.3-fold and 2.5-fold comparisons are approximate ratios, not endpoint means.

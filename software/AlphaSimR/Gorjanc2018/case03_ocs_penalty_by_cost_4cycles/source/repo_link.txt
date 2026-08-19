@@ -1,0 +1,20 @@
+Code availability for Gorjanc, Gaynor & Hickey (2018), TAG 131:1953-1966.
+
+The paper does NOT publish a dedicated repository of its own simulation scripts.
+It relies on two cited software tools:
+
+1. AlphaSimR (Gaynor, Gorjanc, Hickey) — R package for stochastic simulation of
+   breeding programs and genomic selection.
+   - CRAN: https://cran.r-project.org/package=AlphaSimR
+   - Source: https://github.com/gaynorr/AlphaSimR
+   - Homepage (as cited): https://alphagenes.roslin.ed.ac.uk/  (AlphaSimR)
+
+2. AlphaMate (Gorjanc & Hickey 2018) — Fortran program for optimal contribution
+   selection and optimal cross selection (mate allocation).
+   - Homepage (as cited): https://alphagenes.roslin.ed.ac.uk/  (AlphaMate)
+
+NOTE: No paper-specific code archive exists. A generic "AlphaSimR_Examples"
+GitHub repository exists but does NOT contain this paper's two-part / OCS wheat
+simulation scripts, so it was intentionally NOT included here to avoid
+misrepresenting the source. Code availability for this case = "software cited,
+no paper-specific repo".

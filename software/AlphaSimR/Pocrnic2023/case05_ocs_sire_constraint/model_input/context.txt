@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Pocrnic2023
+
+Publication: Assessment of long-term trends in genetic mean and variance after the introduction of genomic selection in layers: a simulation study
+Engine: AlphaSimR
+Species or population: laying hens
+
+Program and simulation details:
+- GOCS fixes the number of sires while UGOCS allows the optimizer to choose it within logistical limits.
+- The unconstrained UGOCS candidate may choose any feasible sire count within the declared 20–200 interval.
+- The explicit primary endpoint prevents short-term gain from silently replacing long-term conversion efficiency.
+
+Atomicity boundary:
+- The only candidate-varying field is `ocs_sire_count_constraint`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods schematic defining the annual layer population on which constrained and unconstrained OCS operate.

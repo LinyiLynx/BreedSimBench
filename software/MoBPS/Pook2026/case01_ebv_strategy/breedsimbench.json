@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "MoBPS.Pook2026.case01_ebv_strategy",
+  "software": "MoBPS",
+  "study_id": "Pook2026",
+  "case_dir": "case01_ebv_strategy",
+  "source_collection": "more_real_v1",
+  "original_case_id": "MoBPS_Pook2026_ebv_strategy",
+  "doi": "10.1186/s12711-026-01034-z",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "MoBPS",
+  "granularity": "paper_level"
+}

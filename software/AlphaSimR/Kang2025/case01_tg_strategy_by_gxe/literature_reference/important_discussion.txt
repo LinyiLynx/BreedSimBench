@@ -1,0 +1,16 @@
+T&B is the supported winner in all three GxE scenarios.
+
+[corr_0p2] initial NE-CE genetic correlation 0.2
+Status: REPORTED_EXACT
+T&B is highest: 74.86±3.18 versus TOP 73.38±2.06 and RAN 73.09±2.30.
+Caveat: TOP and RAN are non-separated in the paper's factorial Tukey test.
+
+[corr_0p5] initial NE-CE genetic correlation 0.5
+Status: REPORTED_EXACT
+T&B is highest: 80.82±2.30 versus TOP 78.69±2.41 and RAN 78.55±2.59.
+Caveat: TOP and RAN are non-separated in the paper's factorial Tukey test.
+
+[corr_0p8] initial NE-CE genetic correlation 0.8
+Status: REPORTED_EXACT
+T&B is highest: 83.52±3.81 versus RAN 81.74±2.85 and TOP 81.28±3.83.
+Caveat: TOP and RAN are non-separated in the paper's factorial Tukey test despite RAN's slightly larger cell mean.

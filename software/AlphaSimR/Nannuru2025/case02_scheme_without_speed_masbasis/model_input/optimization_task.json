@@ -1,0 +1,63 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Nannuru2025.case02_scheme_without_speed_masbasis",
+  "objective": "Using the real-panel-based MASBASIS founder dataset, Smith-Hazel selection and no speed-breeding advancement, which of PHENO, GSF8 and GSF2F8 maximizes mean F8 DON genetic gain over the 20-year advancement phase?",
+  "decision_variable": "breeding_scheme_without_speed",
+  "decision_variable_definition": {
+    "id": "breeding_scheme_without_speed",
+    "type": "categorical",
+    "unit": "program",
+    "description": "Published phenotypic or genomic-selection program when speed breeding is excluded."
+  },
+  "primary_metric": "advancement_phase_mean_f8_don_genetic_gain; mean genetic value across the advancement phase and replicates; F8 lines; years 1-20 of the advancement phase",
+  "primary_metric_definition": {
+    "id": "advancement_phase_mean_f8_don_genetic_gain",
+    "statistic": "mean genetic value across the advancement phase and replicates",
+    "population": "F8 lines",
+    "measurement_time": "years 1-20 of the advancement phase",
+    "direction": "maximize",
+    "unit": "DON genetic-value gain relative to year 0"
+  },
+  "secondary_metrics": [
+    "F8 DON genetic variance",
+    "selection accuracy"
+  ],
+  "trait": "deoxynivalenol content with correlated FHB severity and anther extrusion",
+  "species": "spring wheat",
+  "breeding_program_type": "overlapping multi-stage spring-wheat line-development program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Twenty-year phenotypic burn-in followed by a 20-year breeding-advancement comparison.",
+  "replication": "30 independent stochastic replicates per scheme",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the original MASBASIS 25K founder genotype panel and GWAS-informed trait architecture without substitution.",
+      "Fix selection to the annual Smith-Hazel DON/FHB/AE index with weights (-1, 0, 0).",
+      "Do not use speed breeding.",
+      "Use the same 100-parent, 150-cross, PYT-feedback and annual training-update design as the source.",
+      "Use 30 stochastic replicates."
+    ],
+    "candidate_effect_boundary": "Only breeding_scheme_without_speed may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "PHENO",
+      "description": "Conventional phenotypic-selection program."
+    },
+    {
+      "id": "GSF8",
+      "description": "Genomic selection at F8."
+    },
+    {
+      "id": "GSF2F8",
+      "description": "Genomic selection at F2 and F8."
+    }
+  ],
+  "candidate_count": 3
+}

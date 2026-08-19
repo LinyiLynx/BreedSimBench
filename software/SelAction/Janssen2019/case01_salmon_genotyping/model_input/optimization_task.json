@@ -1,0 +1,74 @@
+{
+  "case_id": "SelAction_Janssen2019_salmon_genotyping",
+  "objective": "Jointly choose test-group size and genotyping effort to maximize the economic value of the breeding program.",
+  "decision_variable": "number of full-sibs tested and number or fraction genotyped",
+  "candidate_options": [
+    {
+      "name": "small_test_low_genotyping",
+      "description": "use a small full-sib test group and limited genotyping"
+    },
+    {
+      "name": "large_test_low_genotyping",
+      "description": "increase test-group size without matching genotyping effort"
+    },
+    {
+      "name": "small_test_high_genotyping",
+      "description": "prioritize genotyping within a smaller test group"
+    },
+    {
+      "name": "jointly_optimized_design",
+      "description": "optimize both test-group and genotyping counts under cost constraints"
+    }
+  ],
+  "selection_strategies": [
+    "small_test_low_genotyping: use a small full-sib test group and limited genotyping",
+    "large_test_low_genotyping: increase test-group size without matching genotyping effort",
+    "small_test_high_genotyping: prioritize genotyping within a smaller test group",
+    "jointly_optimized_design: optimize both test-group and genotyping counts under cost constraints"
+  ],
+  "primary_metric": "discounted economic return",
+  "secondary_metrics": [
+    "genetic gain",
+    "selection accuracy",
+    "testing cost",
+    "genotyping cost"
+  ],
+  "trait": "Atlantic-salmon breeding objective supported by sib-test records",
+  "species": "Atlantic salmon",
+  "breeding_program_type": "family-based aquaculture breeding with full-sib testing and genomic relationship recovery",
+  "simulation_engine": "SelAction",
+  "simulation_horizon": "discounted breeding-program horizon used in the article",
+  "replication": "deterministic SelAction and economic calculations",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "small_test_low_genotyping",
+      "large_test_low_genotyping",
+      "small_test_high_genotyping",
+      "jointly_optimized_design"
+    ],
+    "auxiliary_axes": [
+      "full-sib test size",
+      "genotyping effort",
+      "unit costs"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "family-based salmon nucleus",
+      "resource accounting applied consistently"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "discounted economic return for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

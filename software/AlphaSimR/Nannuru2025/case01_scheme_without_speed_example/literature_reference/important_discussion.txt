@@ -1,0 +1,1 @@
+Two genomic-selection stages shorten the cycle and increase gain relative to both F8-only GS and the conventional program.

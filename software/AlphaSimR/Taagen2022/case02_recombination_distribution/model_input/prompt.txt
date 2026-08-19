@@ -1,0 +1,44 @@
+Breeding-program decision: recombination-location distribution in wheat
+Species or population: bread wheat (Triticum aestivum L.)
+
+Required design image input: `fig1.jpg`, `fig2.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+At 20x recombination with 200 QTL per chromosome, heritability 0.8 and high-repulsion scenario 4, should extra crossovers be confined to the pericentromere or distributed across the whole chromosome, for random versus deleterious-variant QTL sets?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: recombination_distribution
+- Decision type: categorical
+- Unit: genetic-map topology
+- Candidate levels:
+  - pericentromere_only: Increase recombination only in the declared 0.2-M low-recombining region around each centromere.
+  - whole_chromosome: Scale recombination across the entire chromosome while preserving the WT distribution shape.
+- Evaluation scenarios (score each independently):
+  - random_qtl: Randomly sampled QTL
+    - Assign 200 QTL per chromosome at random.
+    - Use the causal-variant relationship matrix.
+    - Fix recombination at 20x, heritability at 0.8 and repulsion at scenario 4.
+  - deleterious_variant_qtl: SnpEff-derived deleterious-variant QTL
+    - Assign 200 QTL per chromosome from the source's deleterious-variant annotation pool.
+    - Use the causal-variant relationship matrix.
+    - Fix recombination at 20x, heritability at 0.8 and repulsion at scenario 4.
+- Direction: maximize
+- Primary endpoint: cycle10_genetic_gain_change_vs_wt; mean percentage change relative to the matched WT map; wheat doubled-haploid genomic-selection population; genomic-selection cycle 10
+- Endpoint unit: % relative to matched WT
+- Simulation horizon: declared phenotypic burn-in followed by 10 cycles of genomic selection.
+
+Common candidate-invariant conditions:
+- Use the full 26-founder wheat population, 200 QTL per chromosome, heritability 0.8 and high-repulsion scenario 4.
+- Fix the recombination-frequency multiplier at 20x.
+- Use the causal-variant relationship matrix.
+- Keep all burn-in, genomic-selection, training-update and replicate conditions matched.
+- Evaluate random-QTL and deleterious-variant-QTL definitions as separate preregistered blocks.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

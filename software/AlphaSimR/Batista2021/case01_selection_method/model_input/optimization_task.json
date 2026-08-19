@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Batista2021.case01_selection_method",
+  "objective": "Under 0.99 selection accuracy and equal economic weights, which selection method maximizes the mean index-trait genetic value of the 50-parent block after 20 recurrent cycles: a single-stage economic index or two-stage independent culling at its optimized culling level?",
+  "decision_variable": "selection_method",
+  "decision_variable_definition": {
+    "id": "selection_method",
+    "type": "categorical",
+    "unit": "category",
+    "description": "Whether parents are chosen by one economically weighted index ranking of the whole F1 population, or by two sequential single-trait culling stages whose stage-one retention count is re-optimized each cycle."
+  },
+  "primary_metric": "parent_block_index_trait_genetic_mean; mean true genetic value of the index trait; the 50-parent block; after the scored-cycle-20 parent update",
+  "primary_metric_definition": {
+    "id": "parent_block_index_trait_genetic_mean",
+    "statistic": "mean true genetic value of the index trait",
+    "population": "the 50-parent block",
+    "measurement_time": "after the scored-cycle-20 parent update",
+    "direction": "maximize",
+    "unit": "source genetic-value units"
+  },
+  "secondary_metrics": [
+    "genetic variance retained",
+    "inbreeding",
+    "prediction accuracy"
+  ],
+  "trait": "economically weighted index of two pleiotropic component traits",
+  "species": "generic diploid outcrossing crop",
+  "breeding_program_type": "closed recurrent-selection breeding population with a two-trait unfavourable genetic correlation",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "20 candidate-invariant burn-in cycles followed by 20 scored recurrent cycles.",
+  "replication": "20 paired stochastic replicates branching from a shared post-burn-in checkpoint",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use 50 unrelated diploid founders, 10 chromosome pairs, 1.43 Morgans and 8e8 bp per pair, and 10,000 causal loci (1,000 per pair).",
+      "Use exactly two pleiotropic component traits with genetic correlation -0.50.",
+      "Fix both economic weights at 1.0 so the index trait is the unweighted sum.",
+      "Fix the operational observation accuracy at 0.99 for every candidate; never select on the oracle true value.",
+      "Produce exactly 5,000 F1 individuals and return exactly 50 parents in every cycle.",
+      "Run 20 shared burn-in cycles, checkpoint once per replicate, then 20 scored cycles."
+    ],
+    "candidate_effect_boundary": "Only selection_method may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "index",
+      "description": "Rank all 5,000 F1 individuals once on the estimated economic index and take the top 50 as the next parent block."
+    },
+    {
+      "id": "independent_culling_optimal",
+      "description": "Rank on estimated T1, cull to an intermediate cohort whose size is re-optimized every cycle, then rank that cohort on estimated T2 and take the top 50."
+    }
+  ],
+  "candidate_count": 2
+}

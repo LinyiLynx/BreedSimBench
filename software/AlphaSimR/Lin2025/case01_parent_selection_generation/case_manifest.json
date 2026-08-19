@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Lin2025.case01_parent_selection_generation",
+  "publication_id": "AlphaSimR_Lin2025",
+  "atomic_case_number": 1,
+  "atomic_question_slug": "parent_selection_generation",
+  "grade": "B",
+  "grade_reason": "The founder genome and recurrent self-pollinated population are representable, but the production path lacks a reusable, qualified stage-specific parent-selection and F2/F5 training-update capability. This is a generic capability gap, not a case-name route.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1002/tpg2.70142",
+  "doi": "10.1002/tpg2.70142",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 1,
+  "literature_answer_status": "REPORTED_EXACT_SINGLE_WINNER",
+  "literature_scenario_statuses": []
+}

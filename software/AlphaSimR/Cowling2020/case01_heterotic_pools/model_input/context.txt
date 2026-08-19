@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: AlphaSimR_Cowling2020_heterotic_pools
+engine: AlphaSimR
+species_or_population: self-pollinating crop model
+breeding_program_type: hybrid breeding with optional formation of two heterotic pools
+trait: quantitative performance with additive and dominance components
+simulation_horizon: 30 selection cycles
+replication_semantics: stochastic replicates reported in the article
+
+DECISION
+population topology and heterotic-pool formation strategy
+
+CANDIDATE STRATEGIES
+- single_population: maintain one undivided improvement population
+- two_heterotic_pools: form two pools and select on inter-pool hybrid performance
+- delayed_pool_split: improve a common population before forming two pools
+
+SCENARIO AXES
+- pool topology
+- dominance level
+- pool-formation timing
+
+FIXED DESIGN
+- same base population within matched scenarios
+- symmetric population sizes after pool formation
+
+METRICS
+- primary: hybrid genetic value after long-term selection
+- heterosis
+- within-pool genetic variance
+- between-pool divergence
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

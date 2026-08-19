@@ -1,0 +1,13 @@
+ssGBLUP is the supported winner at all three GxE levels.
+
+[corr_0p2] initial NE-CE genetic correlation 0.2
+Status: REPORTED_EXACT
+ssGBLUP wins: 74.86±3.18 versus PBLUP 45.36±1.99.
+
+[corr_0p5] initial NE-CE genetic correlation 0.5
+Status: REPORTED_EXACT
+ssGBLUP wins: 80.82±2.30 versus PBLUP 57.16±1.98.
+
+[corr_0p8] initial NE-CE genetic correlation 0.8
+Status: REPORTED_EXACT
+ssGBLUP wins: 83.52±3.81 versus PBLUP 68.45±2.74.

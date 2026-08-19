@@ -1,0 +1,36 @@
+CASE DESIGN CONTEXT
+
+case_id: genomicSimulation_Villiers2022_wheat_selection
+engine: genomicSimulation
+species_or_population: wheat
+breeding_program_type: nonoverlapping self-pollinated breeding cycles using real founder genotypes
+trait: yield score from marker effects estimated for real wheat founders
+simulation_horizon: repeated nonoverlapping breeding cycles
+replication_semantics: 10 stochastic replicates per condition
+
+DECISION
+selection scope at the early and later selfing stages
+
+CANDIDATE STRATEGIES
+- across_all_lines: select the top fraction across the complete generation
+- within_family: apply the same selection fraction independently within each family
+
+SCENARIO AXES
+- selection scope
+
+FIXED DESIGN
+- 50 real founder lines
+- 20% selection after first two selfing steps at 10% heritability
+- 50% later selection at 40% heritability
+
+METRICS
+- primary: mean genetic breeding value over cycles
+- genetic-value variance
+- family representation
+- response trajectory
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

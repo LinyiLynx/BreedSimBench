@@ -1,0 +1,64 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Sadoun2021.case03_relative_selection_allocation",
+  "objective": "For the GPSopt.n2 program, which relative allocation of selection intensity between steps 3 and 4—lambda 0.25, 0.5 or 0.75—maximizes marginal terminal genetic gain?",
+  "decision_variable": "relative_selection_allocation_lambda",
+  "decision_variable_definition": {
+    "id": "relative_selection_allocation_lambda",
+    "type": "categorical",
+    "unit": "proportion",
+    "description": "Relative allocation of the fixed global selection rate between breeding steps 3 and 4."
+  },
+  "primary_metric": "terminal_genetic_gain; balanced strategy-by-lambda marginal mean; 200 best lines selected at the final step of cycle 3; end of cycle 3, year 15",
+  "primary_metric_definition": {
+    "id": "terminal_genetic_gain",
+    "statistic": "balanced strategy-by-lambda marginal mean",
+    "population": "200 best lines selected at the final step of cycle 3",
+    "measurement_time": "end of cycle 3, year 15",
+    "direction": "maximize",
+    "unit": "true-breeding-value units above the reference mean"
+  },
+  "secondary_metrics": [
+    "genetic diversity retained",
+    "step-specific selection accuracy",
+    "favourable-allele retention"
+  ],
+  "trait": "simulated winter-wheat quantitative trait",
+  "species": "winter bread wheat (Triticum aestivum L.)",
+  "breeding_program_type": "doubled-haploid winter-wheat variety-development program with genomic and mating optimization",
+  "simulation_engine": "AlphaSimR-family custom R pipeline",
+  "simulation_horizon": "Three five-year breeding cycles (15 years).",
+  "replication": "20 independently sampled QTL architectures times 10 Mendelian replicates per elemental scenario",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the GPSopt.n2 strategy with RR-BLUP selection and usefulness-criterion optimized mating.",
+      "Hold cross count fixed and expand progeny per cross under the source cost model.",
+      "Fix genotyping cost at EUR37.",
+      "Retain balanced annual-budget, heritability and 20 QTL-sampling blocks.",
+      "Keep all other stage and stochastic conditions matched across lambda values."
+    ],
+    "candidate_effect_boundary": "Only relative_selection_allocation_lambda may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "lambda_0p25",
+      "description": "Set lambda to 0.25, retaining more candidates at step 3 and selecting more strongly at step 4."
+    },
+    {
+      "id": "lambda_0p5",
+      "description": "Set lambda to 0.5."
+    },
+    {
+      "id": "lambda_0p75",
+      "description": "Set lambda to 0.75, selecting more strongly at step 3."
+    }
+  ],
+  "candidate_count": 3
+}

@@ -1,0 +1,19 @@
+Breeding-program context
+
+Engine: AlphaSimR
+Species or population: clonally propagated diploid crop (strawberry-like)
+
+Program and simulation details:
+- The source crosses three program structures with two parent selection criteria across four dominance degrees.
+- The dominance degree is a conditioning axis; this case pins it to one reported setting where the structures separate.
+- Parent selection criterion is a sibling atomic case and is fixed here to predicted cross performance.
+- Reviewer-side statistical adjudication is withheld from model input.
+
+Atomicity boundary:
+- The only candidate-varying field is `breeding_program_structure`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other decision variables belong to separate atomic tasks.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 schematic of the conventional funnel showing the Conv and Conv GS parent-recycling routes.
+- `fig2.jpg`: Figure 2 schematic of the two-part program showing the population-improvement cycle and its seedling-stage recycling route.

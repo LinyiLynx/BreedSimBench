@@ -1,0 +1,22 @@
+Case context for AlphaSimR_Gorjanc2018
+
+Publication: Optimal cross selection for long-term genetic gain in two-part programs with rapid recurrent genomic selection
+Engine: AlphaSimR with AlphaMate for optimal cross selection
+Species or population: bread wheat
+
+Program and simulation details:
+- Selection strategy is the only decision variable; cost regime is an evaluation scenario.
+- Each categorical strategy includes its source-defined parent count or OCS penalty and crossing plan.
+
+Atomicity boundary:
+- The only candidate-varying field is `population_improvement_selection_strategy`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 2 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods topology for the two-part breeding program.

@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_FritscheNeto2024.case02_tester_update_policy",
+  "objective": "Within the fixed traditional size-III reciprocal-recurrent-selection program, which tester policy maximizes mean true total genetic value of all HO hybrids at cycle 20: retaining the original three testers or replacing the three testers with the best current lines each cycle?",
+  "decision_variable": "tester_update_policy",
+  "decision_variable_definition": {
+    "id": "tester_update_policy",
+    "type": "categorical",
+    "unit": "policy",
+    "description": "Whether the three testers in each heterotic pool remain the original testers or are updated from current selected material after every cycle."
+  },
+  "primary_metric": "all_ho_hybrid_true_total_genetic_value; mean true total genetic value; all 1,152 HO hybrids in the size-III program; end of post-branch cycle 20",
+  "primary_metric_definition": {
+    "id": "all_ho_hybrid_true_total_genetic_value",
+    "statistic": "mean true total genetic value",
+    "population": "all 1,152 HO hybrids in the size-III program",
+    "measurement_time": "end of post-branch cycle 20",
+    "direction": "maximize",
+    "unit": "source genetic-value units"
+  },
+  "secondary_metrics": [
+    "additive genetic value",
+    "dominance genetic value",
+    "genetic variance retained"
+  ],
+  "trait": "hybrid grain yield represented by true total genetic value",
+  "species": "hybrid rice (Oryza sativa L.)",
+  "breeding_program_type": "two-pool CMS/restorer traditional reciprocal recurrent hybrid-rice breeding program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Three shared traditional RRS burn-in cycles followed by 20 traditional recurrent-selection cycles of equal duration.",
+  "replication": "100 paired stochastic replicates branching from the same post-burn-in state",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the common declared 3,000-founder, 12-chromosome, 360-QTN and 996-marker additive-plus-dominance architecture.",
+      "Fix program size III at 192 lines per pool, 1,152 HO hybrids and 30 retained parents per pool.",
+      "Use traditional phenotypic hybrid evaluation rather than genomic prediction.",
+      "Use exactly three testers per heterotic pool under both candidates; only their update policy may differ.",
+      "Keep RGA/SSD line development, CMS/restorer pool roles, cycle length and all other selection rules fixed.",
+      "Evaluate 100 paired stochastic replicates from the same post-burn-in checkpoint."
+    ],
+    "candidate_effect_boundary": "Only tester_update_policy may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "fixed_original_three",
+      "description": "Retain the same three original testers in each pool throughout all post-burn-in cycles."
+    },
+    {
+      "id": "update_each_cycle",
+      "description": "Replace the three testers in each pool after every cycle with the best current lines under the declared tester-update rule."
+    }
+  ],
+  "candidate_count": 2
+}

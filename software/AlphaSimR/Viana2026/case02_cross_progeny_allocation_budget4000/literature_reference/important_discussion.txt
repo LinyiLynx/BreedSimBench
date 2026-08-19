@@ -1,0 +1,13 @@
+The supported top set is {160×25, 80×50} in all epistasis scenarios; 160×25 is the raw-mean winner in each.
+
+[no_epistasis] No additive-by-additive epistasis
+Status: SOURCE_SUPPORTED_TOP_SET_WITH_RAW_MEAN_WINNER
+The two breadth-oriented allocations form the supported top set; 160×25 has the largest raw mean.
+
+[moderate_epistasis] Moderate additive-by-additive epistasis
+Status: SOURCE_SUPPORTED_TOP_SET_WITH_RAW_MEAN_WINNER
+The two breadth-oriented allocations form the supported top set; 160×25 has the largest raw mean.
+
+[high_epistasis] High additive-by-additive epistasis
+Status: SOURCE_SUPPORTED_TOP_SET_WITH_RAW_MEAN_WINNER
+The two breadth-oriented allocations form the supported top set; 160×25 has the largest raw mean.

@@ -1,0 +1,59 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Lin2025.case02_model_retraining_generation",
+  "objective": "With F2 parent selection, ridge-regression prediction and a mixed F2-plus-F5 training set held fixed, should the genomic model be retrained at F2 or F5 to maximize terminal percentage gain in per-plant seed yield after three cycles?",
+  "decision_variable": "model_retraining_generation",
+  "decision_variable_definition": {
+    "id": "model_retraining_generation",
+    "type": "categorical",
+    "unit": "generation",
+    "description": "Named generation whose observations trigger prediction-model retraining."
+  },
+  "primary_metric": "terminal_seed_yield_gain_percent; mean percentage gain across simulation replicates; common-bean lines at the terminal evaluation of recurrent cycle 3; end of recurrent cycle 3",
+  "primary_metric_definition": {
+    "id": "terminal_seed_yield_gain_percent",
+    "statistic": "mean percentage gain across simulation replicates",
+    "population": "common-bean lines at the terminal evaluation of recurrent cycle 3",
+    "measurement_time": "end of recurrent cycle 3",
+    "direction": "maximize",
+    "unit": "%"
+  },
+  "secondary_metrics": [
+    "genomic-prediction accuracy",
+    "genetic variance retained"
+  ],
+  "trait": "per-plant seed yield",
+  "species": "common bean (Phaseolus vulgaris L.)",
+  "breeding_program_type": "self-pollinated common-bean line-development program with recurrent genomic selection",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Three recurrent breeding cycles.",
+  "replication": "10 stochastic simulation replicates",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the publication's 122 founder lines and 200-cross recurrent program.",
+      "Select recurrent parents at F2 for every candidate.",
+      "Use ridge-regression genomic prediction for every candidate.",
+      "Use the mixed F2-plus-F5 training-source composition for every candidate.",
+      "Keep all other stages, population sizes, crossing rules and random seeds matched."
+    ],
+    "candidate_effect_boundary": "Only model_retraining_generation may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "F2",
+      "description": "Retrain the genomic prediction model from the F2 stage."
+    },
+    {
+      "id": "F5",
+      "description": "Retrain the genomic prediction model from the F5 stage."
+    }
+  ],
+  "candidate_count": 2
+}

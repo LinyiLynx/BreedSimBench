@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: ZPLANplus_Sitzenstock2013_layer_gs
+engine: ZPLAN+
+species_or_population: laying hens
+breeding_program_type: commercial four-line layer breeding with optional genomic selection
+trait: commercial layer aggregate breeding objective
+simulation_horizon: 10 years
+replication_semantics: deterministic ZPLAN+ calculation
+
+DECISION
+genomic-selection insertion point, calibration size, and number of genotyped candidates
+
+CANDIDATE STRATEGIES
+- conventional_four_line: retain the established phenotypic and sib-testing program
+- genomic_add_on: add genomic information to the existing later-stage pathway
+- early_genomic_selection: use genomic selection to make earlier selection decisions
+
+SCENARIO AXES
+- selection pathway
+- calibration-population size
+- number genotyped
+
+FIXED DESIGN
+- established four-line commercial structure
+- same trait objective and discount basis
+
+METRICS
+- primary: discounted profit over the evaluation horizon
+- annual genetic gain
+- generation interval
+- genotyping cost
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

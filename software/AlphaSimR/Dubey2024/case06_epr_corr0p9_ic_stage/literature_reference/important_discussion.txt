@@ -1,0 +1,16 @@
+AYT maximizes the primary cycle-20 mean in all heritability scenarios; EYT is additionally practical-acceptable at heritability 0.3 and 0.5.
+
+[h2_0p3] trait heritability 0.3
+Status: QUALITATIVE_CONCLUSION
+AYT has the highest cycle-20 mean; the authors also regard EYT as a practical entry-stage option.
+Caveat: The practical acceptable set is not a formal statistical tie and does not replace the primary-metric winner.
+
+[h2_0p5] trait heritability 0.5
+Status: QUALITATIVE_CONCLUSION
+AYT has the highest cycle-20 mean; the authors also regard EYT as a practical entry-stage option.
+Caveat: The practical acceptable set is not a formal statistical tie and does not replace the primary-metric winner.
+
+[h2_0p9] trait heritability 0.9
+Status: QUALITATIVE_CONCLUSION
+AYT is the supported entry stage and its advantage is more pronounced.
+Caveat: The general Discussion's EYT recommendation is less method-specific than Results §3.1.2.

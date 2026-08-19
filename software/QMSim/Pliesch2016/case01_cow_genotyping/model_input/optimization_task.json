@@ -1,0 +1,73 @@
+{
+  "case_id": "QMSim_Pliesch2016_cow_genotyping",
+  "objective": "Choose which groups of cows to genotype to improve genomic predictions for selection candidates efficiently.",
+  "decision_variable": "cow-group sampling rule and number of cows genotyped",
+  "candidate_options": [
+    {
+      "name": "random_cows",
+      "description": "genotype a random sample of eligible cows"
+    },
+    {
+      "name": "bull_dams",
+      "description": "prioritize cows that are dams of selection candidates"
+    },
+    {
+      "name": "extreme_phenotypes",
+      "description": "select cows from phenotypic extremes"
+    },
+    {
+      "name": "family_balanced",
+      "description": "sample cows using family quotas"
+    }
+  ],
+  "selection_strategies": [
+    "random_cows: genotype a random sample of eligible cows",
+    "bull_dams: prioritize cows that are dams of selection candidates",
+    "extreme_phenotypes: select cows from phenotypic extremes",
+    "family_balanced: sample cows using family quotas"
+  ],
+  "primary_metric": "genomic prediction accuracy for selection candidates",
+  "secondary_metrics": [
+    "bias",
+    "reliability by candidate group",
+    "number genotyped"
+  ],
+  "trait": "quantitative dairy performance",
+  "species": "Fleckvieh-like dairy cattle",
+  "breeding_program_type": "dairy genomic evaluation with selective cow genotyping",
+  "simulation_engine": "QMSim",
+  "simulation_horizon": "historical population plus genomic-evaluation generation",
+  "replication": "stochastic replicates reported in the article",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "random_cows",
+      "bull_dams",
+      "extreme_phenotypes",
+      "family_balanced"
+    ],
+    "auxiliary_axes": [
+      "cow sampling rule",
+      "number genotyped",
+      "candidate group"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "Fleckvieh-like demographic history",
+      "common marker and QTL architecture"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "genomic prediction accuracy for selection candidates for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

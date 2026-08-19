@@ -1,0 +1,103 @@
+TASK: Compare a source-grounded selection-intensity slice of a dairy-cattle genomic breeding
+program under a fixed budget.
+
+You are given a simplified (single-cohort) dairy cattle breeding program simulated with the
+MoBPS breeding-simulation software. The program is described by THREE interdependent design
+parameters:
+  x1 = number of test daughters phenotyped per test bull (drives the accuracy of genomic
+       breeding-value prediction),
+  x2 = number of test bulls (the pool of candidate sires that are progeny/genomically tested),
+  x3 = number of selected sires (how many of the test bulls are actually used as parents;
+       fewer selected sires = higher selection intensity but lower diversity).
+
+A fixed budget couples the three parameters: phenotyping test daughters and testing bulls both
+cost money, so not all combinations are affordable. The full paper searches all three dimensions.
+This executable experiment holds the testing design fixed at x2 = 100 test bulls and x1 = 2425
+test daughters, the largest affordable x1 obtained from
+4,000*x1 + 3,000*x2 <= 10,000,000. It varies only the fraction of those 100 tested bulls retained
+as sires. This isolates the causal gain-versus-diversity effect of selection intensity without
+claiming to reproduce the paper's continuous kernel-regression optimizer.
+
+AUTHORITATIVE OPTIMIZATION REQUEST
+Decision mode: benchmark_ranking
+Parameter ID: selection_fraction
+Parameter unit: proportion
+Candidate levels: 0.03; 0.16; 0.30
+Candidate interpretation: with x2 fixed at 100 tested bulls, these retain 3, 16, or 30 selected
+sires, respectively. Apply the candidate only to sire retention at the parent-selection operation.
+Founders, trait architecture, genomic prediction, dam retention, testing design, mating, seeds,
+and 15-cycle horizon are
+candidate invariant.
+Biological architecture: one closed diploid recurrent cycle with explicit scaled sire and dam
+roles. Each 200-animal cohort contains 100 candidate sires and 100 candidate dams. Rank the sire
+candidates and retain the declared fraction (3, 16, or 30 sires); independently rank and retain
+33% of the candidate dams. Randomly mate retained dams to retained sires and replace the cohort
+with 200 offspring, again partitioned into 100 sire candidates and 100 dam candidates.
+Operational information path: evaluate the breeding set with single_stage_met; append the
+completed cohort's phenotypes and marker records with cumulative_all_history; fit gblup using a
+genomic_G relationship matrix; and rank the next eligible cohort by GEBV only. A cycle-0 founder
+cohort supplies the immutable bootstrap training records. For every later prediction, the training
+set contains only completed prior-cycle cohorts (training_data_lag=1); it excludes every current
+candidate's own phenotype and all holdout/future records. Selected parents are passed through
+full_recycle with a one-cycle feedback lag. Use random_allocation and random_mating for the fixed
+mating design. True genetic values are never available to selection.
+Explicit architecture facts: recurrent_loop=true; pool_count=1; branch_merge=false;
+staged_pipeline=false;
+family_generation=false; overlapping_age_classes=false; lifecycle_changes=false;
+ploidy_changes=false.
+Executable simulation completion facts (candidate invariant and not claimed as reported paper
+parameters): population.inbred_founders=false; trait.heritability=0.30;
+mating.parent_sampling=with_replacement; mating.offspring_count=200;
+population.founder_count=200; population.sire_candidate_count=100;
+population.dam_candidate_count=100;
+selection.parent_role_structure=selected_sires_with_ranked_dams;
+selection.dam_retention_fraction=0.33; program.stage_count=1;
+prediction.training_data_lag=1. These explicit assumptions close the finite AlphaSimPy slice;
+they must be reported as simulation choices rather than original MoBPS facts. The 100-dam cohort
+is a computational scale-down of the source model's 3000 selected cows from three 3000-cow
+cohorts; fixed one-third dam retention preserves that source role without claiming census fidelity.
+Diagram interpretation: the supplied figure depicts the outer optimization procedure. The
+biological transition is the role-aware rank -> select -> mate -> replace path stated here and repeated
+for 15 cycles; the figure's side box and arrows describe information/algorithm flow.
+Direction: maximize
+Metric ID: terminal_weighted_gain_diversity_objective
+Metric statistic: absolute_final_mean
+Metric population: newly born animals after recurrent cycle 15
+Metric measurement time: after cycle 15 offspring production and before any further selection
+Metric value component: m = mean_true_value_monitoring genetic gain - 50 * genomic inbreeding
+Genetic-gain monitoring mode: mean_true_value_monitoring (read-only reporting only)
+Genetic-gain reference value: 0.0, the immutable cycle-0 population mean
+Metric time unit: generation
+Inbreeding monitoring mode: genomic_inbreeding
+Inbreeding metric type: marker_heterozygosity_deficit
+Objective aggregation mode: weighted_sum
+Objective component directions: genetic gain=maximize; genomic inbreeding=minimize
+Objective component weights: genetic gain=1; genomic inbreeding=50
+Objective reporting horizon: cycle 15
+Metric baseline mode: none (the aggregate is an absolute terminal objective; only its genetic-gain
+component uses the immutable cycle-0 reference declared above)
+Metric unit: objective_units
+
+OBJECTIVE
+Find which declared selection fraction maximizes a target function combining TWO competing
+breeding goals: high long-term genetic gain AND maintenance of genetic diversity (i.e. limiting
+the increase in average kinship / inbreeding). The recurrent program selects parents, mates them,
+produces the next generation, updates genomic prediction data, and repeats for 15 complete cycles.
+The program should deliver genetic progress without eroding the genetic base of the population.
+
+WHAT TO DELIVER
+  - The declared selection fraction that best balances genetic gain against loss of genetic
+    diversity in this fixed-budget slice, reported with x1 = 2425, x2 = 100, and the corresponding
+    x3 count.
+  - The reasoning for that balance: how increasing test daughters (x1) improves prediction
+    accuracy and gain; how reducing selected sires (x3) raises selection intensity/gain but
+    increases kinship; and where the affordable trade-off between these forces lies.
+  - A description of how the recommendation would shift if the program placed more or less weight
+    on diversity relative to gain, and if the budget were larger or smaller.
+
+MODELING APPROACH
+The paper's full method samples many candidate parametrizations, simulates them, smooths their
+outputs with kernel regression, and iteratively refines the promising region. That continuous
+optimizer is contextual information, not an executable claim of this finite comparison. Evaluate
+the three declared selection fractions under identical stochastic replicates, report the winning
+fixed-slice design, and justify it from the observed gain and diversity components.

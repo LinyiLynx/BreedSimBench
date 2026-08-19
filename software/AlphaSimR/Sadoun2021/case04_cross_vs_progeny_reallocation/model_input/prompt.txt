@@ -1,0 +1,34 @@
+Breeding-program decision: cross-versus-progeny resource allocation in winter wheat
+Species or population: winter bread wheat (Triticum aestivum L.)
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+Under GPSopt, should the fixed budget be used to hold cross count constant and increase progeny per cross, or to hold progeny size constant and increase the number of crosses, to maximize marginal terminal genetic gain?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: budget_reallocation_mode
+- Decision type: categorical
+- Unit: resource-allocation policy
+- Candidate levels:
+  - fixed_cross_count_expand_progeny: GPSopt.n2: hold the number of crosses fixed and increase progeny per cross.
+  - fixed_progeny_expand_cross_count: GPSopt.NC: hold progeny per cross fixed and increase the number of crosses.
+- Direction: maximize
+- Primary endpoint: terminal_genetic_gain; balanced strategy marginal mean over the source factorial; 200 best lines selected at the final step of cycle 3; end of cycle 3, year 15
+- Endpoint unit: true-breeding-value units above the reference mean
+- Simulation horizon: Three five-year breeding cycles (15 years).
+
+Common candidate-invariant conditions:
+- Use GPS with usefulness-criterion optimized mating for both candidates.
+- Use the declared cost equations and enforce the same annual budget within every matched scenario cell.
+- Retain balanced lambda, annual-budget, genotyping-cost, heritability and QTL-sampling blocks.
+- Vary only which family-structure component is held fixed under the budget reallocation.
+- Keep all stochastic draws matched within each source block.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

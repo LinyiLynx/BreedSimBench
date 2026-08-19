@@ -1,0 +1,28 @@
+PAPER PDF PENDING MANUAL ARCHIVE
+================================
+
+Paper: Jannink, Astudillo & Frazier (2023), Crop Science 65:e21124.
+DOI (version of record): 10.1002/csc2.21124
+DOI (preprint):          10.31220/agriRxiv.2023.00188
+
+STATUS: Confirmed Open Access (CC BY) but the full-text PDF could not be fetched
+automatically — every publisher route was bot-walled with HTTP 403 at build time:
+  - https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csc2.21124        -> 403
+  - https://acsess.onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csc2.21124 -> 403
+  - https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/csc2.21124      -> 403
+  - https://www.cabidigitallibrary.org/doi/pdf/10.31220/agriRxiv.2023.00188 -> 403
+The article is not present in PubMed Central / Europe PMC full text.
+
+TO COMPLETE: manually download the OA PDF from either
+  - Wiley:    https://acsess.onlinelibrary.wiley.com/doi/10.1002/csc2.21124   (CC BY)
+  - agriRxiv: https://doi.org/10.31220/agriRxiv.2023.00188                    (CC BY preprint)
+and save it here as  source/paper.pdf  (and any supplementary as source/supplementary/).
+
+IMPACT ON THE CASE: none for correctness. The author's own optimisation code
+(github.com/jeanlucj/BayesOpt_BSC, MIT) is fully archived under source/code/ and its four
+control files hard-code the exact scheme, cost model, founder genome, decision variables and
+optimiser configuration. The model-input package is built from that code + the abstract. The
+literature-reference (Part B) results are grounded in the verbatim USDA-ARS Technical Abstract
+and Interpretive Summary (publication #429089) plus the published abstract; the paper's numeric
+result tables/figures remain pending with the PDF and are flagged NOT_AVAILABLE in
+candidate_results.csv.

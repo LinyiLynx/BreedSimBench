@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "QMSim_Zhao2024_selection_mating",
+  "engine_group": "QMSim",
+  "simulation_engine": "QMSim",
+  "doi": "10.1111/jbg.12917",
+  "source_url": "",
+  "candidate_count": 11,
+  "decision_variable": "Combination of (a) selection method and (b) mating strategy applied each generation to a fixed-size conservation nucleus.",
+  "model_input_answer_withheld": true
+}

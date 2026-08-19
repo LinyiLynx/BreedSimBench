@@ -1,0 +1,1 @@
+Under the fixed RR/MIX/F2-retraining design, F2 parent selection yields 17% terminal gain versus 1.7% for F5 selection.

@@ -1,0 +1,74 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Coelho2024.case01_conv_parent_replacement_rate",
+  "objective": "Which parental substitution rate maximizes the mean additive breeding value of all 50 post-update public parents immediately after the scored-year-20 update in the conventional annual sweet-corn program?",
+  "decision_variable": "parental_substitution_rate",
+  "decision_variable_definition": {
+    "id": "parental_substitution_rate",
+    "type": "numeric_discrete",
+    "unit": "proportion of the 50-parent public crossing block",
+    "description": "The annual fraction of the public crossing block replaced by newly TC1-selected parents, implemented by the registered exact integer allocation."
+  },
+  "primary_metric": "parent_pool_mean_after_20_years; mean additive breeding value; all 50 post-update public parents in the crossing block; immediately after the scored-year-20 public-parent update",
+  "primary_metric_definition": {
+    "id": "parent_pool_mean_after_20_years",
+    "statistic": "mean additive breeding value",
+    "population": "all 50 post-update public parents in the crossing block",
+    "measurement_time": "immediately after the scored-year-20 public-parent update",
+    "direction": "maximize",
+    "unit": "additive breeding-value units"
+  },
+  "secondary_metrics": [
+    "public-parent genetic variance",
+    "public-parent inbreeding",
+    "exact new-versus-retained counts",
+    "TC1 GCA selection provenance"
+  ],
+  "trait": "aggregate sweet-corn target trait represented by additive breeding value",
+  "species": "sweet corn / maize (Zea mays L.)",
+  "breeding_program_type": "overlapping conventional public/private line-development program with recurrent TC1 feedback",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "15-year shared pipeline fill/burn-in followed by 20 scored annual public-parent updates.",
+  "replication": "20 paired replicates; all candidates clone the same post-burn-in checkpoint within each seed",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use 50 public parents and 50 public crosses per calendar year under every candidate.",
+      "Use the exact registered allocations 0.25=13 new+37 retained, 0.50=25+25, 0.75=37+13 and 1.00=50+0.",
+      "Map TC1-selected F5 lineages to their physical F7 descendants before public-parent feedback.",
+      "Use observed phenotype and observed TC1 hybrid performance for operational selection; do not substitute true breeding value.",
+      "Clone all four candidates from the same per-replicate post-burn-in checkpoint.",
+      "Evaluate 20 paired replicates with common seeds and permit only the parental substitution rate to vary."
+    ],
+    "candidate_effect_boundary": "Only parental_substitution_rate may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "0.25",
+      "value": 0.25,
+      "description": "13 new and 37 retained public parents."
+    },
+    {
+      "id": "0.50",
+      "value": 0.5,
+      "description": "25 new and 25 retained public parents."
+    },
+    {
+      "id": "0.75",
+      "value": 0.75,
+      "description": "37 new and 13 retained public parents."
+    },
+    {
+      "id": "1.00",
+      "value": 1.0,
+      "description": "50 new and 0 retained public parents."
+    }
+  ],
+  "candidate_count": 4
+}

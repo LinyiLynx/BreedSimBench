@@ -1,0 +1,40 @@
+CASE DESIGN CONTEXT
+
+case_id: QuLine_Wang2007_gene_pyramiding
+engine: QuLine
+species_or_population: self-pollinating crop model
+breeding_program_type: marker-assisted pyramiding of multiple target genes
+trait: multiple marker-tracked target genes
+simulation_horizon: through fixation of the desired gene pyramid
+replication_semantics: probability simulation runs specified in the article
+
+DECISION
+cross topology, MAS stage sequence, and per-stage population size
+
+CANDIDATE STRATEGIES
+- single_cross_pyramiding: combine target genes through a single-cross-derived pathway
+- backcross_pyramiding: introgress and combine genes through backcrossing
+- topcross_pyramiding: combine intermediate carriers through a topcross
+- sequential_pyramiding: assemble subsets of genes before the final combination
+
+SCENARIO AXES
+- cross topology
+- number of target genes
+- MAS stage
+- population size
+
+FIXED DESIGN
+- target genes and marker information fixed within a comparison
+- Mendelian segregation modeled by QuLine
+
+METRICS
+- primary: probability of obtaining the complete target genotype
+- minimum population size
+- number of marker assays
+- number of generations
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

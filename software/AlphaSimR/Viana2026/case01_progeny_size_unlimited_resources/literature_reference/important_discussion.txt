@@ -1,0 +1,13 @@
+Progeny size 200 is the statistically supported winner in all three epistasis scenarios.
+
+[no_epistasis] No additive-by-additive epistasis
+Status: STATISTICALLY_SUPPORTED_SINGLE_WINNER
+A progeny size of 200 has the greatest cumulative response.
+
+[moderate_epistasis] Moderate additive-by-additive epistasis
+Status: STATISTICALLY_SUPPORTED_SINGLE_WINNER
+A progeny size of 200 has the greatest cumulative response.
+
+[high_epistasis] High additive-by-additive epistasis
+Status: STATISTICALLY_SUPPORTED_SINGLE_WINNER
+A progeny size of 200 has the greatest cumulative response.

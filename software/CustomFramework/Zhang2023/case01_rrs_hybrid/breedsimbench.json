@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "CustomFramework.Zhang2023.case01_rrs_hybrid",
+  "software": "CustomFramework",
+  "study_id": "Zhang2023",
+  "case_dir": "case01_rrs_hybrid",
+  "source_collection": "more_real_v1",
+  "original_case_id": "CustomFramework_Zhang2023_rrs_hybrid",
+  "doi": "10.3389/fpls.2023.1174168",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "CustomFramework",
+  "granularity": "paper_level"
+}

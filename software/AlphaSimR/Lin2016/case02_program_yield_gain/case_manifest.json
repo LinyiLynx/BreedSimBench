@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Lin2016.case02_program_yield_gain",
+  "publication_id": "AlphaSimR_Lin2016",
+  "atomic_case_number": 2,
+  "atomic_question_slug": "program_yield_gain",
+  "grade": "C",
+  "grade_reason": "Faithful execution requires an open-pollinated perennial forage program with polycross families, four-parent synthetic varieties, clonal rows and miniplots, plus their multi-year phenotypic and genomic feedback. Those biological states and operations are not representable by the current generic production architecture.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSim",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://acsess.onlinelibrary.wiley.com/doi/full/10.3835/plantgenome2015.06.0046",
+  "doi": "10.3835/plantgenome2015.06.0046",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 2,
+  "literature_answer_status": "REPORTED_EXACT",
+  "literature_scenario_statuses": []
+}

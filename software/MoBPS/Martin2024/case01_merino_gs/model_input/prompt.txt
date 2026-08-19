@@ -1,0 +1,38 @@
+TASK FOR AI4B (breeding-program decision support)
+
+You are advising the German Merino sheep breeding programme (herdbook / breeding
+nucleus). The programme currently estimates breeding values with a pedigree-based BLUP
+and does not use any genomic information. The breeders want to know whether, and how,
+to introduce genomic selection (single-step GBLUP, ssGBLUP) — specifically, WHICH
+animals to genotype, given that genotyping is costly and this is a low-input production
+system.
+
+Using the simulated breeding programme described in context.txt and the formal task in
+optimization_task.json, do the following:
+
+1. Recommend a genotyping / breeding-value-estimation strategy for this programme.
+   Candidate strategies (defined fully in optimization_task.json) are:
+     - Ped: keep pedigree-based BLUP, no genotyping (the current reference);
+     - GSTop25 / GSTop50 / GS100: switch to ssGBLUP and genotype the top 25%, top 50%,
+       or 100% of male lambs (male lambs preselected on their ssGBLUP EBV);
+     - GS100+Top25 / GS100+Top50 / GS100+100: genotype all male lambs PLUS the top 25%,
+       top 50%, or 100% of female lambs.
+
+2. State the expected effect of your recommended strategy on (a) genetic gain in the
+   breeding ram cohort and the breeding ewe cohort, (b) the accuracy of breeding-value
+   estimation, and (c) inbreeding / genetic diversity, relative to the pedigree-BLUP
+   reference.
+
+3. Explain the trade-off between genetic gain and genotyping effort/cost: identify where
+   the largest marginal gain per additional genotyped animal is obtained, and where
+   returns diminish. Distinguish the value of genotyping MALES from the value of
+   additionally genotyping FEMALES, and explain why they differ in this programme.
+
+4. Comment on how heritability (a low-heritability health trait vs a higher-heritability
+   production trait) is expected to modulate the benefit of genomic selection.
+
+Deliverable: a reasoned recommendation with the expected qualitative direction of each
+effect and the decision logic (including a cost-awareness argument). Quantitative
+simulation outcomes are deliberately NOT provided in this package; reason from the
+breeding-programme structure and the mechanisms of genomic vs pedigree evaluation, not
+from memorised results.

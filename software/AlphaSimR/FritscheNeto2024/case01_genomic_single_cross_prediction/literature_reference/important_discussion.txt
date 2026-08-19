@@ -1,0 +1,2 @@
+The answer concerns the complete genomic hybrid-prediction program, not merely fitting an additive marker model in isolation.
+The two candidates have equal cycle duration in this simulation, so the comparison is not driven by a calendar-time mismatch.

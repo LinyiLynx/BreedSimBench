@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Sadoun2021.case05_genotyping_cost",
+  "publication_id": "AlphaSimR_Sadoun2021",
+  "atomic_case_number": 5,
+  "atomic_question_slug": "genotyping_cost",
+  "grade": "C",
+  "grade_reason": "Changing per-sample genotyping price changes feasible biological population sizes through the publication's cost model in a doubled-haploid program. The current architecture cannot couple an economic parameter to these stage-specific population transitions.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR-family custom R pipeline",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.20900/cbgg20210008",
+  "doi": "10.20900/cbgg20210008",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 1,
+  "literature_answer_status": "STATISTICALLY_NONSEPARATED_TIE",
+  "literature_scenario_statuses": []
+}

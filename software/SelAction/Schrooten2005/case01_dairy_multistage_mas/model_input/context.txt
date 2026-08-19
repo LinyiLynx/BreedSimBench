@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: SelAction_Schrooten2005_dairy_multistage_mas
+engine: SelAction
+species_or_population: dairy cattle
+breeding_program_type: multistage sire-selection program with optional marker information and embryo selection
+trait: dairy aggregate breeding objective with marker-linked QTL information
+simulation_horizon: deterministic steady-state annual response
+replication_semantics: deterministic selection-index calculation; no stochastic replicate count
+
+DECISION
+marker-information stage, embryo selection, and number of progeny-tested bulls
+
+CANDIDATE STRATEGIES
+- conventional_multistage: use pedigree and progeny-test information without markers
+- marker_early_stage: add marker information before progeny testing
+- marker_plus_embryo_selection: combine marker-assisted early selection with embryo-stage selection
+
+SCENARIO AXES
+- marker information
+- embryo selection
+- progeny-test capacity
+
+FIXED DESIGN
+- multistage dairy gene flow
+- selection-index parameters held within matched scenarios
+
+METRICS
+- primary: annual genetic response in the breeding objective
+- inbreeding
+- cost
+- selection accuracy
+- generation interval
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

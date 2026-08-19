@@ -1,0 +1,69 @@
+IMPORTANT DISCUSSION — SeqBreed_RamirezAyala2024_crossing_and_chip
+REVIEWER-ONLY. Verbatim excerpts from the source publication in the SOURCE LANGUAGE, each followed
+by a short 中文 note. The article body is in English; the journal also prints a parallel Spanish
+abstract ("Resumen"), so one Spanish excerpt is included verbatim. Text is readability-normalised
+(source line-break hyphenation rejoined); wording, numbers and punctuation are otherwise as
+printed. These excerpts contain the results and recommendation and MUST NOT be shown to the model
+under test.
+
+Source: Ramírez Ayala LC, Leno-Colorado J, Zingaretti LM, Ramón Gurrea E, Ramayo-Caldas Y,
+Pérez-Enciso M. Evaluating Genomic Selection in beef cattle: insights from computer simulations
+using real SNP data. Revista investigaciones y estudios – UNA 2024;15(2):35-50.
+DOI 10.57201/ieuna2424208. CC BY 4.0.
+
+----------------------------------------------------------------------
+[1] Chip effect — main numeric result (English, Results)
+"Chip 1 (50k random) exhibited the highest PA (0.26), followed by Chip 2 (0.18) and Chip 3 (0.17)."
+中文注释：芯片主效应——随机选取的 50k 芯片（Chip 1）预测能力最高（PA=0.26），其次 Chip 2（0.18）、
+Chip 3（0.17）。即随机选 SNP 最好。
+
+----------------------------------------------------------------------
+[2] SNP-selection conclusion (English, Results)
+"The random selection of SNP is the most effective strategy while setting restrictions on Fst or
+allele frequency does not significantly improve PA."
+中文注释：随机选 SNP 是最有效的策略；按 Fst 或等位基因频率差异对 SNP 加限制并不能显著提升预测能力。
+
+----------------------------------------------------------------------
+[3] Crossing-scheme effect — main numeric result (English, Results)
+"The rotational scheme demonstrated a higher correlation (0.38) compared to the other two schemes,
+F1 (0.12) and grading up (0.16)."
+中文注释：交配方案主效应——轮回杂交（rotational）相关性最高（0.38），高于 F1（0.12）与级进杂交
+grading up（0.16）。即轮回杂交最优。
+
+----------------------------------------------------------------------
+[4] Overall best combination (English, Results)
+"Overall, Chip 1 (50k random SNP) and rotational crosses were identified as the most effective
+strategies, although variations were observed between traits."
+中文注释：总体而言，Chip 1（50k 随机 SNP）与轮回杂交是最有效的组合，但不同性状之间存在差异。
+
+----------------------------------------------------------------------
+[5] Trait-specific nuance — tolerance (English, Results)
+"Notably, for tolerance, PA was significantly lower, and the differences between genotyping or
+breeding strategies were less pronounced."
+中文注释：值得注意的是，对于耐受性（tolerance，按完全显性建模）预测能力明显更低，且基因分型/交配
+策略之间的差异不明显。
+
+----------------------------------------------------------------------
+[6] Recommendation — crossing (English, Conclusion)
+"Our findings underscore the effectiveness of rotational crossing systems in achieving higher
+predictive accuracy, highlighting the importance of genetic diversity for improving desired traits
+in tropical cattle."
+中文注释：作者结论强调轮回杂交系统在获得更高预测准确性上的有效性，并突出遗传多样性对改良热带牛
+目标性状的重要性。
+
+----------------------------------------------------------------------
+[7] Recommendation — SNP selection + caution (English, Conclusion)
+"our results advocate for the random selection of SNP as a practical and effective approach in
+trait prediction. However, caution is warranted regarding SNP selection based on allele frequency
+differences between breeds, as our study suggests it may not yield significant benefits and could
+even be detrimental."
+中文注释：作者主张以随机选取 SNP 作为实用而有效的性状预测方法；同时警告：基于品种间等位基因频率
+差异来选 SNP 可能没有显著益处，甚至可能有害。
+
+----------------------------------------------------------------------
+[8] Parallel Spanish abstract — result (Spanish / español, Resumen)
+"Los hallazgos indican que el cruce rotacional demuestra una precisión predictiva óptima (0.38),
+mientras que la selección de marcadores basada en diferencias de frecuencia alélica entre razas
+(0.18 y 0.17, respectivamente) no beneficia significativamente a las predicciones."
+中文注释：（西班牙文摘要原文）研究结果表明轮回杂交具有最佳预测准确性（0.38），而基于品种间等位基因
+频率差异的标记选择（分别为 0.18 和 0.17）并未显著改善预测。—— 与英文正文结论一致。

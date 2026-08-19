@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Sadoun2021.case04_cross_vs_progeny_reallocation",
+  "objective": "Under GPSopt, should the fixed budget be used to hold cross count constant and increase progeny per cross, or to hold progeny size constant and increase the number of crosses, to maximize marginal terminal genetic gain?",
+  "decision_variable": "budget_reallocation_mode",
+  "decision_variable_definition": {
+    "id": "budget_reallocation_mode",
+    "type": "categorical",
+    "unit": "resource-allocation policy",
+    "description": "Which family-structure dimension is held at the PS reference while the other expands under the GPS budget equation."
+  },
+  "primary_metric": "terminal_genetic_gain; balanced strategy marginal mean over the source factorial; 200 best lines selected at the final step of cycle 3; end of cycle 3, year 15",
+  "primary_metric_definition": {
+    "id": "terminal_genetic_gain",
+    "statistic": "balanced strategy marginal mean over the source factorial",
+    "population": "200 best lines selected at the final step of cycle 3",
+    "measurement_time": "end of cycle 3, year 15",
+    "direction": "maximize",
+    "unit": "true-breeding-value units above the reference mean"
+  },
+  "secondary_metrics": [
+    "number of crosses",
+    "progeny per cross",
+    "genetic diversity retained",
+    "operation-level costs"
+  ],
+  "trait": "simulated winter-wheat quantitative trait",
+  "species": "winter bread wheat (Triticum aestivum L.)",
+  "breeding_program_type": "budget-constrained doubled-haploid wheat program with genomic and mating optimization",
+  "simulation_engine": "AlphaSimR-family custom R pipeline",
+  "simulation_horizon": "Three five-year breeding cycles (15 years).",
+  "replication": "20 independently sampled QTL architectures times 10 Mendelian replicates per elemental scenario",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use GPS with usefulness-criterion optimized mating for both candidates.",
+      "Use the source cost equations and enforce the same annual budget within every matched scenario cell.",
+      "Retain balanced lambda, annual-budget, genotyping-cost, heritability and QTL-sampling blocks.",
+      "Vary only which family-structure component is held fixed under the budget reallocation.",
+      "Keep all stochastic draws matched within each source block."
+    ],
+    "candidate_effect_boundary": "Only budget_reallocation_mode may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "fixed_cross_count_expand_progeny",
+      "description": "GPSopt.n2: hold the number of crosses fixed and increase progeny per cross."
+    },
+    {
+      "id": "fixed_progeny_expand_cross_count",
+      "description": "GPSopt.NC: hold progeny per cross fixed and increase the number of crosses."
+    }
+  ],
+  "candidate_count": 2
+}

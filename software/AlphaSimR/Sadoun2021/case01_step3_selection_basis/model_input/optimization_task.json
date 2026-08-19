@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Sadoun2021.case01_step3_selection_basis",
+  "objective": "At relative selection allocation lambda = 0.5 and genotyping cost EUR37, does phenotypic selection or RR-BLUP genomic selection at step 3 produce greater marginal terminal genetic gain under the publication's balanced scenario blocks?",
+  "decision_variable": "step3_selection_basis",
+  "decision_variable_definition": {
+    "id": "step3_selection_basis",
+    "type": "categorical",
+    "unit": "selection system",
+    "description": "Phenotypic values or RR-BLUP genomic estimated breeding values used at the first key line-selection step, with the publication's matched fixed-budget program layout."
+  },
+  "primary_metric": "terminal_genetic_gain; balanced marginal mean over the source's preregistered budget, heritability and QTL-sampling blocks; 200 best lines selected at the final step of cycle 3; end of cycle 3, year 15",
+  "primary_metric_definition": {
+    "id": "terminal_genetic_gain",
+    "statistic": "balanced marginal mean over the source's preregistered budget, heritability and QTL-sampling blocks",
+    "population": "200 best lines selected at the final step of cycle 3",
+    "measurement_time": "end of cycle 3, year 15",
+    "direction": "maximize",
+    "unit": "true-breeding-value units above the reference mean"
+  },
+  "secondary_metrics": [
+    "step-3 selection accuracy",
+    "genetic diversity retained",
+    "operation-level cost allocation"
+  ],
+  "trait": "simulated winter-wheat quantitative trait",
+  "species": "winter bread wheat (Triticum aestivum L.)",
+  "breeding_program_type": "doubled-haploid winter-wheat variety-development program under a fixed operating budget",
+  "simulation_engine": "AlphaSimR-family custom R pipeline",
+  "simulation_horizon": "Three five-year breeding cycles (15 years).",
+  "replication": "20 independently sampled QTL architectures times 10 Mendelian replicates per elemental scenario",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the publication's winter-wheat doubled-haploid breeding stages and five-year cycle.",
+      "Use random mating rather than optimized cross selection.",
+      "Fix relative step-3 versus step-4 selection allocation lambda at 0.5.",
+      "Fix individual genotyping cost at EUR37 for the genomic program.",
+      "Preserve the publication's balanced annual-budget, heritability and 20 QTL-sampling blocks; do not reinterpret the marginal means as one homogeneous simulation cell.",
+      "Each elemental design cell has 20 independently sampled QTL architectures and 10 Mendelian replicates per architecture."
+    ],
+    "candidate_effect_boundary": "Only step3_selection_basis may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "phenotypic_PS",
+      "description": "Published PS program using phenotype-based selection at step 3."
+    },
+    {
+      "id": "genomic_GPS_n2",
+      "description": "Published random-mating GPS.n2 program using RR-BLUP GEBV at step 3 while keeping cross count fixed and expanding progeny per cross under the budget model."
+    }
+  ],
+  "candidate_count": 2
+}

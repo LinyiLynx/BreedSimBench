@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Pocrnic2023.case02_mate_allocation_after_gts",
+  "publication_id": "AlphaSimR_Pocrnic2023",
+  "atomic_case_number": 2,
+  "atomic_question_slug": "mate_allocation_after_gts",
+  "grade": "B",
+  "grade_reason": "The population is representable, but production lacks a reusable mate-allocation optimizer that minimizes pairwise coancestry for sex-specific selected parents while preserving equal contributions and the genomic-selection schedule.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.3389/fgene.2023.1168212",
+  "doi": "10.3389/fgene.2023.1168212",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 1,
+  "literature_answer_status": "STATISTICALLY_NONSEPARATED_TIE",
+  "literature_scenario_statuses": []
+}

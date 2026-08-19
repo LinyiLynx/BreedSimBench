@@ -1,0 +1,25 @@
+Case context for AlphaSimR_Taagen2022
+
+Publication: If it ain't broke, don't fix it: evaluating the effect of increased recombination on response to selection for wheat breeding
+Engine: AlphaSimR
+Species or population: bread wheat (Triticum aestivum L.)
+
+Program and simulation details:
+- Figure 2 shows the pericentromeric and chromosome-wide maps at 20x recombination.
+- The pericentromeric map expands only a 0.2-M low-recombining interval; the chromosome map expands the complete map.
+- Evaluate both candidate maps independently in each QTL-definition block with the same causal-variant relationship matrix.
+
+Atomicity boundary:
+- The only candidate-varying field is `recombination_distribution`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 2 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods workflow defining the breeding and genomic-selection program.
+- `fig2.jpg`: Figure 2 methods schematic defining pericentromeric and whole-chromosome recombination distributions.
+- All listed images are jointly required for this single scientific decision.

@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: ZPLANplus_Sitzenstock2013_horse_embryo
+engine: ZPLAN+
+species_or_population: German sport horses
+breeding_program_type: horse breeding with optional embryo transfer or multiple ovulation and embryo transfer
+trait: German horse aggregate breeding objective
+simulation_horizon: ZPLAN+ investment period
+replication_semantics: deterministic gene-flow calculation
+
+DECISION
+embryo-transfer technology and female selection stage
+
+CANDIDATE STRATEGIES
+- natural_reproduction: retain the baseline mare reproduction pathway
+- embryo_transfer: use embryo transfer from selected donor mares
+- MOET: use multiple ovulation and embryo transfer with intensified donor selection
+
+SCENARIO AXES
+- reproductive technology
+- mare selection stage
+- technology cost
+
+FIXED DESIGN
+- program scale of approximately 13,500 foals
+- consistent breeding objective
+
+METRICS
+- primary: discounted profit
+- genetic gain
+- generation interval
+- technology cost
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

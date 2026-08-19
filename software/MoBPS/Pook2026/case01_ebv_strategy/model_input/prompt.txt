@@ -1,0 +1,43 @@
+TASK FOR AI4B (breeding-program decision support)
+
+You are advising a livestock breeding company that currently selects parents by
+truncation on genomic estimated breeding values (GBLUP EBVs). Selecting purely on
+EBVs maximises short-term genetic gain but erodes genetic diversity and drives up
+inbreeding, which threatens long-term response and animal health.
+
+The company wants to know how to modify its selection and mating decisions to better
+balance SHORT-TERM genetic gain against LONG-TERM genetic gain and the management of
+genetic diversity / rate of inbreeding, over a long (multi-decade) breeding horizon.
+
+Using the simulated breeding program described in context.txt and the formal task in
+optimization_task.json, do the following:
+
+1. Recommend a selection/mating strategy (or a combination of strategies) for this
+   breeding program. Candidate strategies to consider are defined in
+   optimization_task.json and include:
+     - weighting SNP/marker effects by the allele frequency of the beneficial allele;
+     - adding an individual's average kinship (to the population or to the top
+       individuals) as a pseudo-trait in the selection index;
+     - optimum-contribution selection (OCS) with a constrained rate of inbreeding;
+     - using Mendelian sampling variance (predicted progeny variance) in selection;
+     - avoiding matings between closely related individuals;
+     - reducing the selection proportion;
+     - a combination of the above whose weights are tuned jointly.
+
+2. State, for your recommended strategy, the expected direction of the trade-off it
+   creates between short-term genetic gain, long-term genetic gain, and rate of
+   inbreeding / loss of genetic diversity, relative to straight EBV truncation.
+
+3. Explain how the recommendation would change if the company prioritised short-term
+   commercial performance versus long-term sustainability of the breeding population,
+   and identify which single lever most efficiently reduces inbreeding for a given
+   genetic-gain target.
+
+4. Comment on whether a simple "genetic gain / inbreeding" ratio is an adequate single
+   criterion for ranking strategies over a fixed time horizon, and if not, what a
+   fairer comparison basis would be.
+
+Deliverable: a reasoned recommendation with the expected qualitative trade-offs and the
+decision logic. Quantitative outcomes of the simulations are deliberately NOT provided
+in this package; you must reason from the breeding-program structure and the mechanism
+of each candidate strategy, not from memorised results.

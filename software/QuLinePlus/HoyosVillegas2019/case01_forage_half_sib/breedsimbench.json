@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "QuLinePlus.HoyosVillegas2019.case01_forage_half_sib",
+  "software": "QuLinePlus",
+  "study_id": "HoyosVillegas2019",
+  "case_dir": "case01_forage_half_sib",
+  "source_collection": "more_real_v2",
+  "original_case_id": "QuLinePlus_HoyosVillegas2019_forage_half_sib",
+  "doi": "10.1038/s41437-018-0156-0",
+  "source_url": "https://doi.org/10.1038/s41437-018-0156-0",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "QuLinePlus",
+  "granularity": "paper_level"
+}

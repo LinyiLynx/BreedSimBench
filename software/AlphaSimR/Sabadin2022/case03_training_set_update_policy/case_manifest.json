@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Sabadin2022.case03_training_set_update_policy",
+  "publication_id": "AlphaSimR_Sabadin2022",
+  "atomic_case_number": 3,
+  "atomic_question_slug": "training_set_update_policy",
+  "grade": "B",
+  "grade_reason": "Current training-update capabilities already cover static, current-cycle, cumulative and sliding-window policies, but the fixed GSF2SF4 breeding route still lacks a qualified within-family F2 selection package. The full case is therefore B until that reusable capability is added.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.935885/full",
+  "doi": "10.3389/fpls.2022.935885",
+  "model_input_answer_withheld": true,
+  "candidate_count": 4,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 1,
+  "literature_answer_status": "QUALITATIVE_NON_SEPARATION",
+  "literature_scenario_statuses": []
+}

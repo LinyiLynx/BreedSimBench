@@ -1,0 +1,18 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Batista2021.case01_selection_method",
+  "software": "AlphaSimR",
+  "study_id": "Batista2021",
+  "case_dir": "case01_selection_method",
+  "source_collection": "table1_v1",
+  "original_case_id": "AlphaSimR_Batista2021.case01_selection_method",
+  "doi": "10.1371/journal.pone.0235554",
+  "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0235554",
+  "ai4b_v4_grade": "B",
+  "table1_study_id": "T1-05",
+  "literature_answer_status": "QUALITATIVE_CONCLUSION",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR",
+  "table1_split": "test",
+  "table1_code_column": "no"
+}

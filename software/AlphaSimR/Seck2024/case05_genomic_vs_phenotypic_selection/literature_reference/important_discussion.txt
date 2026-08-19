@@ -1,0 +1,13 @@
+genomic_5_year has the greater mean in every GEI scenario.
+
+[gei_variance_0] No GEI variance
+Status: REPORTED_MEAN_SINGLE_WINNER
+The genomic five-year scheme has the greater gain per year.
+
+[gei_variance_4] Intermediate GEI variance
+Status: REPORTED_MEAN_SINGLE_WINNER
+The genomic five-year scheme has the greater gain per year.
+
+[gei_variance_8] High GEI variance
+Status: REPORTED_MEAN_SINGLE_WINNER
+The genomic five-year scheme has the greater gain per year.

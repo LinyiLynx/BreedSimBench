@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "genomicSimulation.Villiers2022.case01_wheat_selection",
+  "software": "genomicSimulation",
+  "study_id": "Villiers2022",
+  "case_dir": "case01_wheat_selection",
+  "source_collection": "more_real_v2",
+  "original_case_id": "genomicSimulation_Villiers2022_wheat_selection",
+  "doi": "10.1093/g3journal/jkac216",
+  "source_url": "https://doi.org/10.1093/g3journal/jkac216",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "genomicSimulation",
+  "granularity": "paper_level"
+}

@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: SelAction_Gunia2013_creole_goat_parasites
+engine: SelAction
+species_or_population: Creole goats
+breeding_program_type: overlapping-generation nucleus breeding for production and parasite adaptation
+trait: production, parasite resistance, and resilience
+simulation_horizon: steady-state annual response in an overlapping nucleus
+replication_semantics: deterministic SelAction calculations
+
+DECISION
+breeding-objective trait set and selection-information source
+
+CANDIDATE STRATEGIES
+- production_only: select only for production performance
+- production_plus_resistance: add direct parasite-resistance information
+- production_plus_resilience: add resilience under parasite challenge
+- balanced_adaptation_index: include production, resistance, and resilience in one index
+
+SCENARIO AXES
+- breeding objective
+- information source
+- economic weight
+
+FIXED DESIGN
+- Creole-goat nucleus structure
+- reported genetic parameters and gene flow
+
+METRICS
+- primary: aggregate genetic response in the breeding objective
+- response in parasite resistance
+- response in resilience
+- production response
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

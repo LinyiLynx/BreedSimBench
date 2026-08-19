@@ -1,0 +1,83 @@
+CONTEXT — Simulated breeding program (Part A, model input)
+
+SIMULATION ENGINE
+- MoBPS (Modular Breeding Program Simulator; Pook, Schlather & Simianer 2020),
+  an R package for stochastic simulation of breeding programs, used via MoBPSweb.
+- The joint-optimization of strategy weights is driven by an external evolutionary
+  algorithm pipeline (Snakemake-based) that repeatedly calls MoBPS.
+
+GENOME AND BASE POPULATION
+- Genome: 10 chromosomes, each 2.5 Morgan long, carrying 25,000 equidistant SNP
+  markers in total.
+- One quantitative trait controlled by 1,000 additive QTL. Narrow-sense
+  heritability h2 = 0.3. No dominance or epistasis.
+- 1,000 founder individuals, followed by a 10-generation burn-in under phenotypic
+  selection to establish realistic linkage disequilibrium and family structure.
+
+BREEDING CYCLE (the design being optimised)
+- 50 discrete, non-overlapping generations of breeding after burn-in.
+- Each generation: 1,000 selection candidates with a 1:1 sex ratio.
+- Baseline selection: truncation selection on genomic EBVs. Top 40 males and top
+  100 females are selected as parents (selection proportion 8% for males, 20% for
+  females). Selected parents contribute equally to the next generation.
+- Breeding values are estimated by GBLUP. In the baseline, the training set is the
+  current generation only (all candidates are genotyped and phenotyped).
+- Mating: random among selected parents in the baseline (mating rules are one of
+  the levers that can be changed; see below).
+
+DECISION LEVERS (candidate strategies to be evaluated)
+The company can modify selection and mating in the following ways, alone or in
+combination:
+  (1) Allele-frequency weighting of marker effects — upweight SNP effects at loci
+      where the beneficial allele is rare (e.g. a p^-1 "theoretical optimal" factor
+      or milder variants such as p^-1/3, p^-1/4). Aim: preserve favourable rare
+      alleles for long-term gain.
+  (2) Kinship in the selection index — add each candidate's average genomic kinship
+      (to the whole population, or to the current top individuals) as a penalised
+      pseudo-trait, so highly related candidates are down-weighted.
+  (3) Optimum-contribution selection (OCS) — choose parental contributions to
+      maximise gain subject to a constraint on the rate of inbreeding. Two solvers
+      are considered: a deterministic one (optiSel) and an evolutionary one
+      (AlphaMate, which parameterises the gain/diversity trade-off by an "angle").
+  (4) Mendelian sampling variance (MSV) — favour parents expected to produce more
+      variable progeny (higher gametic variance), to increase the chance of
+      extreme favourable offspring.
+  (5) Avoiding related matings — forbid or discourage a share of matings between
+      individuals with high pairwise kinship / high expected offspring inbreeding
+      (including the special case of avoiding full-sib and/or half-sib matings).
+  (6) Reducing the selection proportion — select fewer parents, trading short-term
+      gain for slower inbreeding accumulation (or vice versa).
+  (7) A combined strategy — a weighted combination of the levers above, whose
+      numeric weights (9 parameters) are tuned by an evolutionary-algorithm
+      optimisation pipeline against an explicit target function that trades off
+      short-term gain, long-term gain and inbreeding.
+
+METRICS TRACKED BY THE SIMULATION
+- Long-term genetic gain: mean true genetic value of the production individuals
+  after the full horizon, expressed in genetic standard deviations (gSD).
+- Short-term genetic gain: genetic value in the early generations.
+- Rate of inbreeding / inbreeding level: IBD-based inbreeding, per generation and
+  cumulative over the horizon.
+- Genetic diversity: SD of true genetic values; number/share of SNPs and QTL fixed.
+- Prediction accuracy of EBVs and of MSV.
+
+REPLICATION AND HORIZON
+- 50 stochastic replicates per scenario (500 replicates for the allele-frequency
+  weighting-function figures, to resolve small differences).
+- Horizon: 50 generations of selection (plus the 10-generation burn-in).
+
+WHAT THE COMPANY IS OPTIMISING
+- The objective is NOT simply "maximise genetic gain". It is to choose a
+  selection/mating strategy that gives a good balance of short-term gain, long-term
+  gain and sustained genetic diversity over the 50-generation horizon, recognising
+  that pure EBV truncation is the short-term-greedy reference point.
+
+NOTE ON THIS PACKAGE
+- This context describes the STRUCTURE of the program and the DESIGN SPACE only.
+- It does not state which strategy won, by how much, or any genetic-gain/inbreeding
+  numbers. Those are withheld from the model-input package on purpose (they live in
+  the separate literature-reference package used only by reviewers).
+- image_01.png shows only the mathematical SHAPE of the candidate allele-frequency
+  weighting functions (x = allele frequency of the beneficial allele, y = weighting
+  factor). It is a method illustration of the design space and contains no outcome
+  values.

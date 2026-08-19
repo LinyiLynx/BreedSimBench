@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: QMSim_Sanchez2019_climate_adaptation
+engine: QMSim
+species_or_population: dairy cattle
+breeding_program_type: genomic selection from divergent production and adaptation lines
+trait: production and climate-adaptation traits
+simulation_horizon: multi-generation genomic-selection horizon
+replication_semantics: 5 stochastic replicates
+
+DECISION
+source-line contribution and multi-trait selection emphasis
+
+CANDIDATE STRATEGIES
+- production_only: select primarily for production in the production line
+- adaptation_only: select primarily for adaptation in the adapted line
+- joint_genomic_selection: combine lines and select on an index of production and adaptation
+
+SCENARIO AXES
+- selection strategy
+- genetic correlation
+- line contribution
+
+FIXED DESIGN
+- divergent source lines
+- shared marker and QTL architecture within scenarios
+
+METRICS
+- primary: aggregate response in production and adaptation
+- trait-specific gain
+- genomic prediction accuracy
+- inbreeding
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

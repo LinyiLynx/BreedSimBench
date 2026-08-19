@@ -1,0 +1,67 @@
+{
+  "case_id": "SelAction_Okeno2024_indigenous_chicken",
+  "objective": "Choose a dual-purpose or specialized breeding strategy and trait index for indigenous chickens.",
+  "decision_variable": "breeding goal and traits included in the selection index",
+  "candidate_options": [
+    {
+      "name": "dual_purpose",
+      "description": "select jointly for meat and egg production"
+    },
+    {
+      "name": "meat_specialized",
+      "description": "specialize the nucleus toward growth and meat performance"
+    },
+    {
+      "name": "layer_specialized",
+      "description": "specialize the nucleus toward egg production"
+    }
+  ],
+  "selection_strategies": [
+    "dual_purpose: select jointly for meat and egg production",
+    "meat_specialized: specialize the nucleus toward growth and meat performance",
+    "layer_specialized: specialize the nucleus toward egg production"
+  ],
+  "primary_metric": "aggregate annual genetic response",
+  "secondary_metrics": [
+    "trait-specific response",
+    "economic response",
+    "accuracy"
+  ],
+  "trait": "growth, meat, egg-production, and functional traits",
+  "species": "indigenous chickens",
+  "breeding_program_type": "two-tier closed nucleus for dual-purpose or specialized chicken breeding",
+  "simulation_engine": "SelAction",
+  "simulation_horizon": "steady-state annual response in a two-tier program",
+  "replication": "deterministic SelAction calculations",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "dual_purpose",
+      "meat_specialized",
+      "layer_specialized"
+    ],
+    "auxiliary_axes": [
+      "breeding goal",
+      "index trait set",
+      "economic weights"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "two-tier closed nucleus",
+      "reported population and genetic parameters"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "aggregate annual genetic response for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

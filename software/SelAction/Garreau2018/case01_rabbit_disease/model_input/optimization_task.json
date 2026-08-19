@@ -1,0 +1,73 @@
+{
+  "case_id": "SelAction_Garreau2018_rabbit_disease",
+  "objective": "Choose a selection objective that improves disease resistance and production across routine and challenging environments.",
+  "decision_variable": "traits and environments included in the selection index",
+  "candidate_options": [
+    {
+      "name": "resistance_selection_challenge",
+      "description": "select resistance using records from the challenging environment"
+    },
+    {
+      "name": "resistance_selection_routine",
+      "description": "select resistance using records from the selection environment"
+    },
+    {
+      "name": "resistance_combined",
+      "description": "combine resistance information from both environments"
+    },
+    {
+      "name": "production_selection",
+      "description": "select on production traits as the comparator objective"
+    }
+  ],
+  "selection_strategies": [
+    "resistance_selection_challenge: select resistance using records from the challenging environment",
+    "resistance_selection_routine: select resistance using records from the selection environment",
+    "resistance_combined: combine resistance information from both environments",
+    "production_selection: select on production traits as the comparator objective"
+  ],
+  "primary_metric": "annual genetic response in the target objective",
+  "secondary_metrics": [
+    "correlated response by environment",
+    "accuracy",
+    "economic response"
+  ],
+  "trait": "non-specific disease resistance and production",
+  "species": "meat rabbits",
+  "breeding_program_type": "closed nucleus with selection- and challenge-environment records",
+  "simulation_engine": "SelAction",
+  "simulation_horizon": "steady-state annual response",
+  "replication": "deterministic SelAction calculations",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "resistance_selection_challenge",
+      "resistance_selection_routine",
+      "resistance_combined",
+      "production_selection"
+    ],
+    "auxiliary_axes": [
+      "selection objective",
+      "recording environment",
+      "trait information"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "closed nucleus of 140 dams and 35 sires",
+      "reported genetic covariance parameters"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "annual genetic response in the target objective for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

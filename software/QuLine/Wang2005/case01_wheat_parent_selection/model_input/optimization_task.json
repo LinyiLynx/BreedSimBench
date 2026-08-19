@@ -1,0 +1,67 @@
+{
+  "case_id": "QuLine_Wang2005_wheat_parent_selection",
+  "objective": "Choose parents and crosses that maximize the chance of recovering the target quality genotype.",
+  "decision_variable": "parental combination and use of known gene information",
+  "candidate_options": [
+    {
+      "name": "phenotype_only_parent_choice",
+      "description": "choose parents using phenotype and pedigree without explicit target-gene states"
+    },
+    {
+      "name": "gene_informed_parent_choice",
+      "description": "choose parents using known quality-gene information and simulated segregation"
+    },
+    {
+      "name": "target_genotype_cross_ranking",
+      "description": "rank crosses by simulated probability of recovering the desired multilocus genotype"
+    }
+  ],
+  "selection_strategies": [
+    "phenotype_only_parent_choice: choose parents using phenotype and pedigree without explicit target-gene states",
+    "gene_informed_parent_choice: choose parents using known quality-gene information and simulated segregation",
+    "target_genotype_cross_ranking: rank crosses by simulated probability of recovering the desired multilocus genotype"
+  ],
+  "primary_metric": "probability of recovering the target quality genotype",
+  "secondary_metrics": [
+    "expected breeding value of selected lines",
+    "population size required",
+    "selection cycles"
+  ],
+  "trait": "wheat end-use quality controlled by known genes and quantitative background",
+  "species": "wheat",
+  "breeding_program_type": "quality breeding through parent choice and multigeneration line selection",
+  "simulation_engine": "QuLine",
+  "simulation_horizon": "one complete line-development pathway",
+  "replication": "simulation runs reported in the article",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "phenotype_only_parent_choice",
+      "gene_informed_parent_choice",
+      "target_genotype_cross_ranking"
+    ],
+    "auxiliary_axes": [
+      "parental cross",
+      "gene-information use",
+      "selection intensity"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "same target genotype across candidate crosses",
+      "QuLine segregation and selection process"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "probability of recovering the target quality genotype for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

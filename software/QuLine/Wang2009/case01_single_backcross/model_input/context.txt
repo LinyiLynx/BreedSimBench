@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: QuLine_Wang2009_single_backcross
+engine: QuLine
+species_or_population: self-pollinating crop model
+breeding_program_type: introgression and line development using a single-backcross design
+trait: target donor allele plus elite quantitative background
+simulation_horizon: complete introgression and line-development sequence
+replication_semantics: simulation runs reported in the article
+
+DECISION
+introgression cross design and selection schedule
+
+CANDIDATE STRATEGIES
+- pedigree_crossing_baseline: advance a conventional cross without the designated single backcross
+- single_backcross: make one backcross to the recurrent parent before line advancement
+- single_backcross_with_markers: combine the single backcross with marker-assisted selection
+
+SCENARIO AXES
+- cross design
+- selection intensity
+- trait genetic architecture
+
+FIXED DESIGN
+- same donor and recurrent-parent definitions
+- comparable candidate effort across strategies
+
+METRICS
+- primary: frequency of superior target lines recovered
+- recurrent-parent genome recovery
+- population size
+- generation requirement
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

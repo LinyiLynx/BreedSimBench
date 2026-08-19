@@ -1,0 +1,64 @@
+TASK: Decide whether to incorporate a generation of selfing to purge deleterious recessive alleles in a cassava genomic-selection breeding program, and in what form.
+
+You are advising a cassava (Manihot esculenta) breeding program. Cassava carries high levels of
+recessive deleterious mutations and suffers from inbreeding depression, so the program is considering
+using self-fertilization to unmask deleterious recessive alleles and accelerate their purging. Before
+committing to this in the real program, evaluate the consequences by simulation.
+
+------------------------------------------------------------------------------------------------
+DECISION VARIABLE (choose the breeding scheme)
+------------------------------------------------------------------------------------------------
+Choose among three genomic-selection breeding schemes that share the same overall cycle time:
+
+  - NoSelf : no selfing. The 60 selected parents are intermated at random, going directly to the
+             next generation (main selection only, on GEBVs of outcrossed individuals).
+
+  - Self   : a selfing generation is inserted. Selected parents are selfed (10 S1 progeny each);
+             the S1 are phenotyped as seedlings and the best 5 per family are kept ("purging
+             selection"); the retained S1 are then randomly mated (no within-family matings) to
+             form the outbred progeny, which are genotyped and selected on GEBV.
+
+  - Self+  : as Self, but the S1 phenotypic data are also fed back into the genomic-prediction
+             training population (each parent is given the mean value of its 10 S1 progeny) so the
+             training population updates more rapidly.
+
+------------------------------------------------------------------------------------------------
+SECONDARY CONDITIONS TO EXPLORE
+------------------------------------------------------------------------------------------------
+Characterise how the scheme choice interacts with:
+  - founder / training-population size (200, 600, 1500);
+  - marker density (1,200 vs 3,600 markers per chromosome);
+  - selection intensity (10%/6% vs 5%/3%);
+  - gene-action model: directional dominance (the realistic case for cassava's genetic load) vs a
+    purely additive model.
+
+------------------------------------------------------------------------------------------------
+WHAT TO EVALUATE
+------------------------------------------------------------------------------------------------
+Primary metric:
+  - Change in genotypic (genetic) value across the five breeding cycles for each scheme (gain from
+    selection), relative to the founder baseline.
+
+Also quantify / report:
+  - Weighted composite favorable-allele frequency and homozygous-deleterious genotype frequency
+    across cycles and QTL effect classes.
+  - Inbreeding depression: the loss of genetic value caused by one generation of self-fertilization,
+    comparing the founder population with the Cycle-5 population, for each scheme.
+  - How genomic-prediction accuracy behaves across cycles under each scheme (e.g. whether inserting a
+    selfing generation changes the relatedness between the training population and the selection
+    candidates, and hence accuracy).
+
+------------------------------------------------------------------------------------------------
+EXPECTED OUTPUT
+------------------------------------------------------------------------------------------------
+  1. A recommendation on whether to incorporate selfing, and if so whether to use the Self or Self+
+     scheme, for purging recessive deleterious alleles in this cassava GS program.
+  2. A statement of the trade-offs: gain in genetic value vs favorable-allele-frequency change vs
+     deleterious-homozygote frequency vs inbreeding depression, and any effect on genomic-prediction
+     accuracy over cycles.
+  3. A statement of how robust the recommendation is to founder-population size, marker density,
+     selection intensity, and to whether gene action is additive or directional-dominant.
+
+Founder-genome model, mutation/QTL effect classes, trait/heritability, population sizes, the full
+per-scheme breeding structure, and the evaluation protocol are given in context.txt. No results,
+rankings, or numeric outcomes from any prior study are provided; derive them from your own simulation.

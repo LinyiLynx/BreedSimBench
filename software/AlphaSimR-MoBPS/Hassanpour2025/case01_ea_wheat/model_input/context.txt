@@ -1,0 +1,185 @@
+SIMULATION CONTEXT -- Hassanpour2025 evolutionary-algorithm optimization of wheat breeding programs
+
+This describes the modeling setup AI4B should reason over. It contains ONLY design specifications
+(simulators, genome/marker and cost models, baseline schemes, design parameters, constraints,
+objectives, horizon, replication). It contains NO results, NO optimized parameter values, and NO
+statement of how much the optimized designs improve over the baselines.
+
+0. OVERVIEW
+   Two independent wheat breeding programs are each given a realistic BASELINE scheme and then
+   (re)optimized under a FIXED annual budget by jointly tuning many design parameters:
+     - Program 1: a WHEAT LINE breeding scheme, simulated with AlphaSimR (v1.5.3).
+     - Program 2: a WHEAT HYBRID breeding scheme, simulated with MoBPS (v1.11.64).
+   The same optimization framework (a stochastic-simulation + evolutionary-algorithm pipeline) is
+   applied to both, demonstrating that it is backend-simulator-agnostic. Each candidate design is
+   scored by simulating the whole program over 20 years and estimating the objective from replicate
+   runs; the evolutionary algorithm proposes, evaluates, and refines designs iteratively.
+
+===================================================================================================
+PROGRAM 1 -- WHEAT LINE BREEDING (AlphaSimR)
+===================================================================================================
+
+1.1 BASELINE SCHEME (the starting point to be improved; see image_01_line_scheme.png)
+   - Based on the "GS-constrained" wheat line scheme of Bancic et al. (2024).
+   - Year 1: initial crosses from 50 potential parents. Year 2: F1 -> doubled-haploid (DH) lines;
+     rapid recurrent genomic selection (GS) applied at the DH stage; parents recycled for the next
+     cycle. Years 3-6: advance selected lines through preliminary (PYT), advanced (AYT), and elite
+     (EYT) yield trials in multiple environments; release the best line as a variety.
+   - GS model trained with two years of data from PYT/AYT/EYT advanced lines.
+   - Baseline sizes/costs (fixed cost model, per breeding cycle; total 504,000 $/cycle):
+       Year 1  Cross     30 $/cross   ; baseline 100 crosses
+       Year 2  Grow F1s  30 $/plant
+       Year 2  Make DHs  30 $/plant   ; baseline ~8,900 DH (i.e., ~89 DH per cross)
+       Year 2  Genotype  15 $/plant
+       Year 3  PYT       20 $/plot, 5 environments  ; baseline 500 entries
+       Year 4  AYT       50 $/plot, 15 environments ; baseline 50 entries
+       Year 5  EYT       50 $/plot, 20 environments ; baseline 10 entries
+     (In the baseline, 20% of the 50 parents are replaced each cycle on DH-stage GEBV.)
+
+1.2 DESIGN PARAMETERS TO OPTIMIZE (6)
+   1. n_Cross           number of crosses to start a cycle
+   2. n_DH              DH lines produced per cross
+   3. n_PYT             entries per preliminary yield trial
+   4. n_AYT             entries per advanced yield trial
+   5. n_EYT             entries per elite yield trial
+   6. n_ParentsReplace  number of new inbred parents selected each cycle (on DH-stage GEBV) to
+                        replace the oldest parents
+
+1.3 DESIGN-SPACE CONSTRAINTS (fixed annual budget = 504,000 $)
+   n_Cross, n_DH, n_PYT, n_AYT, n_EYT, n_ParentsReplace >= 0
+   n_Cross >= n_DH
+   n_PYT >= n_AYT >= n_EYT
+   n_Cross <= 500                       (logistical cap on crosses)
+   n_PYT   <= 1000                      (max PYT field capacity)
+   n_ParentsReplace <= 50               (cannot exceed the 50 parents)
+   Budget:  n_Cross*60 + n_Cross*n_DH*45 + n_PYT*100 + n_AYT*750 + n_EYT*1000 <= 504000
+   (Note: these per-unit coefficients are the budget-equation costs used for optimization; they
+   aggregate the Year-1/Year-2 crossing+DH+genotyping and the yield-trial costs.)
+
+1.4 OBJECTIVES (two, handled separately)
+   (a) Gain only:      m(x) = g(x)
+       g(x) = genetic gain in the DH lines after 20 years of breeding for design x.
+   (b) Gain + diversity: m(x) = 0.8*g(x) + 0.2*(20*sqrt(f(x)))
+       f(x) = genetic variance in the breeding values of the DH lines; the genetic standard
+       deviation sqrt(f) is scaled by 20 to put it on a similar scale to g (based on a ~2-unit
+       genetic-gain SD in Bancic et al. 2024), then weighted 80/20.
+   Neither m nor g is available in closed form; both are estimated from stochastic simulation.
+
+1.5 SIMULATION / SEARCH SETTINGS (line program)
+   - Simulator: AlphaSimR v1.5.3. Baseline simulation script from Bancic et al. (2024)
+     (HighlanderLab/jbancic_alphasimr_plants), adapted to the evolutionary-algorithm framework of
+     Hassanpour et al. (2024) (AHassanpour88/Evolutionary_Snakemake, script_wheatline).
+   - Initialization: 1000 candidate designs sampled uniformly from initial ranges (below); all
+     cost-linked continuous variables are scaled to match the budget.
+   - Initial ranges:  n_Cross 50-150 ; n_DH 50-n_Cross ; n_PYT 300-700 ; n_AYT 20-80 ;
+     n_EYT 5-20 ; n_ParentsReplace 5-50. (Parameters may move outside these ranges during
+     optimization unless bounded by the hard constraints in 1.3.)
+   - Iterations: a fixed 150 EA iterations (short runtime; ~1 min and 0.5 GB per simulation).
+   - Final assessment of the suggested optimum: genetic gain and diversity at the DH stage per
+     breeding cycle, based on 100 independent simulation runs.
+
+===================================================================================================
+PROGRAM 2 -- WHEAT HYBRID BREEDING (MoBPS)
+===================================================================================================
+
+2.1 BASELINE SCHEME (see image_02_hybrid_scheme.png)
+   - Two-part-style hybrid program (after Gaynor et al. 2017): a population-improvement component
+     (recurrent GS to raise mean genomic value) and a product-development component (identify and
+     build hybrids). Female and male pools are bred in parallel.
+   - Stages: Year 1 Cross (100 crosses/side); Years 2-3 DH (10,000/side; 100 DH per cross);
+     Year 4 headrows (HDRW) with visual selection then genotyping for marker-assisted selection
+     (MAS); Year 5 OBS1 (500/side) with GS for GY and PC and testcross production (TC1) with two
+     testers; Year 6 OBS2 (300/side) and TC1 yield trials; Year 7 OBS3 (30/side) and TC2 yield
+     trials; hybrid production from the 30 best females x 30 best males, top 15 hybrids selected;
+     Year 8 optional replicated female testcross yield trial (repTC2 YT) and hybrid yield trial.
+   - Parent recycling (baseline): 60% from OBS3, 10% from OBS2, 10% from OBS1, 20% new material
+     (introduced by simulated slow recurrent selection, per Pook et al. 2025).
+   - Genome/traits: 21 chromosomes, 1.43 Morgan each, 1,000 bi-allelic SNPs per chromosome
+     (MoBPS founder.simulation()). Three traits: grain yield (GY), protein content (PC), recessive
+     disease (RD), each with separate per-se (parental-line) and cross (hybrid) realizations
+     (per Pook et al. 2025). Correlations: per-se vs cross 0.2 (PC), 0.1 (RD); GY is a hybrid-only
+     trait, correlated -0.6 with PC. Phenotyping in 10 environments; GxE via trait x environment
+     variants (Kronecker product of a 5x5 trait matrix and a 10x10 environment matrix, environment
+     correlations 0.6-0.8, projected to positive-semi-definite). Per subtrait: 300 additive + 30
+     dominant QTLs, effects drawn from a Gaussian. Index weights: GY = 3 units/genetic-SD (most
+     important), PC = 1, RD = 1. QTL effects scaled to genetic mean 100 and genetic variance 10 in
+     generation 1. MAS uses 15% of true QTL positions (resampled each use) in linear regression.
+   - Baseline stage costs and per-trait heritabilities are given in the cost table of the source
+     (grain-yield h2 rising from ~0.4 per se to 0.6 GCA to 0.8 hybrid across stages); the full
+     per-stage cost/h2 table is reproduced in optimization_task.json constraints.
+   - "Filling": the scheme is run as overlapping year-shifted cohorts so all five stages
+     (Cross, DH, OBS1, OBS2, OBS3) are simultaneously occupied by genetically distinct cohorts.
+
+2.2 DESIGN PARAMETERS TO OPTIMIZE (17)
+   1.  rep_TC2_YTf        binary: run a second female testcross yield trial in year 8 (1) or not (0)
+   2.  n_Crossf           crosses, female side
+   3.  n_Crossm           crosses, male side
+   4.  n_DHf              total DH lines, female side
+   5.  n_DHm              total DH lines, male side
+   6.  n_OBS1f            OBS1 lines, female
+   7.  n_OBS1m            OBS1 lines, male
+   8.  n_OBS2f            OBS2 lines, female
+   9.  n_OBS2m            OBS2 lines, male
+   10. n_OBS3f            OBS3 lines, female
+   11. n_OBS3m            OBS3 lines, male
+   12. n_OBS1f_Share      share of recycled parents from the OBS1 female cohort
+   13. n_OBS2f_Share      share of recycled parents from the OBS2 female cohort
+   14. n_OBS3f_Share      share of recycled parents from the OBS3 female cohort
+   15. n_OBS1m_Share      share of recycled parents from the OBS1 male cohort
+   16. n_OBS2m_Share      share of recycled parents from the OBS2 male cohort
+   17. n_OBS3m_Share      share of recycled parents from the OBS3 male cohort
+   (Cohort sizes are integers; shares are continuous in [0,1]; rep_TC2_YTf is binary.)
+
+2.3 DESIGN-SPACE CONSTRAINTS (fixed annual budget = 2,363,550 $)
+   all continuous variables >= 0
+   n_OBS3f >= 15  and  n_OBS3m >= 15          (minimum variation before product development)
+   n_OBS1f_Share + n_OBS2f_Share + n_OBS3f_Share = 0.8   (=> 20% new material each year, female)
+   n_OBS1m_Share + n_OBS2m_Share + n_OBS3m_Share = 0.8   (=> 20% new material each year, male)
+   Budget:
+     (n_Crossf + n_Crossm)*30
+   + (n_DHf   + n_DHm)*80
+   + (n_OBS1f + n_OBS1m)*620
+   + (n_OBS2f + n_OBS2m)*240
+   + n_OBS3m*490 + n_OBS3f*(490 + 50*rep_TC2_YTf)   <= 2,363,550
+
+2.4 OBJECTIVE (hybrid program)
+   Maximize discounted genetic gain over 20 years, averaged over the two sides:
+     m(x) = 0.5*(g_f(x) + g_m(x)),  with  g_s(x) = sum over t=1..20 of  g_{s,t}(x) / (1+r)^t
+   where g_{s,t} is the expected genetic gain from year 0 to year t on side s (female/male), and
+   r = 0.05 (5%): earlier genetic progress is weighted more heavily than later progress.
+
+2.5 SIMULATION / SEARCH SETTINGS (hybrid program)
+   - Simulator: MoBPS v1.11.64. Simulation script: AHassanpour88/Evolutionary_Snakemake,
+     script_wheathybrid. Only the population-improvement component is optimized; product
+     development is simplified (final selection steps not used in recycling are excluded, assumed
+     similar across designs).
+   - Initialization: 2000 candidate designs sampled uniformly from initial ranges (below);
+     rep_TC2_YTf drawn from a Bernoulli(0.5); cost-linked parameters scaled to the budget.
+   - Initial ranges: n_Crossf,m 50-150 ; n_DHf,m 8000-12000 ; n_OBS1f,m 400-600 ;
+     n_OBS2f,m 200-400 ; n_OBS3f,m 15-50 ; each *_Share 0-0.8.
+   - Iterations: no fixed termination criterion (high per-simulation cost, ~40 min and 8 GB per
+     simulation, 2 cores); stopping judged by visual assessment of convergence.
+   - Final assessment: true genomic values of male/female crosses per breeding cycle and genetic
+     diversity (share of heterozygous markers), based on 100 independent runs for the suggested
+     optimum and the baseline.
+
+===================================================================================================
+OPTIMIZATION FRAMEWORK (shared; the "how", not the "what")
+===================================================================================================
+   - An evolutionary algorithm (EA) searches the mixed continuous/discrete/binary design space
+     under the constraints above. Each generation: evaluate candidate designs by stochastic
+     simulation (Step 2), select promising settings (Step 3), and generate new candidate designs by
+     mutation/recombination of parameters (Step 4). Cost-linked parameters are always rescaled so
+     designs respect the budget.
+   - "Linked" parameters: mutations can act jointly on parameters whose product/sum is meaningful
+     (e.g., n_Cross x n_DH = total DH lines in the line program; the three OBS shares summing to 0.8
+     per side in the hybrid program), so a mutation on one has a 50% chance of adjusting a partner
+     to preserve the linked quantity; mutation rates on linked parameters are halved.
+   - Distributed with Snakemake (v7.21.0) over a SLURM cluster.
+
+NOTE ON SCOPE
+This context defines the two baseline schemes, the design parameters, the constraints/budgets, the
+objectives, and the search method only. The optimized (recommended) parameter values, the size and
+direction of any improvement over the baselines, and any genetic-gain / diversity outcome numbers
+are deliberately NOT included here; producing the recommended designs and their justification is
+the task.

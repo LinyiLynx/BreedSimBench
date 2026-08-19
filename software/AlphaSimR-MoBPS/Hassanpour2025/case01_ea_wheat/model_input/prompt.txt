@@ -1,0 +1,62 @@
+TASK FOR AI4B (breeding-simulation decision-support agent)
+
+You are advising the (re)design of realistic WHEAT breeding programs. For each of two
+independent programs you are given a fully specified BASELINE breeding scheme (its stages,
+cohort sizes, costs, and a fixed annual budget). Your job is to search the space of feasible
+program designs and recommend a design that maximizes the stated breeding objective WITHOUT
+increasing the budget.
+
+There are TWO programs to advise on (treat them as two separate optimization problems):
+
+PROGRAM 1 -- WHEAT LINE breeding program (simulated with AlphaSimR)
+  Decide six design parameters simultaneously:
+    1. n_Cross           = number of crosses among parents to start a breeding cycle
+    2. n_DH              = number of doubled-haploid (DH) lines produced per cross
+    3. n_PYT             = number of entries in the preliminary yield trial
+    4. n_AYT             = number of entries in the advanced yield trial
+    5. n_EYT             = number of entries in the elite yield trial
+    6. n_ParentsReplace  = number of inbred parents replaced each cycle (chosen on DH-stage GEBV)
+  Fixed annual budget = 504,000 $ (cost model and hard constraints are in context.txt /
+  optimization_task.json). Two breeding objectives are to be handled separately:
+    (a) maximize genetic gain only;
+    (b) a balanced objective giving 80% weight to genetic gain and 20% to maintaining genetic
+        diversity.
+  The image image_01_line_scheme.png shows the baseline line-breeding scheme.
+
+PROGRAM 2 -- WHEAT HYBRID breeding program (simulated with MoBPS)
+  Decide seventeen design parameters simultaneously (per-side crosses, DH numbers, and trial
+  sizes for the female and male pools; the shares of parents recycled from the OBS1/OBS2/OBS3
+  cohorts; and a binary decision on whether to run a second female testcross yield trial).
+  Fixed annual budget = 2,363,550 $ (cost model and constraints in context.txt /
+  optimization_task.json). Objective: maximize discounted genetic gain over 20 years (future
+  gains discounted at 5% per year), averaged over the female and male sides.
+  The image image_02_hybrid_scheme.png shows the baseline hybrid-breeding scheme.
+
+THE DECISION
+For each program, choose values for ALL of its design parameters at once so that the program
+stays within its fixed budget and satisfies the listed constraints, while optimizing the stated
+objective. The parameters interact (e.g., more crosses vs. more DH lines per cross; larger early
+trials vs. larger late trials; more parents replaced vs. fewer), so this is a joint,
+multi-parameter optimization, not a one-parameter sweep.
+
+WHAT TO DELIVER (for EACH program)
+  - A recommended set of values for every design parameter, satisfying the budget and constraints.
+  - The reasoning behind the recommended design: which trade-offs you are making (e.g., number of
+    crosses vs. progeny per cross; investment in early vs. late yield-trial stages; rate of parent
+    turnover; for the hybrid program, whether the second female testcross yield trial is worth its
+    added generation interval), and why they should improve the objective at equal budget.
+  - For the line program, provide BOTH a gain-only design and a balanced (gain + diversity) design,
+    and explain how the recommended design changes when 20% weight is placed on diversity.
+  - A brief statement of how confident you are that the recommended design is near-optimal and what
+    would change it (e.g., different budget, different objective weights).
+
+MODELING APPROACH
+Each candidate design is evaluated by stochastic simulation of the breeding program over a
+20-year horizon (AlphaSimR for the line program; MoBPS for the hybrid program), and the objective
+is estimated from replicate simulations. Because the objective cannot be computed in closed form
+and the design space is large and mixed (continuous and discrete/binary variables), an
+optimization strategy that can jointly tune many interacting parameters under constraints is
+appropriate (the authors use an evolutionary-algorithm search wrapped around the simulator). The
+full simulation setup, genome/marker and cost models, design-space constraints, objectives,
+horizon, and replication for both programs are specified in context.txt and optimization_task.json.
+The baseline schemes are illustrated in image_01_line_scheme.png and image_02_hybrid_scheme.png.

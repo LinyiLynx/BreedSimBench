@@ -1,0 +1,80 @@
+SIMULATION CONTEXT - Conventional wheat inbred-line breeding program (PS vs GS)
+
+================================================================================
+SIMULATION ENGINE
+================================================================================
+ADAM (Liu et al., 2019) - a stochastic simulation tool for pedigree- and population-level
+breeding-program simulation. It simulates overlapping breeding cycles year by year, with QTL and
+marker genotypes, phenotypes, true breeding values, (genomic) breeding-value prediction, and
+selection at each stage. Plotting/summaries done externally (R).
+
+================================================================================
+FOUNDER GENOME
+================================================================================
+- Founder genome derived from a realized commercial wheat genotype data set (Cericola et al.,
+  2017; 988 F6 lines from three breeding cycles), read into ADAM.
+- 21 chromosomes; SNPs evenly distributed across the genome.
+- Total 9582 loci; 1039 of them randomly assigned as QTL coding for the traits under selection,
+  the remaining loci serve as genetic markers.
+
+================================================================================
+TRAITS (three correlated traits, recorded at different stages)
+================================================================================
+- BVP  = breeder's visual preference : heritability h2 = 0.1 (recorded at F2 and F4).
+- PYT  = yield at preliminary yield trial : plot heritability h2_plot = 0.2 (recorded at F5).
+- AYT  = yield at advanced yield trial : plot heritability h2_plot = 0.3 (recorded at F6/F7).
+  AYT is the BREEDING GOAL (economic weight is placed on AYT).
+- Phenotype model: y = g + e (g = true additive genetic value, e = residual).
+- Genetic and residual correlations among the three traits are specified through an additive
+  genetic covariance matrix; the PYT-AYT genetic correlation is the factor varied in this study
+  (0.1, 0.3, 0.5, 0.7, 0.9); BVP-with-yield correlation fixed at 0.1.
+
+================================================================================
+BREEDING PROGRAM STRUCTURE (one cycle = F1 -> F8, ~8 years; see input_images/)
+================================================================================
+- The program runs for 25 years; a new cycle is initiated every year, so up to eight cycles are
+  active simultaneously and information flows between cycles each year.
+- Parent selection: years 1-7 parents drawn from the base population; from year 8 onward parents
+  are selected from previous cycles.
+
+  F1 : 100 families created from crosses.
+  F2 : 100 plots x 30 plants; within each F1 family the 8 highest-ranking single plants are
+       selected on BVP.
+  F3 : each family in 3 plots (yield-type evaluation); the top 75 of 100 families advance.
+  F4 : 75 families in un-replicated trials; 10 plants/family selected on BVP via single-seed
+       descent (SSD) -> 750 lines advance.
+  F5 (PYT) : 750 lines, 50 genetically identical plants/line, un-replicated preliminary yield
+       trial; 150 lines selected on yield.
+  F6 (AYT) : 150 lines in advanced yield trial, replicated 3x across 3 locations (no GxE
+       assumed).
+  F7 : 30 best lines re-evaluated for yield; 5 best selected and selfed.
+  F8 : final product (the inbred line / variety).
+
+================================================================================
+SELECTION STRATEGIES TO COMPARE
+================================================================================
+- PS (phenotypic selection): breeding values predicted from phenotypic (and plot-yield) records
+  with a linear model; selection at each stage on those predictions.
+- GS (genomic selection): identical program, but from F5 onward selection uses genomic estimated
+  breeding values (GEBV) predicted with genome-wide markers and a reference (training) population
+  of previously genotyped+phenotyped lines. Reference population starts at year 16 (cycle 16) with
+  750 genotypes and grows by 750 genotypes each year. The first 8 years are a phenotypic burn-in;
+  genomic information enters in year 9.
+
+================================================================================
+EVALUATION PROTOCOL
+================================================================================
+- Each scenario (strategy x correlation level) replicated 10 times.
+- Annual genetic gain: regress mean true breeding value of AYT on year over years 9-25, per
+  replicate; report mean and standard deviation across replicates.
+- Selection accuracy: correlation between predicted breeding value and true breeding value in each
+  cycle (PS: plot phenotype vs TBV; GS: plot GEBV vs TBV).
+- Additive genetic variance: computed at generation F5 (highest selection intensity) both within a
+  single cycle and across the 25-year horizon.
+
+================================================================================
+DECISION TO SUPPORT
+================================================================================
+Recommend PS vs GS for this program, quantify the change in annual genetic gain, describe how the
+PYT-AYT genetic correlation modulates the outcome (and for which trait), and characterise the
+genetic-variance trade-off over the program horizon.

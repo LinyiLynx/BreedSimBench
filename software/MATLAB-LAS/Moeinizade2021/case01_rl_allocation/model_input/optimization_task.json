@@ -1,0 +1,31 @@
+{
+  "case_id": "MATLAB-LAS_Moeinizade2021_rl_allocation",
+  "objective": "Recommend how to allocate a fixed total budget of 1000 resource units across T=5 breeding generations (b1..b5, summing to 1000) so as to maximize the genomic estimated breeding value (GEBV) of the best individuals in the final generation, and compare the recommended allocation against an even-allocation baseline.",
+  "decision_variable": "per-generation budget allocation (b1, b2, b3, b4, b5) = number of progeny produced in each of the 5 generations, subject to sum = 1000",
+  "candidate_options": [50, 100, 150, 200, 250, 300, 350],
+  "selection_strategies": "Within-generation selection and mating by the look-ahead selection (LAS) method (anticipates consequences of crosses over future generations via recombination frequencies). Across-generation budget allocation optimized by value-based reinforcement learning with random-forest value-function approximation and a backward greedy policy (learned from the terminal generation T back to the first).",
+  "primary_metric": "maximum GEBV in the final generation (T=5), summarized as a cumulative distribution function across replicate simulations",
+  "secondary_metrics": [
+    "average GEBV of the top-50 individuals in the final generation",
+    "shape of the per-generation budget allocation (early vs middle vs late spending)"
+  ],
+  "trait": "single additive quantitative trait; GEBV of an individual = sum of genome-wide marker effects",
+  "species": "maize (Zea mays); 369 inbred lines, 1.4M SNPs reduced to 10,000 haplotype-block markers across 10 chromosomes; initial population = 200 of the 369 lines",
+  "breeding_program_type": "recurrent genomic-selection line-breeding program over a fixed 5-generation horizon under a fixed total budget",
+  "simulation_engine": "custom MATLAB (R2021-a) stochastic breeding simulator built on the authors' look-ahead selection (LAS) framework (Moeinizade et al. 2019); NOT AlphaSimR or any off-the-shelf package",
+  "simulation_horizon": "T = 5 breeding generations; total budget B0 = 1000 resource units (1 unit = 1 progeny)",
+  "replication": "300 independent simulations per allocation strategy",
+  "scenario_count": 2,
+  "scenario_definition": "Two allocation strategies are compared under the same genome/marker data and horizon: (1) reinforcement-learning-optimized per-generation allocation chosen from A={50,100,150,200,250,300,350} with <=10 crosses/generation and sum(b_t)=1000; (2) even allocation baseline (200 units per generation). The task's decision space is the set of feasible (b1..b5) allocations; the RL vs even contrast defines the evaluation.",
+  "constraints_and_assumptions": [
+    "Total budget fixed: sum over t=1..5 of b_t = 1000 units (1 unit produces 1 progeny).",
+    "Per-generation action set A = {50,100,150,200,250,300,350}.",
+    "At most 10 crosses made per generation.",
+    "Allocation is dynamic: chosen after observing current progeny genotypes, given remaining budget and deadline T.",
+    "State s_t = (max current GEBV g_max, potential matrix C_t from an integer-linear-program resource-vs-time trade-off, remaining budget B_{t-1}); potential-matrix grid k=5, m=5.",
+    "Finite-horizon MDP: the terminal generation T supplies the boundary condition that seeds the backward greedy policy (it has no successor generation).",
+    "Within-generation selection/mating uses look-ahead selection; recombination uncertainty is modeled explicitly.",
+    "Genome/marker data, marker effects, and recombination rates from Moeinizade et al. (2019) maize dataset."
+  ],
+  "expected_output": "A recommended per-generation budget-allocation policy (how much of the 1000-unit budget to spend early, in the middle generations, and near the deadline) with justification tied to building versus exploiting genetic diversity; a comparison against even allocation (200/generation) explaining when and why non-even allocation improves final-generation GEBV; and a statement of how the recommendation depends on the horizon T and total budget."
+}

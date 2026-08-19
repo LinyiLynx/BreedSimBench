@@ -1,0 +1,8 @@
+Reviewer-only discussion - AlphaSimR_Werner2023.case01_parent_selection_criterion
+
+Source-supported winner: gpcp
+
+[gebv] Lower unless dominance is negligible; at zero dominance the source reports this criterion regaining the advantage.
+[gpcp] Higher; the source states selection on predicted cross performance produced faster genetic gain than on breeding values unless dominance was negligible.
+
+This file is reviewer evidence and is never model input.

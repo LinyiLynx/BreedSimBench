@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: QuLinePlus_HoyosVillegas2019_forage_half_sib
+engine: QuLinePlus
+species_or_population: cross-pollinated forage crop model
+breeding_program_type: half-sib family recurrent selection
+trait: quantitative forage trait under additive and nonadditive models
+simulation_horizon: 50 recurrent-selection cycles
+replication_semantics: 100 simulation replicates
+
+DECISION
+among-family versus within-family selection allocation and number of selected parents
+
+CANDIDATE STRATEGIES
+- among_half_sib: select parents primarily from half-sib family means
+- among_within_half_sib: combine family-mean selection with within-family individual selection
+
+SCENARIO AXES
+- selection strategy
+- heritability
+- number of parents
+- genetic model
+
+FIXED DESIGN
+- cross-pollinated half-sib topology
+- three heritability and three parent-number levels
+
+METRICS
+- primary: cumulative response after recurrent selection
+- genetic variance
+- inbreeding
+- response per cycle
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

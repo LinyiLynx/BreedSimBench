@@ -1,0 +1,25 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_Batista2021.case02_culling_level_policy",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "figS1.jpg",
+      "media_type": "image/jpeg",
+      "role": "Supplementary S1 selection-scheme schematic; the stage-one node carries the two alternative retention sizes that define this decision.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values"
+    }
+  ],
+  "joint_interpretation": {
+    "required": false,
+    "instruction": "Interpret the active design image with prompt.txt and context.txt."
+  }
+}

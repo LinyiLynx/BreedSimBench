@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: QuLine_Ma2015_wheat_target_genotype
+engine: QuLine
+species_or_population: bread wheat
+breeding_program_type: line development from the Avalon by Cadenza reference cross
+trait: elite bread-wheat target genotype combining known loci and quantitative background
+simulation_horizon: one complete line-development cycle
+replication_semantics: 1000 simulation runs per design
+
+DECISION
+line-development method and early marker enrichment
+
+CANDIDATE STRATEGIES
+- F2_doubled_haploid: derive doubled haploids from F2 plants
+- recombinant_inbred_lines: advance recombinant inbred lines through repeated selfing
+- single_seed_descent: advance lines by single-seed descent
+- marker_enriched_SSD: apply F2 marker enrichment before single-seed descent
+
+SCENARIO AXES
+- line-development method
+- F2 marker enrichment
+- population size
+
+FIXED DESIGN
+- Avalon by Cadenza reference population
+- common target genotype
+
+METRICS
+- primary: probability of recovering the defined target genotype
+- population size
+- generations
+- number of marker assays
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

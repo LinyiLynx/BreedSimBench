@@ -1,0 +1,18 @@
+Breeding-program context
+
+Engine: AlphaSimR
+Species or population: sweet corn / maize (Zea mays L.)
+
+Program and simulation details:
+- Figure 1 defines the overlapping public/private line-development program and its recurrent public-parent feedback.
+- The endpoint is the declared parent-pool metric, not the TC3 hybrid endpoint and not an unregistered subset of the parent pool.
+- The annual program reaches a steady state with seven concurrent cohorts before scored candidate comparison.
+- The exact integer allocations implement the declared 1:3, 1:1, 3:1 and 0:1 old-to-new replacement designs for a 50-parent public block.
+
+Atomicity boundary:
+- The only candidate-varying field is `parental_substitution_rate`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other decision variables belong to separate atomic tasks.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the conventional overlapping sweet-corn breeding program and public-parent feedback.

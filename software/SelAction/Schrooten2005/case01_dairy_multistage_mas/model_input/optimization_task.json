@@ -1,0 +1,68 @@
+{
+  "case_id": "SelAction_Schrooten2005_dairy_multistage_mas",
+  "objective": "Choose where marker information should enter a multistage dairy program to improve response under resource constraints.",
+  "decision_variable": "marker-information stage, embryo selection, and number of progeny-tested bulls",
+  "candidate_options": [
+    {
+      "name": "conventional_multistage",
+      "description": "use pedigree and progeny-test information without markers"
+    },
+    {
+      "name": "marker_early_stage",
+      "description": "add marker information before progeny testing"
+    },
+    {
+      "name": "marker_plus_embryo_selection",
+      "description": "combine marker-assisted early selection with embryo-stage selection"
+    }
+  ],
+  "selection_strategies": [
+    "conventional_multistage: use pedigree and progeny-test information without markers",
+    "marker_early_stage: add marker information before progeny testing",
+    "marker_plus_embryo_selection: combine marker-assisted early selection with embryo-stage selection"
+  ],
+  "primary_metric": "annual genetic response in the breeding objective",
+  "secondary_metrics": [
+    "inbreeding",
+    "cost",
+    "selection accuracy",
+    "generation interval"
+  ],
+  "trait": "dairy aggregate breeding objective with marker-linked QTL information",
+  "species": "dairy cattle",
+  "breeding_program_type": "multistage sire-selection program with optional marker information and embryo selection",
+  "simulation_engine": "SelAction",
+  "simulation_horizon": "deterministic steady-state annual response",
+  "replication": "deterministic selection-index calculation; no stochastic replicate count",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "conventional_multistage",
+      "marker_early_stage",
+      "marker_plus_embryo_selection"
+    ],
+    "auxiliary_axes": [
+      "marker information",
+      "embryo selection",
+      "progeny-test capacity"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "multistage dairy gene flow",
+      "selection-index parameters held within matched scenarios"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "annual genetic response in the breeding objective for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

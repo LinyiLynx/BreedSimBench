@@ -1,0 +1,28 @@
+IMPORTANT DISCUSSION — SLiM_Somo2020_cassava_selfing (reviewer-only)
+Source: Somo & Jannink, bioRxiv 2020.04.04.025841 (2020). Language: English. CC0.
+Verbatim source quotes below; each is followed by a short 中文 note. Do NOT expose to the model.
+================================================================================
+
+[1] Directional dominance vs additive model (abstract / Results)
+"We found that genomic selection was less effective under the directional dominance model than under the additive models that have commonly been used in simulations."
+中文注: 关键警示——在真实的「方向性显性」遗传负荷模型下，基因组选择的效果比常用的「纯加性」模型差；用加性模型做模拟会高估育种收益。
+
+[2] Net multi-cycle gain not significant (Results)
+"This pattern meant that gain in genetic mean from generations 1 to 5 was not significant."
+中文注: 尽管第一轮收益快，但出现「先升—第三轮下降—第四五轮回升」的模式，导致第 1 到第 5 轮的总体遗传均值增益并不显著。
+
+[3] Selfing lowers training/candidate relatedness → lower prediction accuracy (abstract / Results)
+"While purging selection on selfed individuals was effective in the first breeding cycle, it was not effective in later cycles, an effect we attributed to the fact that the generation of selfing decreased the relatedness of the genomic prediction training population from selection candidates."
+中文注: 自交「净化选择」只在第一轮有效；之后失效，原因是自交这一代降低了「训练群体」与「候选群体」的亲缘关系。
+
+[4] Consequence for prediction accuracy (abstract)
+"That decreased relatedness caused genomic prediction accuracy to be lower in schemes incorporating selfing."
+中文注: 亲缘关系下降 → 含自交方案的基因组预测准确性更低。这是反对贸然加入自交代的核心机制。
+
+[5] Outbred improvement lower than intuited (abstract)
+"We found that selection on individuals partially inbred by one generation of selfing did increase mean genetic value of the partially inbred population, but that this gain was accompanied by a relatively small increase in favorable allele frequencies such that improvement in the outbred population was lower than might have been intuited."
+中文注: 对「部分自交个体」选择确实提高了该群体的均值，但有利等位基因频率只小幅上升，因此「异交群体」的改良低于直觉预期。
+
+[6] Why Self+ shows more inbreeding depression than Self (Discussion)
+"Thus, there was greater inbreeding depression under the Self+ than the Self scheme not because it was less effective at purging but because the Self+ population was less inbred than the Self population (Fig. 3, Supp. Fig. 1)."
+中文注: Self+ 的近交衰退比 Self 更大，并非净化效果差，而是因为 Self+ 群体本身近交程度更低；因此若要做净化，普通 Self 方案优于 Self+。

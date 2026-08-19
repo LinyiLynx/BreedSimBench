@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "MATLAB-LAS_Moeinizade2021_rl_allocation",
+  "engine_group": "MATLAB-LAS",
+  "simulation_engine": "MATLAB-LAS",
+  "doi": "10.1016/j.iswa.2022.200076",
+  "source_url": "",
+  "candidate_count": 7,
+  "decision_variable": "per-generation budget allocation (b1, b2, b3, b4, b5) = number of progeny produced in each of the 5 generations, subject to sum = 1000",
+  "model_input_answer_withheld": true
+}

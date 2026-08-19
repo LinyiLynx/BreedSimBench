@@ -1,0 +1,41 @@
+Breeding-program decision: mating strategy by cost with four recurrent cycles
+Species or population: bread wheat
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+At four recurrent cycles per year, which population-improvement selection strategy maximizes the year-20 genetic mean of doubled-haploid lines under each declared cost regime?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: population_improvement_selection_strategy
+- Decision type: categorical
+- Unit: strategy
+- Candidate levels:
+  - TwoPartTS: Truncation selection using the smaller parent set.
+  - TwoPartTSplus: Truncation selection using the larger parent set.
+  - TwoPartOCS: Joint optimal selection, diversity control and mate allocation.
+- Evaluation scenarios (score each independently):
+  - constrained_4cycles: four cycles under constrained annual genotyping cost
+    - Use 16 crosses and 160 candidates per cycle.
+    - Use 8 parents for TS, 32 for TS+, and the gain-maximizing 40-degree OCS protocol.
+  - unconstrained_4cycles: four cycles under unconstrained genotyping cost
+    - Use 64 crosses and 640 candidates per cycle.
+    - Use 32 parents for TS, 128 for TS+, and the gain-maximizing 25-degree OCS protocol.
+- Direction: maximize
+- Primary endpoint: year20_dh_genetic_mean; mean across replicates; doubled-haploid lines in product development; year 20
+- Endpoint unit: initial genic standard deviations
+- Simulation horizon: Twenty-year burn-in followed by 20 years at four recurrent cycles per year.
+
+Common candidate-invariant conditions:
+- Fix four recurrent cycles per year.
+- Keep the Figure 1 program, founder state, trait, burn-in and annual training update identical.
+- Use ten replicates per strategy and cost scenario.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

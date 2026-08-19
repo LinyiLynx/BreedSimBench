@@ -1,0 +1,40 @@
+CASE DESIGN CONTEXT
+
+case_id: SelAction_Janssen2019_salmon_genotyping
+engine: SelAction
+species_or_population: Atlantic salmon
+breeding_program_type: family-based aquaculture breeding with full-sib testing and genomic relationship recovery
+trait: Atlantic-salmon breeding objective supported by sib-test records
+simulation_horizon: discounted breeding-program horizon used in the article
+replication_semantics: deterministic SelAction and economic calculations
+
+DECISION
+number of full-sibs tested and number or fraction genotyped
+
+CANDIDATE STRATEGIES
+- small_test_low_genotyping: use a small full-sib test group and limited genotyping
+- large_test_low_genotyping: increase test-group size without matching genotyping effort
+- small_test_high_genotyping: prioritize genotyping within a smaller test group
+- jointly_optimized_design: optimize both test-group and genotyping counts under cost constraints
+
+SCENARIO AXES
+- full-sib test size
+- genotyping effort
+- unit costs
+
+FIXED DESIGN
+- family-based salmon nucleus
+- resource accounting applied consistently
+
+METRICS
+- primary: discounted economic return
+- genetic gain
+- selection accuracy
+- testing cost
+- genotyping cost
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

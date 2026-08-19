@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Pocrnic2023.case04_sire_count",
+  "objective": "Under genomic truncation selection with random mating and equal contributions, does selecting 40 or 120 sires maximize terminal genetic gain after the 20-year evaluation period?",
+  "decision_variable": "selected_sire_count",
+  "decision_variable_definition": {
+    "id": "selected_sire_count",
+    "type": "categorical",
+    "unit": "sires per generation",
+    "description": "Exact number of male parents selected each generation while dam count remains fixed."
+  },
+  "primary_metric": "terminal_genetic_gain; mean across biological simulation replicates; selection candidates in the last evaluation generation; year 30, after the 20-year evaluation period",
+  "primary_metric_definition": {
+    "id": "terminal_genetic_gain",
+    "statistic": "mean across biological simulation replicates",
+    "population": "selection candidates in the last evaluation generation",
+    "measurement_time": "year 30, after the 20-year evaluation period",
+    "direction": "maximize",
+    "unit": "burn-in terminal genetic standard deviations"
+  },
+  "secondary_metrics": [
+    "conversion efficiency",
+    "genic standard deviation",
+    "rate of inbreeding",
+    "effective population size"
+  ],
+  "trait": "three-trait commercial layer selection index",
+  "species": "laying hens",
+  "breeding_program_type": "intense closed-nucleus layer breeding under genomic truncation selection",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "10-year shared burn-in followed by 20 years of GTS evaluation (30 years total).",
+  "replication": "10 biological simulation replicates",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use genomic truncation selection based on ssGBLUP.",
+      "Keep the number of dams fixed at 1,080.",
+      "Use random mating and equal parental contributions.",
+      "Keep the genome, trait, annual selection opportunities and stochastic seeds matched.",
+      "Evaluate ten biological simulation replicates."
+    ],
+    "candidate_effect_boundary": "Only selected_sire_count may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "40_sires",
+      "description": "Select 40 sires per generation."
+    },
+    {
+      "id": "120_sires",
+      "description": "Select 120 sires per generation."
+    }
+  ],
+  "candidate_count": 2
+}

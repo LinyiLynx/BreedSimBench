@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Sadoun2021
+
+Publication: Integrating genomic selection and mating optimisation in a winter wheat breeding scheme under a fixed budget
+Engine: AlphaSimR-family custom R pipeline
+Species or population: winter bread wheat (Triticum aestivum L.)
+
+Program and simulation details:
+- Figure 1 defines the PS and GPS doubled-haploid breeding schemes and selection steps 2, 3 and 4.
+- The primary endpoint is the mean TBV of the best 200 lines at year 15 minus the reference-population mean.
+- The comparison uses Table 2 strategy-by-lambda marginal means and therefore retains the original balanced condition blocks.
+
+Atomicity boundary:
+- The only candidate-varying field is `step3_selection_basis`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the PS and GPS doubled-haploid wheat breeding stages and selection-rate symbols.

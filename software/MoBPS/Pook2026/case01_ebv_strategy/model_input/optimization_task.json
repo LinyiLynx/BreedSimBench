@@ -1,0 +1,52 @@
+{
+  "case_id": "MoBPS_Pook2026_ebv_strategy",
+  "objective": "Recommend a selection/mating strategy (or combination) for a livestock breeding program that currently selects by truncation on GBLUP EBVs, so as to balance short-term genetic gain against long-term genetic gain and management of genetic diversity / rate of inbreeding over a 50-generation horizon.",
+  "decision_variable": "Which selection and mating strategy, or combination of strategies with tuned weights, to apply instead of (or on top of) truncation selection on estimated breeding values.",
+  "candidate_options": [
+    "Baseline: truncation selection on GBLUP EBVs (reference)",
+    "Allele-frequency weighting of marker effects (upweight beneficial rare alleles; e.g. p^-1, p^-1/3, p^-1/4)",
+    "Average kinship as a pseudo-trait in the selection index (to whole population or to top individuals)",
+    "Optimum-contribution selection with constrained inbreeding rate (deterministic optiSel solver)",
+    "Optimum-contribution selection via an evolutionary solver (AlphaMate, gain/diversity trade-off angle)",
+    "Mendelian sampling variance / predicted progeny variance in selection",
+    "Avoiding matings between related individuals (share of high-kinship matings, incl. full-/half-sib avoidance)",
+    "Reducing the selection proportion",
+    "Combined strategy with weights jointly optimised by an evolutionary algorithm"
+  ],
+  "selection_strategies": {
+    "baseline": "Truncation on GBLUP EBV; top 40 of 500 males, top 100 of 500 females; equal contributions; random mating among selected parents.",
+    "allele_frequency_weighting": "Weight SNP effects by a function of the beneficial-allele frequency to retain favourable rare alleles.",
+    "kinship_in_index": "Add penalised average genomic kinship as a pseudo-trait so related candidates are down-weighted.",
+    "ocs": "Maximise gain subject to a constraint on the rate of inbreeding; solvers = optiSel (deterministic) and AlphaMate (evolutionary, parameterised by angle).",
+    "mendelian_sampling_variance": "Favour parents with higher predicted gametic/progeny variance.",
+    "avoid_related_matings": "Forbid/discourage a share of high-pairwise-kinship (high expected-offspring-inbreeding) matings; incl. full-/half-sib avoidance.",
+    "reduced_selection_proportion": "Select fewer parents to slow inbreeding accumulation.",
+    "combined": "Evolutionary-algorithm-tuned weighted combination of the above (9 free parameters) against an explicit target function."
+  },
+  "primary_metric": "Long-term genetic gain (mean true genetic value of production individuals after 50 generations, in genetic SD units) jointly with rate of inbreeding / genetic diversity retention.",
+  "secondary_metrics": [
+    "Short-term genetic gain (early generations)",
+    "IBD-based inbreeding level and rate per generation",
+    "SD of true genetic values (genetic-variance retention)",
+    "Share of SNPs and QTL fixed",
+    "Prediction accuracy of EBVs and of Mendelian sampling variance",
+    "Value of the evolutionary-algorithm target function"
+  ],
+  "trait": "Single quantitative trait, 1,000 additive QTL, heritability h2 = 0.3, purely additive.",
+  "species": "Generic livestock breeding population (illustrative; discussion references dairy cattle, pigs, layers, black soldier fly time horizons).",
+  "breeding_program_type": "Recurrent genomic selection with discrete non-overlapping generations; parents selected each generation from genotyped+phenotyped candidates.",
+  "simulation_engine": "MoBPS (Pook, Schlather & Simianer 2020) via MoBPSweb, coupled to an evolutionary-algorithm optimisation pipeline for the combined strategy.",
+  "simulation_horizon": "50 generations of breeding after a 10-generation phenotypic-selection burn-in.",
+  "replication": "50 stochastic replicates per scenario (500 replicates for allele-frequency weighting-function comparisons).",
+  "scenario_count": 10,
+  "scenario_definition": "Scenarios = baseline + 7 individual strategy families (allele-frequency weighting, kinship-in-index, OCS optiSel, OCS AlphaMate, Mendelian sampling variance, avoiding related matings, reducing selection proportion) + 2 combined strategies from the evolutionary algorithm (one long-term-focused target function, one short-term-focused target function). Within each family, several sub-settings (e.g. weighting exponents, index weights, inbreeding constraints, avoided-mating shares) are swept.",
+  "constraints_and_assumptions": [
+    "Purely additive genetic architecture (no dominance/epistasis).",
+    "Genome, population size, sex ratio, generation count and heritability as specified in context.txt.",
+    "Baseline uses current-generation training for GBLUP; some strategies use extended training sets.",
+    "Combined-strategy weights are tuned by an evolutionary algorithm against a user-specified target function; the optimum depends on that target function and is a good solution within the explored search space, not a proven global optimum.",
+    "For computational reasons the AlphaMate solver and MSV-based selection are excluded from the joint-optimization pipeline.",
+    "Do not assume access to the paper's reported outcomes; reason from mechanism and structure."
+  ],
+  "expected_output": "A recommended strategy (or combination) with (a) the expected qualitative trade-off among short-term gain, long-term gain and inbreeding relative to EBV truncation; (b) how the recommendation shifts under a short-term vs long-term priority; (c) which single lever most efficiently reduces inbreeding for a given gain target; and (d) a critique of using a single genetic-gain/inbreeding ratio as the sole ranking criterion."
+}

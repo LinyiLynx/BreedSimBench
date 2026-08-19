@@ -1,0 +1,43 @@
+IMPORTANT DISCUSSION — verbatim excerpts (reviewer-only)
+CustomFramework_Zhang2023_rrs_hybrid
+Source: Zhang & Wang 2023, Front. Plant Sci. 14:1174168 (CC BY 4.0). PMC10333587.
+
+Each excerpt is quoted verbatim from the source (English; readability-normalised: line-break
+hyphenation removed, whitespace collapsed; the ligature "fi" is preserved as in the PDF). A short
+中文 note follows each. These sentences carry the result/conclusion and are therefore kept out of
+the model-input package.
+
+--------------------------------------------------------------------------------
+[1] Results 3.2 — predictor ranking
+"the perfect predictor brought the upper limit of the genetic gains, followed by the Bayesian predictor and ﬁnally by the phenotypic predictor"
+中文注: 结果 3.2 —— 三种预测器的排名:perfect(完美预测器)给出遗传增益的上限,其次是 Bayesian(基因组预测),最后是 phenotypic(表型预测)。即基因组预测优于纯表型选择。
+
+--------------------------------------------------------------------------------
+[2] Results 3.2 — transparent vs opaque simulator (magnitude)
+"the GEBV growth of the three populations was much greater with the transparent simulator than with the opaque simulator"
+中文注: 结果 3.2 —— A、B、C 三个群体的 GEBV 增长在 transparent(透明)模拟器下远大于 opaque(不透明)模拟器。说明模拟器假设对结果量级影响巨大。
+
+--------------------------------------------------------------------------------
+[3] Results 3.2 — key methodological caution (overestimation)
+"This serves as an important indication that computational plant breeding is likely to overestimate breeding results"
+中文注: 结果 3.2 —— 这是重要提示:计算(模拟)植物育种很可能高估真实育种结果 —— 因为透明模拟器假设标记恰好等于产生表型的位点,过于理想。
+
+--------------------------------------------------------------------------------
+[4] Results 3.2 — SCA x Bayesian x opaque interaction (the actionable finding)
+"SCA improved the genetic gains of the Bayesian predictor, making the performance closer to the perfect predictor when using the opaque simulator"
+中文注: 结果 3.2 —— 在 opaque(更真实)模拟器下,SCA(特殊配合力)提升了 Bayesian 预测器的遗传增益,使其表现接近 perfect 预测器。这是最具可操作性的推荐组合线索:Bayesian + SCA 在真实条件下最有价值。
+
+--------------------------------------------------------------------------------
+[5] Results 3.3 — heritability sensitivity
+"The results showed that genetic gains of both the Bayesian predictor and the phenotypic predictor were ampliﬁed with increasing H2"
+中文注: 结果 3.3 —— 随广义遗传力 H² 增大,Bayesian 与 phenotypic 两种预测器的遗传增益都被放大(且都低于 perfect 预测器的上界)。perfect 预测器不受 H² 影响。
+
+--------------------------------------------------------------------------------
+[6] Conclusions — opaque simulator recommended as more realistic
+"we believe that opaque simulators are more realistic and appropriate"
+中文注: 结论 —— 作者认为 opaque(不透明)模拟器更真实、更合适:决策模块可用的基因型数据少于产生表型所用的数据,更贴近现实,应据此设计更稳健的基因组预测/选择算法。
+
+--------------------------------------------------------------------------------
+[7] Conclusions — overarching takeaway
+"even with imperfect genetic prediction results, genomic selection and mating strategies would still potentially beneﬁt hybrid breeding"
+中文注: 结论 —— 即使基因组预测并不完美,基因组选择与配对(mating)策略仍可能使杂交育种受益 —— 提示未来应关注更精细的选择与配对算法。

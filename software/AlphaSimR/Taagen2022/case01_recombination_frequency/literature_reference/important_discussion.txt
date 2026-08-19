@@ -1,0 +1,16 @@
+20x wins in the high-heritability polygenic benefit condition; WT, 2x and 20x are statistically tied in both no-benefit robustness blocks.
+
+[polygenic_h2_0p8] Polygenic trait, heritability 0.8, high repulsion
+Status: REPORTED_SINGLE_WINNER
+Twentyfold recombination has the greatest cycle-10 genetic gain.
+Caveat: The exact 2x percentage is not reported in the main text; only its source-supported ordering is retained.
+
+[polygenic_h2_0p2] Polygenic trait, heritability 0.2, high repulsion
+Status: STATISTICALLY_NONSEPARATED_TIE
+Increased recombination does not significantly improve genetic gain over WT in the low-heritability polygenic block.
+Caveat: The reported 3.6% low-heritability marginal effect is not a candidate-specific advantage and is not assigned to any frequency level.
+
+[oligogenic_h2_0p8] Oligogenic trait, heritability 0.8, high repulsion
+Status: STATISTICALLY_NONSEPARATED_TIE
+No recombination multiplier significantly improves genetic gain for the oligogenic trait.
+Caveat: The source reports no response advantage from increased recombination across oligogenic settings.

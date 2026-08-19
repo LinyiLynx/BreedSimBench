@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "ADAM_Tessema2020_wheat_gs",
+  "engine_group": "ADAM",
+  "simulation_engine": "ADAM",
+  "doi": "10.3389/fgene.2020.578123",
+  "source_url": "",
+  "candidate_count": 2,
+  "decision_variable": "Selection strategy for the breeding program: phenotypic selection (PS) versus genomic selection (GS, GEBV-based from stage F5 onward).",
+  "model_input_answer_withheld": true
+}

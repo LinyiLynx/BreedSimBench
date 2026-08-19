@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Lin2025
+
+Publication: Simulations of genomic selection implementation pathways in common bean (Phaseolus vulgaris L.) using parametric and nonparametric models
+Engine: AlphaSimR
+Species or population: common bean (Phaseolus vulgaris L.)
+
+Program and simulation details:
+- Figure 1 defines the F2 and F5 retraining routes within the same recurrent breeding program.
+- The candidates share parent selection, predictor class and training-source composition.
+- The endpoint is the terminal gain after three recurrent cycles and ten replicates.
+
+Atomicity boundary:
+- The only candidate-varying field is `model_retraining_generation`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the F2 and F5 retraining points in the recurrent program.

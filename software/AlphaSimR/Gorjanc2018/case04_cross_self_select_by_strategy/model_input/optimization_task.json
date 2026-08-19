@@ -1,0 +1,77 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Gorjanc2018.case04_cross_self_select_by_strategy",
+  "objective": "At comparable annual cost and calendar time, does Cross-Select or Cross-Self-Select maximize the year-20 genetic mean of doubled-haploid lines under each published selection strategy?",
+  "decision_variable": "population_improvement_seed_protocol",
+  "decision_variable_definition": {
+    "id": "population_improvement_seed_protocol",
+    "type": "categorical",
+    "unit": "protocol",
+    "description": "Published inseparable crossing/selfing protocol including its compensating cycle schedule."
+  },
+  "primary_metric": "year20_dh_genetic_mean; mean across replicates; doubled-haploid lines in product development; year 20",
+  "primary_metric_definition": {
+    "id": "year20_dh_genetic_mean",
+    "statistic": "mean across replicates",
+    "population": "doubled-haploid lines in product development",
+    "measurement_time": "year 20",
+    "direction": "maximize",
+    "unit": "initial genic standard deviations"
+  },
+  "secondary_metrics": [],
+  "trait": "simulated additive breeding value",
+  "species": "bread wheat",
+  "breeding_program_type": "two-part rapid recurrent genomic-selection wheat program",
+  "simulation_engine": "AlphaSimR with AlphaMate for optimal cross selection",
+  "simulation_horizon": "Twenty-year burn-in followed by 20 years of equal-cost and equal-time protocol comparison.",
+  "replication": "10 independent stochastic replicates per protocol and scenario",
+  "evaluation_scenario_count": 3,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the source-defined equal-cost product-development allocation and four-versus-two-cycle schedules.",
+      "Keep founders, trait, annual training updates and ten replicates identical.",
+      "Treat protocol and its biologically required cycle duration as one coupled categorical decision."
+    ],
+    "candidate_effect_boundary": "Only population_improvement_seed_protocol may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "ocs",
+      "label": "optimal cross selection",
+      "fixed_conditions": [
+        "Use the published optimal cross-selection protocol and equalized cost/time allocation."
+      ]
+    },
+    {
+      "id": "ts_large",
+      "label": "truncation selection with the large parent set",
+      "fixed_conditions": [
+        "Use truncation selection with the source-defined larger parent set and equalized cost/time allocation."
+      ]
+    },
+    {
+      "id": "ts_small",
+      "label": "truncation selection with the small parent set",
+      "fixed_conditions": [
+        "Use truncation selection with the source-defined smaller parent set and equalized cost/time allocation."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "Cross-Select",
+      "description": "Select directly among F1 candidates with four population-improvement cycles per year."
+    },
+    {
+      "id": "Cross-Self-Select",
+      "description": "Self candidates before selection, generate 10,240 candidates per year and complete two longer cycles per year."
+    }
+  ],
+  "candidate_count": 2
+}

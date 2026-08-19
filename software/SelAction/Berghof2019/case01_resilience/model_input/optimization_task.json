@@ -1,0 +1,67 @@
+{
+  "case_id": "SelAction_Berghof2019_resilience",
+  "objective": "Evaluate whether adding a resilience indicator to existing breeding objectives improves aggregate response.",
+  "decision_variable": "inclusion and economic weighting of a resilience indicator",
+  "candidate_options": [
+    {
+      "name": "production_index",
+      "description": "retain the existing production-oriented selection index"
+    },
+    {
+      "name": "production_plus_resilience",
+      "description": "add a resilience indicator to the selection index"
+    },
+    {
+      "name": "resilience_emphasis",
+      "description": "increase the relative economic emphasis on resilience"
+    }
+  ],
+  "selection_strategies": [
+    "production_index: retain the existing production-oriented selection index",
+    "production_plus_resilience: add a resilience indicator to the selection index",
+    "resilience_emphasis: increase the relative economic emphasis on resilience"
+  ],
+  "primary_metric": "aggregate response to selection",
+  "secondary_metrics": [
+    "response in resilience",
+    "production response",
+    "selection accuracy"
+  ],
+  "trait": "production traits and longitudinal resilience indicators",
+  "species": "pigs and dairy cattle",
+  "breeding_program_type": "selection-index breeding with optional resilience indicators",
+  "simulation_engine": "SelAction",
+  "simulation_horizon": "steady-state annual response",
+  "replication": "deterministic SelAction calculations",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "production_index",
+      "production_plus_resilience",
+      "resilience_emphasis"
+    ],
+    "auxiliary_axes": [
+      "species program",
+      "indicator heritability",
+      "economic weight"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "reported pig and dairy index structures",
+      "matched recording assumptions within species"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "aggregate response to selection for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

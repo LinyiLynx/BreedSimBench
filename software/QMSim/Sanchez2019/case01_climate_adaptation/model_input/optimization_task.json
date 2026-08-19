@@ -1,0 +1,67 @@
+{
+  "case_id": "QMSim_Sanchez2019_climate_adaptation",
+  "objective": "Choose a genomic selection strategy that jointly improves production and adaptation under a changing climate.",
+  "decision_variable": "source-line contribution and multi-trait selection emphasis",
+  "candidate_options": [
+    {
+      "name": "production_only",
+      "description": "select primarily for production in the production line"
+    },
+    {
+      "name": "adaptation_only",
+      "description": "select primarily for adaptation in the adapted line"
+    },
+    {
+      "name": "joint_genomic_selection",
+      "description": "combine lines and select on an index of production and adaptation"
+    }
+  ],
+  "selection_strategies": [
+    "production_only: select primarily for production in the production line",
+    "adaptation_only: select primarily for adaptation in the adapted line",
+    "joint_genomic_selection: combine lines and select on an index of production and adaptation"
+  ],
+  "primary_metric": "aggregate response in production and adaptation",
+  "secondary_metrics": [
+    "trait-specific gain",
+    "genomic prediction accuracy",
+    "inbreeding"
+  ],
+  "trait": "production and climate-adaptation traits",
+  "species": "dairy cattle",
+  "breeding_program_type": "genomic selection from divergent production and adaptation lines",
+  "simulation_engine": "QMSim",
+  "simulation_horizon": "multi-generation genomic-selection horizon",
+  "replication": "5 stochastic replicates",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "production_only",
+      "adaptation_only",
+      "joint_genomic_selection"
+    ],
+    "auxiliary_axes": [
+      "selection strategy",
+      "genetic correlation",
+      "line contribution"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "divergent source lines",
+      "shared marker and QTL architecture within scenarios"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "aggregate response in production and adaptation for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

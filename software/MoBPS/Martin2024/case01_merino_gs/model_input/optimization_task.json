@@ -1,0 +1,46 @@
+{
+  "case_id": "MoBPS_Martin2024_merino_gs",
+  "objective": "Recommend whether and how to introduce genomic selection (single-step GBLUP) into the German Merino sheep herdbook programme, i.e. which genotyping strategy to adopt, balancing genetic gain and breeding-value accuracy against genotyping effort/cost in a low-input system.",
+  "decision_variable": "Choice of breeding-value-estimation method and genotyping strategy: keep pedigree-BLUP with no genotyping, or switch to ssGBLUP and genotype a chosen proportion of male lambs (and optionally female lambs).",
+  "candidate_options": [
+    "Ped: pedigree-based BLUP, no genotyping (reference/current practice)",
+    "GSTop25: ssGBLUP, genotype top 25% of male lambs (preselected on EBV)",
+    "GSTop50: ssGBLUP, genotype top 50% of male lambs (preselected on EBV)",
+    "GS100: ssGBLUP, genotype all male lambs",
+    "GS100+Top25: ssGBLUP, all male lambs + top 25% of female lambs genotyped",
+    "GS100+Top50: ssGBLUP, all male lambs + top 50% of female lambs genotyped",
+    "GS100+100: ssGBLUP, all male lambs + all female lambs genotyped"
+  ],
+  "selection_strategies": {
+    "reference": "Ped - pedigree BLUP (mixBLUP multi-trait animal model) in every selection step; select best 2% male lambs as new rams and best 20% female lambs as new ewes on EBV; no genomic information.",
+    "genomic": "ssGBLUP in every selection step; identical models to reference except the relationship matrix combines pedigree + genomic information. Reference population seeded with 469 genotyped breeding rams at cycle 0 and grows each cycle by newly selected+phenotyped animals.",
+    "male_preselection": "For GSTop25/GSTop50, a two-step selection: preselect the top 25%/50% of male lambs by parentally informed ssGBLUP EBV, genotype only those, then reselect the top 2% as new rams. GS100 genotypes all male lambs (no preselection).",
+    "female_genotyping": "GS100+Top25/+Top50/+100 additionally genotype the top 25%/50%/100% of female lambs on top of all male lambs."
+  },
+  "primary_metric": "Genetic gain (mean true breeding value per cohort, in genetic-SD units, after 10 breeding cycles), evaluated separately for the breeding ram cohort and the breeding ewe cohort.",
+  "secondary_metrics": [
+    "Accuracy of breeding-value estimation (correlation between true breeding value and EBV) per cohort",
+    "Inbreeding (average kinship of the breeding ram cohort over cycles)",
+    "Average heterozygosity of the breeding ram cohort over cycles",
+    "Marginal genetic gain / accuracy per additional genotyped animal"
+  ],
+  "trait": "Two additive traits under a total merit index with equal weights: a health trait (h2 = 0.1) and a production trait (h2 = 0.3); genetic correlation -0.1; 1,000 QTL each.",
+  "species": "German Merino sheep (Ovis aries), herdbook / breeding-nucleus population.",
+  "breeding_program_type": "Sheep herdbook (nucleus) breeding programme with overlapping generations and age structure; selection of new breeding rams (2%) and ewes (20%) each cycle; phenotyping after the main selection step.",
+  "simulation_engine": "MoBPS v1.11.06 (Pook, Schlather & Simianer 2020) with mixBLUP (Vandenplas et al. 2022) for breeding-value estimation.",
+  "simulation_horizon": "10 evaluated breeding cycles (cycle 0 to 10), following a 5-generation founder build-up and a 10-cycle pedigree-BLUP burn-in.",
+  "replication": "100 independent runs per scenario for genetic gain and EBV accuracy; 20 independent runs per scenario for inbreeding and heterozygosity. Paired two-sample t-tests, p<0.05.",
+  "scenario_count": 7,
+  "scenario_definition": "One pedigree-BLUP reference (Ped) plus six ssGBLUP genotyping strategies: three male-only (GSTop25, GSTop50, GS100) and three male+female (GS100+Top25, GS100+Top50, GS100+100). See Table 1 / context.txt.",
+  "constraints_and_assumptions": [
+    "Only the herdbook nucleus is simulated; transfer of gain to production herds is not modelled.",
+    "Economic values and genotyping costs are NOT modelled (only genetic outcomes) - but a cost-aware recommendation is expected.",
+    "Own phenotype is not available at the main selection step; selection uses relatives' information (pedigree, and genomic under ssGBLUP).",
+    "Reference population only grows (no sliding base); it is smallest early and largest at cycle 10.",
+    "Two-trait TMI with equal weights (real programme uses ~19 economically weighted traits; simplified here).",
+    "Generation intervals are identical across scenarios, so any gain differences come from accuracy, not shortened generation interval.",
+    "Purely additive genetic architecture; real genotypes used only to set founder LD.",
+    "Do not assume access to the paper's reported outcomes; reason from mechanism and structure."
+  ],
+  "expected_output": "A recommended genotyping/BVE strategy with (a) the expected qualitative direction of genetic gain (ram and ewe cohorts), EBV accuracy, and inbreeding relative to pedigree-BLUP; (b) identification of where marginal gain per genotyped animal is largest and where it diminishes; (c) the differing value of genotyping males vs additionally genotyping females and why; and (d) how trait heritability modulates the benefit - together with a cost-awareness argument suited to a low-input system."
+}

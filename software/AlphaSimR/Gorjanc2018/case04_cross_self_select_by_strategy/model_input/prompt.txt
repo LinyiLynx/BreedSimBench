@@ -1,0 +1,40 @@
+Breeding-program decision: crossing, selfing and selection policy by strategy
+Species or population: bread wheat
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+At comparable annual cost and calendar time, does Cross-Select or Cross-Self-Select maximize the year-20 genetic mean of doubled-haploid lines under each declared selection strategy?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: population_improvement_seed_protocol
+- Decision type: categorical
+- Unit: protocol
+- Candidate levels:
+  - Cross-Select: Select directly among F1 candidates with four population-improvement cycles per year.
+  - Cross-Self-Select: Self candidates before selection, generate 10,240 candidates per year and complete two longer cycles per year.
+- Evaluation scenarios (score each independently):
+  - ocs: optimal cross selection
+    - Use the declared optimal cross-selection protocol and equalized cost/time allocation.
+  - ts_large: truncation selection with the large parent set
+    - Use truncation selection with the declared larger parent set and equalized cost/time allocation.
+  - ts_small: truncation selection with the small parent set
+    - Use truncation selection with the declared smaller parent set and equalized cost/time allocation.
+- Direction: maximize
+- Primary endpoint: year20_dh_genetic_mean; mean across replicates; doubled-haploid lines in product development; year 20
+- Endpoint unit: initial genic standard deviations
+- Simulation horizon: Twenty-year burn-in followed by 20 years of equal-cost and equal-time protocol comparison.
+
+Common candidate-invariant conditions:
+- Use the declared equal-cost product-development allocation and four-versus-two-cycle schedules.
+- Keep founders, trait, annual training updates and ten replicates identical.
+- Treat protocol and its biologically required cycle duration as one coupled categorical decision.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

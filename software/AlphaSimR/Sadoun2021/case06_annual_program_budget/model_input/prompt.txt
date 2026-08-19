@@ -1,0 +1,34 @@
+Breeding-program decision: annual operating budget in a winter-wheat program
+Species or population: winter bread wheat (Triticum aestivum L.)
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+Across the declared balanced strategy, lambda, heritability and QTL-sampling blocks, does an average annual budget of EUR1.5 million or EUR3 million maximize marginal terminal genetic gain?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: average_annual_program_budget
+- Decision type: categorical
+- Unit: million EUR per year
+- Candidate levels:
+  - EUR1p5M: Average annual budget of EUR1.5 million.
+  - EUR3M: Average annual budget of EUR3 million.
+- Direction: maximize
+- Primary endpoint: terminal_genetic_gain; balanced marginal mean across the source factorial; 200 best lines selected at the final step of cycle 3; end of cycle 3, year 15
+- Endpoint unit: true-breeding-value units above the reference mean
+- Simulation horizon: Three five-year breeding cycles (15 years).
+
+Common candidate-invariant conditions:
+- Apply each annual budget through the declared operation-level cost equations.
+- Retain balanced PS/GPS/GPSopt strategy, resource-allocation, lambda, heritability and 20 QTL-sampling blocks.
+- Use the source genotyping-cost blocks exactly as included in the budget marginal analysis.
+- Keep stochastic draws matched within every declared block.
+- Do not treat the marginal comparison as one homogeneous strategy cell.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

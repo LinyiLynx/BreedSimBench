@@ -1,0 +1,34 @@
+Breeding-program decision: sire-count constraint under optimum-contribution selection
+Species or population: laying hens
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+At a 45-degree gain-versus-coancestry target, does constraining GOCS to 120 sires or allowing UGOCS to choose 20–200 sires maximize conversion efficiency over the 20-year evaluation?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: ocs_sire_count_constraint
+- Decision type: categorical
+- Unit: constraint policy
+- Candidate levels:
+  - fixed_120_sires: Constrain GOCS to 120 sires per generation.
+  - optimized_20_to_200_sires: Allow UGOCS to optimize the sire count subject to 20–200 sires per generation.
+- Direction: maximize
+- Primary endpoint: conversion_efficiency; slope of achieved genetic gain regressed on lost genic standard deviation, averaged across replicates; selection candidates over the 20-year evaluation trajectory; regression over evaluation years 11 through 30
+- Endpoint unit: genetic-gain units per unit genic-SD loss
+- Simulation horizon: 10-year 120-sire burn-in followed by 20 evaluation years (30 years total).
+
+Common candidate-invariant conditions:
+- Use ssGBLUP genomic breeding values and a 45-degree trigonometric penalty target.
+- Optimize male contributions only and use random pairing to realize contributions.
+- Start both candidates from the shared 120-sire burn-in endpoint.
+- Keep 1,080 dams and all genome, trait and stochastic conditions matched.
+- For the unconstrained candidate, enforce the source's biological interval of 20–200 sires.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

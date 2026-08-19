@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "PyBrOpS.Shrote2024.case01_multiobjective_ocs",
+  "software": "PyBrOpS",
+  "study_id": "Shrote2024",
+  "case_dir": "case01_multiobjective_ocs",
+  "source_collection": "more_real_v2",
+  "original_case_id": "PyBrOpS_Shrote2024_multiobjective_ocs",
+  "doi": "10.1093/g3journal/jkae199",
+  "source_url": "https://doi.org/10.1093/g3journal/jkae199",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "PyBrOpS",
+  "granularity": "paper_level"
+}

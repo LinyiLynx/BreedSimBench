@@ -1,0 +1,67 @@
+{
+  "case_id": "APSIM-QUGENE_Chapman2003_dryland_strategy",
+  "objective": "Choose a breeding strategy that delivers robust genetic response across variable dryland environments.",
+  "decision_variable": "selection strategy and target-environment sampling design",
+  "candidate_options": [
+    {
+      "name": "phenotype_led_strategy",
+      "description": "select from field phenotypes across the sampled target environments"
+    },
+    {
+      "name": "gene_informed_strategy",
+      "description": "use modeled gene effects together with environment simulation in selection"
+    },
+    {
+      "name": "environment_targeted_strategy",
+      "description": "weight selection toward a defined subset of dryland environment types"
+    }
+  ],
+  "selection_strategies": [
+    "phenotype_led_strategy: select from field phenotypes across the sampled target environments",
+    "gene_informed_strategy: use modeled gene effects together with environment simulation in selection",
+    "environment_targeted_strategy: weight selection toward a defined subset of dryland environment types"
+  ],
+  "primary_metric": "expected genetic response across the target population of environments",
+  "secondary_metrics": [
+    "response stability",
+    "genotype-by-environment interaction",
+    "probability of favorable adaptation"
+  ],
+  "trait": "yield adaptation under water-limited sorghum environments",
+  "species": "sorghum",
+  "breeding_program_type": "recurrent selection evaluated across sampled dryland target environments",
+  "simulation_engine": "APSIM-Sorg + QU-GENE",
+  "simulation_horizon": "breeding cycles and environment sequences defined in the article",
+  "replication": "Monte Carlo environment and genetic replicates reported in the article",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "phenotype_led_strategy",
+      "gene_informed_strategy",
+      "environment_targeted_strategy"
+    ],
+    "auxiliary_axes": [
+      "gene-action model",
+      "dryland environment type",
+      "selection strategy"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "APSIM-Sorg supplies environment-dependent phenotypes",
+      "QU-GENE supplies genetic segregation and selection"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "expected genetic response across the target population of environments for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

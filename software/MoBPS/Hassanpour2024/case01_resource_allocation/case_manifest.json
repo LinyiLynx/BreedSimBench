@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "MoBPS_Hassanpour2024_resource_allocation",
+  "engine_group": "MoBPS",
+  "simulation_engine": "MoBPS",
+  "doi": "10.1093/g3journal/jkae248",
+  "source_url": "",
+  "candidate_count": 3,
+  "decision_variable": "Resource-allocation design of a traditional dairy-cattle breeding program (single trait, milk yield, h2=0.30, pedigree BLUP, no genomic selection): choose the number of test daughters (x1), test bulls (x2), and selected sires (x3) that maximize the objective function under an annual budget. This is a continuous / large-discrete optimization, not selection from a fixed candidate list.",
+  "model_input_answer_withheld": true
+}

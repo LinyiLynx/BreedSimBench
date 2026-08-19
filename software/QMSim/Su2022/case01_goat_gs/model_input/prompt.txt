@@ -1,0 +1,46 @@
+TASK — Design a cost-effective genomic-selection setup for cashmere/meat goats
+
+You are advising a cashmere and meat goat breeding programme (Chinese cashmere goat)
+that wants to adopt genomic selection (GS) for two economically important traits:
+fibre diameter (FD, a medium-heritability trait, h2 = 0.34) and live body weight
+(LBW, a low-heritability trait, h2 = 0.11). Genotyping cost is a real constraint, so
+the programme needs to know how large / dense each resource needs to be to get
+reliable genomic breeding values (GEBVs) without over-spending.
+
+Using the simulated goat population and genome described in context.txt and the
+formal task in optimization_task.json, recommend how to configure the genomic-
+selection programme. Specifically:
+
+1. SNP marker density panel: choose a panel size from {15K, 30K, 45K, 60K} that gives
+   reliable GEBV accuracy for these traits at the lowest genotyping cost. State whether
+   a denser panel keeps improving accuracy or whether accuracy plateaus (or even drops)
+   beyond some density, and whether your answer differs between FD and LBW.
+
+2. Reference (training) population size: choose a size from {500, 1000, 1500, 2000,
+   3000} that achieves good GEBV accuracy / genetic progress. State the point beyond
+   which adding more reference animals gives diminishing returns.
+
+3. Composition of the reference population — sex ratio: given a fixed reference size,
+   recommend how many of the reference animals should be males (bucks) vs females,
+   choosing among the ratios {100M+1400F, 200M+1300F, 400M+1100F, 800M+700F,
+   1200M+300F, 1500M}. State whether adding more bucks keeps helping or plateaus, and
+   whether the best ratio differs between FD and LBW.
+
+4. Assumed genetic architecture — number of QTLs: the true number of QTLs affecting a
+   trait is unknown. Comment on how GEBV accuracy behaves as the assumed number of QTLs
+   varies over {50, 100, 150}, and which QTL-number assumption is most favourable for
+   FD and for LBW.
+
+5. Prediction model: recommend which statistical method to use among {GBLUP, ssGBLUP,
+   BayesA, BayesB, Bayesian ridge regression (BRR), Bayesian LASSO (BL)}, and explain
+   why (accuracy vs computational cost, and whether the best method depends on the
+   trait / genetic architecture).
+
+Also explain the general trade-off between GEBV accuracy and cost (genotyping density,
+number of animals, method complexity), and how trait heritability (medium FD vs low
+LBW) changes the achievable accuracy.
+
+Deliverable: a reasoned configuration recommendation for each of the five design
+choices above (with justification), plus a short overall recommended GS setup for this
+goat programme. The quantitative accuracy values from the simulation are deliberately
+NOT provided in this package; reason from GS theory and the described design.

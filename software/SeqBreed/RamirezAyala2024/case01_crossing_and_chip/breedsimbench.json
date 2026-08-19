@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "SeqBreed.RamirezAyala2024.case01_crossing_and_chip",
+  "software": "SeqBreed",
+  "study_id": "RamirezAyala2024",
+  "case_dir": "case01_crossing_and_chip",
+  "source_collection": "more_real_v1",
+  "original_case_id": "SeqBreed_RamirezAyala2024_crossing_and_chip",
+  "doi": "10.57201/ieuna2424208",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "SeqBreed",
+  "granularity": "paper_level"
+}

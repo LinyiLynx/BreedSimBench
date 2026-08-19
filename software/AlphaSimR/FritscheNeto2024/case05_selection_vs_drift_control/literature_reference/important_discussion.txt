@@ -1,0 +1,2 @@
+The comparison verifies response to selection against a demographic and stochastic drift control.
+Both alternatives choose the same number of parents from the same eligible pools.

@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "QMSim.Zhao2023.case01_pig_mating",
+  "software": "QMSim",
+  "study_id": "Zhao2023",
+  "case_dir": "case01_pig_mating",
+  "source_collection": "more_real_v1",
+  "original_case_id": "QMSim_Zhao2023_pig_mating",
+  "doi": "10.1186/s40104-023-00872-x",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "QMSim",
+  "granularity": "paper_level"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "ChromaX.Younis2023.case01_wheat_pipeline",
+  "software": "ChromaX",
+  "study_id": "Younis2023",
+  "case_dir": "case01_wheat_pipeline",
+  "source_collection": "more_real_v2",
+  "original_case_id": "ChromaX_Younis2023_wheat_pipeline",
+  "doi": "10.1093/bioinformatics/btad691",
+  "source_url": "https://doi.org/10.1093/bioinformatics/btad691",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "ChromaX",
+  "granularity": "paper_level"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_FritscheNeto2024.case01_genomic_single_cross_prediction",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "fig2.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 2 methods diagram defining the traditional hybrid-rice breeding program and tester-based hybrid evaluation.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "fritsche_traditional_and_genomic_routes"
+    },
+    {
+      "path": "fig3.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 3 methods diagram defining genomic prediction of single crosses and recurrent parental selection.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "fritsche_traditional_and_genomic_routes"
+    }
+  ],
+  "joint_interpretation": {
+    "required": true,
+    "instruction": "Interpret all active images jointly as one atomic methods definition."
+  }
+}

@@ -1,0 +1,26 @@
+AI4B breeding-program simulation task
+
+Case ID: ZPLANplus_Sitzenstock2013_layer_gs
+Simulation engine: ZPLAN+
+
+Use only `context.txt`, `optimization_task.json`, and the design-only information listed in
+`input_sources.md`. Do not inspect `literature_reference/`; it is reserved for independent
+review.
+
+Build a backend-neutral simulation specification for this real published design, then compare
+the following candidate strategies: `conventional_four_line`, `genomic_add_on`, `early_genomic_selection`.
+
+Primary decision question:
+Choose how genomic selection should be integrated into an established layer program.
+
+Requirements:
+1. Preserve population identity, cohort timing, selection stages, mating or crossing rules,
+   and observation lag stated in the inputs.
+2. Hold fixed-design assumptions constant and vary only declared decision variables and
+   scenario axes.
+3. Report `discounted profit over the evaluation horizon` for every candidate and report uncertainty whenever the
+   design is stochastic.
+4. Also report the declared secondary metrics and flag any approximation required by the
+   available backend.
+5. Recommend a candidate only from simulated evidence. Do not infer a literature ranking from
+   the case identifier, software name, or publication metadata.

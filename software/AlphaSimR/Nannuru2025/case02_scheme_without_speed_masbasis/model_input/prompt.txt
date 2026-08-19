@@ -1,0 +1,35 @@
+Breeding-program decision: genomic-selection scheme without speed breeding under the MASBASIS founder design
+Species or population: spring wheat
+
+Required design image input: `fig1.jpg`, `fig2.jpg`, `fig3.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+Using the real-panel-based MASBASIS founder dataset, Smith-Hazel selection and no speed-breeding advancement, which of PHENO, GSF8 and GSF2F8 maximizes mean F8 DON genetic gain over the 20-year advancement phase?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: breeding_scheme_without_speed
+- Decision type: categorical
+- Unit: program
+- Candidate levels:
+  - PHENO: Conventional phenotypic-selection program.
+  - GSF8: Genomic selection at F8.
+  - GSF2F8: Genomic selection at F2 and F8.
+- Direction: maximize
+- Primary endpoint: advancement_phase_mean_f8_don_genetic_gain; mean genetic value across the advancement phase and replicates; F8 lines; years 1-20 of the advancement phase
+- Endpoint unit: DON genetic-value gain relative to year 0
+- Simulation horizon: Twenty-year phenotypic burn-in followed by a 20-year breeding-advancement comparison.
+
+Common candidate-invariant conditions:
+- Use the original MASBASIS 25K founder genotype panel and GWAS-informed trait architecture without substitution.
+- Fix selection to the annual Smith-Hazel DON/FHB/AE index with weights (-1, 0, 0).
+- Do not use speed breeding.
+- Use the same 100-parent, 150-cross, PYT-feedback and annual training-update design as the source.
+- Use 30 stochastic replicates.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

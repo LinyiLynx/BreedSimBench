@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: QMSim_Aguilar2020_genotyped_bulls
+engine: QMSim
+species_or_population: cattle
+breeding_program_type: genomic evaluation supported by genotyped bulls and progeny phenotypes
+trait: quantitative cattle trait controlled by simulated QTL
+simulation_horizon: historical population plus evaluation generations
+replication_semantics: stochastic replicates reported in the article
+
+DECISION
+number of phenotyped progeny per genotyped bull
+
+CANDIDATE STRATEGIES
+- low_progeny_count: spread phenotyping across bulls with few progeny per bull
+- moderate_progeny_count: use an intermediate number of progeny per bull
+- high_progeny_count: concentrate phenotyping on more progeny per genotyped bull
+
+SCENARIO AXES
+- progeny count per bull
+- number of genotyped bulls
+- QTL architecture
+
+FIXED DESIGN
+- common total demographic history
+- same genomic evaluation method within matched scenarios
+
+METRICS
+- primary: genomic evaluation accuracy
+- QTL detection power
+- bias
+- phenotype count
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

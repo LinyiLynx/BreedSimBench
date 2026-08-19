@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: AlphaSimR_Muleta2019_sorghum_gs
+engine: AlphaSimR
+species_or_population: sorghum
+breeding_program_type: recurrent population improvement embedded in the Chibas sorghum breeding program
+trait: program-relevant quantitative sorghum performance
+simulation_horizon: multi-cycle breeding horizon used in the publication
+replication_semantics: 100 stochastic replicates
+
+DECISION
+training-population design, genomic-selection insertion point, and cycle configuration
+
+CANDIDATE STRATEGIES
+- phenotypic_recurrent_selection: continue the phenotype-led recurrent-selection pathway
+- genomic_parent_selection: use genomic predictions to select parents within the existing program
+- rapid_genomic_recycling: recycle parents through a shortened genomic-selection cycle
+
+SCENARIO AXES
+- selection pathway
+- training population configuration
+- cycle duration
+
+FIXED DESIGN
+- program-specific Chibas breeding structure
+- common founder and trait assumptions within each comparison
+
+METRICS
+- primary: rate of genetic gain
+- prediction accuracy
+- cycle time
+- genetic variance retained
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

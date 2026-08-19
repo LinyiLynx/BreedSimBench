@@ -1,0 +1,17 @@
+Case context for AlphaSimR_Sabadin2022
+
+Publication: Long-term genetic gain and genetic diversity in simulated rice breeding schemes using genomic selection
+Engine: AlphaSimR
+Species or population: rice
+
+Program and simulation details:
+- Figure 1 defines the fixed breeding program; update-policy definitions are textual methods inputs.
+- Figure 4 is a result plot and is prohibited from model input.
+
+Atomicity boundary:
+- The only candidate-varying field is `training_set_update_policy`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram for the fixed GSF2SF4 program.

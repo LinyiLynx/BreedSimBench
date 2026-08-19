@@ -1,0 +1,26 @@
+AI4B breeding-program simulation task
+
+Case ID: SelAction_Garreau2018_rabbit_disease
+Simulation engine: SelAction
+
+Use only `context.txt`, `optimization_task.json`, and the design-only information listed in
+`input_sources.md`. Do not inspect `literature_reference/`; it is reserved for independent
+review.
+
+Build a backend-neutral simulation specification for this real published design, then compare
+the following candidate strategies: `resistance_selection_challenge`, `resistance_selection_routine`, `resistance_combined`, `production_selection`.
+
+Primary decision question:
+Choose a selection objective that improves disease resistance and production across routine and challenging environments.
+
+Requirements:
+1. Preserve population identity, cohort timing, selection stages, mating or crossing rules,
+   and observation lag stated in the inputs.
+2. Hold fixed-design assumptions constant and vary only declared decision variables and
+   scenario axes.
+3. Report `annual genetic response in the target objective` for every candidate and report uncertainty whenever the
+   design is stochastic.
+4. Also report the declared secondary metrics and flag any approximation required by the
+   available backend.
+5. Recommend a candidate only from simulated evidence. Do not infer a literature ranking from
+   the case identifier, software name, or publication metadata.

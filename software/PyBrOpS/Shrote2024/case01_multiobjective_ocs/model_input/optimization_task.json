@@ -1,0 +1,67 @@
+{
+  "case_id": "PyBrOpS_Shrote2024_multiobjective_ocs",
+  "objective": "Choose a Pareto-efficient parental contribution solution balancing multi-trait gain and relatedness.",
+  "decision_variable": "parental contribution vector and point selected from the Pareto frontier",
+  "candidate_options": [
+    {
+      "name": "gain_emphasis",
+      "description": "choose a Pareto solution emphasizing predicted multi-trait gain"
+    },
+    {
+      "name": "balanced_tradeoff",
+      "description": "choose an intermediate gain-relatedness compromise"
+    },
+    {
+      "name": "diversity_emphasis",
+      "description": "choose a Pareto solution emphasizing low group coancestry"
+    }
+  ],
+  "selection_strategies": [
+    "gain_emphasis: choose a Pareto solution emphasizing predicted multi-trait gain",
+    "balanced_tradeoff: choose an intermediate gain-relatedness compromise",
+    "diversity_emphasis: choose a Pareto solution emphasizing low group coancestry"
+  ],
+  "primary_metric": "Pareto vector of multi-trait gain and group coancestry",
+  "secondary_metrics": [
+    "trait-specific gain",
+    "parental contribution entropy",
+    "predicted cross value"
+  ],
+  "trait": "two quantitative traits in a historical CIMMYT wheat dataset",
+  "species": "wheat",
+  "breeding_program_type": "multi-trait optimal-contribution parent and cross selection",
+  "simulation_engine": "PyBrOpS",
+  "simulation_horizon": "one optimized crossing cycle with simulation-ready continuation",
+  "replication": "optimization repetitions and stochastic simulation settings reported in the article",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "gain_emphasis",
+      "balanced_tradeoff",
+      "diversity_emphasis"
+    ],
+    "auxiliary_axes": [
+      "Pareto preference",
+      "trait weights",
+      "coancestry constraint"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "historical CIMMYT wheat genotypes",
+      "parental contributions sum to one"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "Pareto vector of multi-trait gain and group coancestry for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Viana2026.case02_cross_progeny_allocation_budget4000",
+  "objective": "Under a strict budget of 4,000 F2 individuals per cycle, which feasible coupled allocation of cross count and progeny size gives the best long-term response at each epistasis level?",
+  "decision_variable": "cross_progeny_allocation",
+  "decision_variable_definition": {
+    "id": "cross_progeny_allocation",
+    "type": "finite_structured_tuple",
+    "unit": "crosses × F2 individuals per cross",
+    "description": "An intrinsically coupled allocation tuple constrained to cross_count × progeny_size = 4,000; tuple components may not be optimized independently."
+  },
+  "primary_metric": "cumulative_response_to_selection; mean across stochastic simulation replicates; whole genomic-selection rice breeding population; after 50 years, genomic-selection cycle 10",
+  "primary_metric_definition": {
+    "id": "cumulative_response_to_selection",
+    "statistic": "mean across stochastic simulation replicates",
+    "population": "whole genomic-selection rice breeding population",
+    "measurement_time": "after 50 years, genomic-selection cycle 10",
+    "direction": "maximize",
+    "unit": "genetic-value units"
+  },
+  "secondary_metrics": [
+    "annual genetic gain (%)",
+    "genetic diversity retained",
+    "additive variance remaining",
+    "additive-by-additive variance remaining",
+    "GBLUP accuracy"
+  ],
+  "trait": "rice grain yield with additive and optional additive-by-additive effects",
+  "species": "rice (Oryza sativa L.)",
+  "breeding_program_type": "budget-constrained rice genomic-selection program using test-and-shelf family evaluation",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "15-year traditional burn-in followed by 10 five-year genomic-selection cycles (50 future breeding years).",
+  "replication": "100 stochastic simulation replicates per allocation-by-epistasis scenario",
+  "evaluation_scenario_count": 3,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Enforce exactly 4,000 total F2 individuals per genomic-selection cycle for every candidate.",
+      "Treat each cross-count/progeny-size pair as one indivisible feasible allocation tuple.",
+      "Use the same rice founder genome, 360-QTN trait, parent pool, random crossing rule and initial broad-sense heritability.",
+      "Use the source's F2 20% test/80% shelf genomic-selection design and additive-plus-epistatic GBLUP.",
+      "Evaluate no, moderate and high epistasis as separate preregistered scenarios with 100 replicates each.",
+      "Keep all non-allocation conditions and replicate seeds matched."
+    ],
+    "candidate_effect_boundary": "Only cross_progeny_allocation may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "no_epistasis",
+      "label": "No additive-by-additive epistasis",
+      "fixed_conditions": [
+        "Set additive-by-additive epistatic effects to zero.",
+        "Enforce 4,000 F2 individuals for every allocation tuple."
+      ]
+    },
+    {
+      "id": "moderate_epistasis",
+      "label": "Moderate additive-by-additive epistasis",
+      "fixed_conditions": [
+        "Use the publication's moderate epistasis level.",
+        "Enforce 4,000 F2 individuals for every allocation tuple."
+      ]
+    },
+    {
+      "id": "high_epistasis",
+      "label": "High additive-by-additive epistasis",
+      "fixed_conditions": [
+        "Use the publication's high epistasis level.",
+        "Enforce 4,000 F2 individuals for every allocation tuple."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "crosses160_progeny25",
+      "description": "160 crosses with 25 F2 individuals per cross.",
+      "value": {
+        "cross_count": 160,
+        "progeny_size": 25,
+        "total_f2": 4000
+      }
+    },
+    {
+      "id": "crosses80_progeny50",
+      "description": "80 crosses with 50 F2 individuals per cross.",
+      "value": {
+        "cross_count": 80,
+        "progeny_size": 50,
+        "total_f2": 4000
+      }
+    },
+    {
+      "id": "crosses40_progeny100",
+      "description": "40 crosses with 100 F2 individuals per cross.",
+      "value": {
+        "cross_count": 40,
+        "progeny_size": 100,
+        "total_f2": 4000
+      }
+    },
+    {
+      "id": "crosses20_progeny200",
+      "description": "20 crosses with 200 F2 individuals per cross.",
+      "value": {
+        "cross_count": 20,
+        "progeny_size": 200,
+        "total_f2": 4000
+      }
+    }
+  ],
+  "candidate_count": 4
+}

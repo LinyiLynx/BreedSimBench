@@ -1,0 +1,20 @@
+Breeding-program context
+
+Engine: AlphaSimR
+Species or population: hybrid rice (Oryza sativa L.)
+
+Program and simulation details:
+- Figure 2 defines the common traditional hybrid-rice breeding program and Figure 3 defines the genomic-selection branch.
+- The genomic alternative predicts every current line-by-line single cross and selects hybrids from those predictions; the traditional alternative observes hybrids made to three testers.
+- The comparison changes one complete scheme while holding the size-III resource bundle and the calendar duration of each cycle fixed.
+- The additive-versus-additive-plus-dominance kernel comparison is isolated as a sibling case; this case varies only the complete traditional-versus-genomic route.
+
+Atomicity boundary:
+- The only candidate-varying field is `hybrid_selection_scheme`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other decision variables belong to separate atomic tasks.
+
+Image interpretation:
+- `fig2.jpg`: Figure 2 methods diagram defining the traditional hybrid-rice breeding program and tester-based hybrid evaluation.
+- `fig3.jpg`: Figure 3 methods diagram defining genomic prediction of single crosses and recurrent parental selection.
+- All listed images are jointly required for this single scientific decision.

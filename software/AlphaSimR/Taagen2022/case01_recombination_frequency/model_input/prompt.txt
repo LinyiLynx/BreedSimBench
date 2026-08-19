@@ -1,0 +1,53 @@
+Breeding-program decision: recombination-frequency treatment in wheat
+Species or population: bread wheat (Triticum aestivum L.)
+
+Required design image input: `fig1.jpg`, `fig2.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+Should the chromosome-wide recombination frequency remain wild type, increase twofold, or increase twentyfold under each of three preregistered trait-architecture and heritability conditions?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: recombination_frequency_multiplier
+- Decision type: categorical
+- Unit: multiple of the wild-type genetic map
+- Candidate levels:
+  - WT_1x: Retain the empirical wild-type recombination map.
+  - 2x: Double the wild-type chromosome-wide recombination frequency.
+  - 20x: Increase chromosome-wide recombination frequency twentyfold.
+- Evaluation scenarios (score each independently):
+  - polygenic_h2_0p8: Polygenic trait, heritability 0.8, high repulsion
+    - Simulate 200 random QTL per chromosome.
+    - Set trait heritability to 0.8.
+    - Use high-repulsion starting scenario 4.
+    - Use the causal-variant relationship matrix and chromosome-wide map.
+  - polygenic_h2_0p2: Polygenic trait, heritability 0.2, high repulsion
+    - Simulate 200 random QTL per chromosome.
+    - Set trait heritability to 0.2.
+    - Use high-repulsion starting scenario 4.
+    - Use the causal-variant relationship matrix and chromosome-wide map.
+  - oligogenic_h2_0p8: Oligogenic trait, heritability 0.8, high repulsion
+    - Simulate 2 random QTL per chromosome.
+    - Set trait heritability to 0.8.
+    - Use high-repulsion starting scenario 4.
+    - Use the causal-variant relationship matrix and chromosome-wide map.
+- Direction: maximize
+- Primary endpoint: cycle10_genetic_gain_change_vs_wt; mean genetic-gain difference relative to the matched wild-type map; wheat doubled-haploid genomic-selection population; genomic-selection cycle 10
+- Endpoint unit: % relative to matched WT
+- Simulation horizon: declared phenotypic burn-in followed by 10 cycles of genomic selection.
+
+Common candidate-invariant conditions:
+- Use the full set of 26 inbred wheat founders and the supplied empirical SNP and genetic-map data.
+- Apply the frequency multiplier across the whole chromosome rather than only the pericentromere.
+- Use the causal-variant relationship matrix for every candidate.
+- Use high initial repulsion (source scenario 4) and random QTL assignment unless a scenario states a different QTL count.
+- Keep burn-in, doubled-haploid production, rolling training-population update, selection intensity and 100 replicate seeds matched.
+- Treat the three trait-architecture and heritability settings as distinct preregistered evaluation scenarios.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

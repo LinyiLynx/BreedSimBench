@@ -1,0 +1,23 @@
+Case context for AlphaSimR_Seck2024
+
+Publication: Stochastic simulation to optimize rice breeding at IRRI
+Engine: AlphaSimR
+Species or population: rice (Oryza sativa L.)
+
+Program and simulation details:
+- 2-Year-WP derives the parent prediction from data connected to the same cohort, while 2-Year-BP predicts between cohorts.
+- The source identifies reduced connectivity across environments as a weakness of the BP design under GEI.
+- The three GEI condition blocks are scored separately.
+
+Atomicity boundary:
+- The only candidate-varying field is `two_year_prediction_basis`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 3 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the 2-Year-BP and 2-Year-WP cohort timing and prediction paths.

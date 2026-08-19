@@ -1,0 +1,84 @@
+IMPORTANT DISCUSSION -- MATLAB-LAS_Moeinizade2021_rl_allocation (REVIEWER-ONLY)
+Verbatim excerpts (English) from Moeinizade, Hu & Wang, "A reinforcement learning approach to
+resource allocation in genomic selection" (Intell. Syst. Appl. 14:200076, 2022; CC-licensed
+arXiv preprint arXiv:2107.10901, 2021), followed by short Chinese notes (中文注释). These are the
+author findings and reasoning a reviewer should use to judge AI4B's recommended allocation policy.
+Do NOT provide this file to the model as input.
+
+================================================================================
+EXCERPT 1 -- Results 4.2, optimal vs even allocation (p12)
+--------------------------------------------------------------------------------
+"We compared the optimal resource allocation strategy with the even allocation strategy (i.e.,
+allocating resources equally across all generations). Three hundred independent simulations were
+conducted for each strategy using MATLAB (R2021-a). [...] the optimal allocation strategy
+outperforms even allocation strategy in almost all percentiles. Although, this improvement is not
+by a high margin, but it is considerable given that the improvement is across almost all
+percentiles for 5 generations of breeding. More improvements can be achieved for longer-term
+breeding."
+
+中文注释：RL「最优分配」在几乎所有分位数上都优于「均匀分配」（每代 200）。5 代情境下增益幅度不大
+但在几乎所有分位数上一致；作者指出更长世代周期可获得更大改进。（图4A）
+
+================================================================================
+EXCERPT 2 -- Results 4.2, top-50 comparison (p12)
+--------------------------------------------------------------------------------
+"Moreover, if we compare the average performance of top 50 individuals instead of top 1, we can
+see a wider gap between the two curves as shown in Figure 4 (B)."
+
+中文注释：若以「前 50 个体的平均 GEBV」而非「单个最优」衡量，两条曲线差距更大——即最优分配对整个
+精英尾部（而非仅最优个体）都有益。（图4B）
+
+================================================================================
+EXCERPT 3 -- Results 4.2, the optimal allocation policy shape (p12)
+--------------------------------------------------------------------------------
+"we examined the histograms of resource allocation among 5 generations for the optimal strategy.
+[...] three different behaviors are observed. In the first generation, the optimal strategy tends
+to be around the average, in the middle generations, there is more tendency towards spending less
+resources, and in the final generation almost half of the total budget is spent."
+
+中文注释：最优策略的每代预算分布呈三种行为：第 1 代接近平均值（中等前期投入）；中间代（2-4）倾向
+少花；最后一代花掉约一半总预算。这就是推荐的「分配形状」。（图5）
+
+================================================================================
+EXCERPT 4 -- Results 4.2, the recommendation (p12)
+--------------------------------------------------------------------------------
+"In this case study, we demonstrated the effectiveness of our proposed method against evenly
+allocating resources across breeding cycles. Our optimal strategy suggests investing in the first
+generation and then spending moderate amount of resources in the middle generations and finally
+investing more in the final generation to exploit the best performance that can be achieved."
+
+中文注释：作者结论——不应均匀分配；应第 1 代投入、中间代适度、最后一代加大投入以「兑现」可达到的
+最佳表现。
+
+================================================================================
+EXCERPT 5 -- Introduction, the problem the paper adds over look-ahead selection (p2)
+--------------------------------------------------------------------------------
+"the LAS method was unable to optimize resource allocation decisions, e.g., how should the budget
+be distributed over time? Should it be spent evenly or should more investment be made in earlier
+generations before genetic diversity deteriorates? how many crosses should be made and how many
+progeny should be produced? These resource allocation decisions should be optimized systematically,
+given the cost of making a cross and genotyping progeny, under budget and deadline constraints,
+considering the uncertainty in recombination in each generation."
+
+中文注释：本文相较此前的 look-ahead selection（LAS）新增「资源分配」决策：预算随时间如何分配、
+是否均匀、每代做多少杂交/产多少后代——在预算与截止期约束、重组不确定性下系统优化。
+
+================================================================================
+EXCERPT 6 -- Simulation Settings, the C-matrix sensitivity note (p10-11)
+--------------------------------------------------------------------------------
+"this C matrix indicates that given the current generation, potential genetic gain is more
+sensitive to resources than to time constraint, which is helpful for the reinforcement learning
+algorithm to make resource allocation decisions."
+
+中文注释：C 矩阵显示——在给定世代，潜在遗传增益对「资源」比对「时间」更敏感；这有助于 RL 做分配决策。
+（注：图3 的 GEBV 数值仅为某一状态潜力矩阵的示例，非最优-vs-均匀的比较结果。）
+
+================================================================================
+EXCERPT 7 -- Terminal-generation boundary condition (p2, backward policy)
+--------------------------------------------------------------------------------
+"The idea of the backward approach is to learn the optimal action in a backward manner starting
+from the final generation to the first generation given that the optimal strategy in the final
+generation is allocating all remaining resources."
+
+中文注释：反向贪婪策略的依据——最后一代的最优动作就是「花光剩余全部预算」（无后续世代可留），据此
+反向学习各代最优动作。这解释了为何最后一代投入最大。

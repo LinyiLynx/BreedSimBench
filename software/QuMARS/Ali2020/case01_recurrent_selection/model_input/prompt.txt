@@ -1,0 +1,26 @@
+AI4B breeding-program simulation task
+
+Case ID: QuMARS_Ali2020_recurrent_selection
+Simulation engine: QuMARS
+
+Use only `context.txt`, `optimization_task.json`, and the design-only information listed in
+`input_sources.md`. Do not inspect `literature_reference/`; it is reserved for independent
+review.
+
+Build a backend-neutral simulation specification for this real published design, then compare
+the following candidate strategies: `phenotypic_selection`, `marker_assisted_recurrent_selection`, `genomic_selection`.
+
+Primary decision question:
+Choose a recurrent selection method that delivers durable genetic response when epistasis contributes to the trait.
+
+Requirements:
+1. Preserve population identity, cohort timing, selection stages, mating or crossing rules,
+   and observation lag stated in the inputs.
+2. Hold fixed-design assumptions constant and vary only declared decision variables and
+   scenario axes.
+3. Report `genetic gain across recurrent cycles` for every candidate and report uncertainty whenever the
+   design is stochastic.
+4. Also report the declared secondary metrics and flag any approximation required by the
+   available backend.
+5. Recommend a candidate only from simulated evidence. Do not infer a literature ranking from
+   the case identifier, software name, or publication metadata.

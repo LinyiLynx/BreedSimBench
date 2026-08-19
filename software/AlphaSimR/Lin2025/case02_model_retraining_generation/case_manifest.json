@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Lin2025.case02_model_retraining_generation",
+  "publication_id": "AlphaSimR_Lin2025",
+  "atomic_case_number": 2,
+  "atomic_question_slug": "model_retraining_generation",
+  "grade": "B",
+  "grade_reason": "The population state is representable, but AI4B-V3 lacks a reusable production binding for refreshing a genomic model from a named F2 or F5 stage while preserving the paper's training-source semantics. The missing route must be generic and stage-driven.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1002/tpg2.70142",
+  "doi": "10.1002/tpg2.70142",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 1,
+  "literature_answer_status": "REPORTED_MEAN_TIE",
+  "literature_scenario_statuses": []
+}

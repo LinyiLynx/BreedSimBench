@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "SeqBreed_RamirezAyala2024_crossing_and_chip",
+  "engine_group": "SeqBreed",
+  "simulation_engine": "SeqBreed",
+  "doi": "10.57201/ieuna2424208",
+  "source_url": "",
+  "candidate_count": 6,
+  "decision_variable": "Two coupled choices: (A) crossing scheme applied to the zebu x taurine cross, and (B) 50k SNP-chip design used for genotyping.",
+  "model_input_answer_withheld": true
+}

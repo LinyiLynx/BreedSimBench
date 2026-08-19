@@ -1,0 +1,23 @@
+Case context for AlphaSimR_Kang2025
+
+Publication: Genomic selection strategies to overcome genotype by environment interactions in biosecurity-based aquaculture breeding programs
+Engine: AlphaSimR
+Species or population: Pacific white shrimp (Litopenaeus vannamei)
+
+Program and simulation details:
+- Figure 1 defines the TG/SG biosecurity workflow and information paths.
+- Only the number of biosecure SG siblings genotyped per candidate family varies.
+- Initial NE-CE correlation is an evaluation condition; raw endpoint maxima are kept distinct from cost-aware recommendations.
+
+Atomicity boundary:
+- The only candidate-varying field is `sg_genotyped_count_per_family`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 3 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Paper Figure 1 methods diagram defining the biosecurity TG/SG workflow, evaluation paths and parent selection.

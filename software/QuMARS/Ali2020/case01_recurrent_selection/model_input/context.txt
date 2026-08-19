@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: QuMARS_Ali2020_recurrent_selection
+engine: QuMARS
+species_or_population: crop population model
+breeding_program_type: recurrent phenotypic, marker-assisted, or genomic selection with epistasis
+trait: quantitative trait with additive and epistatic effects
+simulation_horizon: short- and long-term recurrent-selection horizons
+replication_semantics: stochastic replicates reported in the article
+
+DECISION
+selection method and prediction model
+
+CANDIDATE STRATEGIES
+- phenotypic_selection: recycle candidates using observed phenotypes
+- marker_assisted_recurrent_selection: select using marker-effect regression for detected loci
+- genomic_selection: select using genome-wide prediction
+
+SCENARIO AXES
+- selection method
+- epistasis level
+- heritability
+- cycle number
+
+FIXED DESIGN
+- same base population and trait architecture within each scenario
+- comparable selection intensity
+
+METRICS
+- primary: genetic gain across recurrent cycles
+- prediction accuracy
+- genetic variance
+- favorable multilocus genotype frequency
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

@@ -1,0 +1,50 @@
+Breeding-program decision: observed testcross selection versus a matched genetic-drift control
+Species or population: hybrid rice (Oryza sativa L.)
+
+Required design image input: `fig2.jpg`.
+Use the image only as the methods diagram for tester-based hybrid evaluation and recurrent parent feedback; it contains no decision answer.
+
+Decision question:
+In a fixed size-III traditional two-pool hybrid-rice program, does selecting recurrent parents from observed testcross performance improve the mean true total genetic value of the complete obtained-hybrid population relative to choosing the same number of parents uniformly at random?
+
+Program design held fixed for every candidate:
+- Architecture facts: this is one recurrent controller with exactly two maintained heterotic pools and two lagged feedback paths. `reciprocal_exchange=true`: lines from each source pool are evaluated through crosses to testers from the opposite pool, after which selected parents are recombined separately within their own source pool.
+- Architecture exclusions: the two candidate parent-choice rules are alternative evaluations of the same program after a shared checkpoint, not concurrent branches in the breeding topology. Therefore `branch_merge=false`, `staged_pipeline=false`, `parallel_program_count=0`, and there is no embedded second breeding program. The testcross hybrids are evaluated cycle outputs that feed the next parent update, not a terminal-cross controller, so `terminal_cross=false`. This program also has `crossbreeding_flow=false`, no biological lifecycle or ploidy change, no overlapping age classes and no clonal cycle.
+- The candidate-invariant initial population contains 3,000 unique diploid inbred founders with 12 chromosome pairs, 360 QTN and 996 non-overlapping SNP markers. The fixed simulated trait-generation mechanism is additive plus dominance: sample signed additive-effect magnitudes from a gamma distribution with shape 1; sample one dominance degree per QTN from a normal distribution with mean 0.22 and variance 0.26; set each dominance effect to the absolute additive effect at that QTN multiplied by its dominance degree; and scale additive and dominance effects jointly to initial total genetic variance 1. Set the initial residual variance so broad-sense heritability is 0.53 and narrow-sense heritability is 0.50; do not add epistasis.
+- From the historical founders, select the shared `base_candidate_line_count` declared in every candidate configuration on observed phenotype, evaluate once the declared `base_full_diallel_hybrid_count` unordered hybrids covering every distinct pair of those lines, rank those hybrids directly on their observed phenotype, and recover the declared `initial_parents_per_pool` unique female and male parents from the leading hybrids as the initial female/CMS and male/restorer pools. Establish the declared `initial_testers_per_pool` tester identities in each pool from parent identities in the leading base hybrids; do not estimate GCA or SCA for this base construction.
+- Run three shared traditional reciprocal-recurrent-selection burn-in cycles at size I: develop 64 current lines per pool, cross them to three reciprocal-pool testers to obtain and phenotype 384 hybrids once, rank those same observed hybrid records directly, and recover ten recurrent parents per pool. Within each replicate, clone both candidates from the same complete post-burn-in checkpoint.
+- In every scored cycle, develop the `current_lines_per_pool` quantity declared in the candidate configuration (the same value for both candidates) as fully inbred current lines in each heterotic pool by the same RGA/SSD route. Cross every current line to the declared three reciprocal-pool testers, obtain the `obtained_hybrids` quantity declared in that same candidate configuration, and phenotype that hybrid set exactly once. Preserve each hybrid's female/male parent identities and reuse the same observed records for direct hybrid ranking, recurrent-parent recovery and the terminal metric; do not phenotype an unreproduced set a second time or estimate GCA/SCA.
+- Retain exactly 30 recurrent parents per pool and recombine those parents within their own heterotic pool. Keep the original post-burn-in tester identities fixed, and keep cycle duration, line development, selection intensity, CMS/restorer roles and all demographic events fixed.
+- The complete 1,152 obtained-hybrid population is the cycle output scored here; there is no downstream product-stage funnel. True total genetic value may be used only for the terminal metric and monitoring, never for operational parent selection.
+
+Candidate realization:
+- phenotypic_top_P: rank eligible current lines using only their observed testcross-hybrid phenotypes. Traverse hybrids from best observed performance downward, recover their eligible current-line parents, and retain exactly 30 distinct parents per pool.
+- random_P: ignore hybrid rank when choosing recurrent parents. Draw exactly 30 distinct eligible current lines per pool uniformly without replacement using the candidate-independent replicate random stream.
+
+Candidate configuration columns: {"parent_choice_policy":{"value_type":"categorical","unit":"category"},"current_lines_per_pool":{"value_type":"integer","unit":"count"},"testers_per_pool":{"value_type":"integer","unit":"count"},"obtained_hybrids":{"value_type":"integer","unit":"count"},"retained_parents_per_pool":{"value_type":"integer","unit":"count"},"base_candidate_line_count":{"value_type":"integer","unit":"count"},"base_full_diallel_hybrid_count":{"value_type":"integer","unit":"count"},"initial_parents_per_pool":{"value_type":"integer","unit":"count"},"initial_testers_per_pool":{"value_type":"integer","unit":"count"},"obtained_hybrid_observation_policy":{"value_type":"categorical","unit":"category"},"hybrid_selection_policy":{"value_type":"categorical","unit":"category"},"recurrent_parent_recovery_policy":{"value_type":"categorical","unit":"category"}}
+Candidate configuration row "phenotypic_top_P": {"parent_choice_policy":"top_observed_testcross_performance","current_lines_per_pool":192,"testers_per_pool":3,"obtained_hybrids":1152,"retained_parents_per_pool":30,"base_candidate_line_count":384,"base_full_diallel_hybrid_count":73536,"initial_parents_per_pool":10,"initial_testers_per_pool":3,"obtained_hybrid_observation_policy":"phenotype_once_and_reuse_same_records","hybrid_selection_policy":"rank_same_observed_hybrid_phenotype_records_directly_no_gca_or_sca","recurrent_parent_recovery_policy":"recover_30_unique_parent_ids_per_pool_from_ranked_observed_hybrids"}
+Candidate configuration row "random_P": {"parent_choice_policy":"uniform_without_replacement","current_lines_per_pool":192,"testers_per_pool":3,"obtained_hybrids":1152,"retained_parents_per_pool":30,"base_candidate_line_count":384,"base_full_diallel_hybrid_count":73536,"initial_parents_per_pool":10,"initial_testers_per_pool":3,"obtained_hybrid_observation_policy":"phenotype_once_and_reuse_same_records","hybrid_selection_policy":"do_not_rank_hybrids_for_parent_choice","recurrent_parent_recovery_policy":"sample_30_unique_eligible_current_line_ids_per_pool_uniformly_without_replacement"}
+
+Metric and replication:
+- Score the arithmetic mean true total genetic value of the complete 1,152 obtained-hybrid population after recurrent cycle 20.
+- Run 100 paired stochastic replicates. A replicate seed is common to both candidates and may not depend on candidate identity.
+
+Authoritative optimization request:
+Decision mode: benchmark_ranking
+Parameter ID: hybrid_parent_choice_rule
+Value type: categorical
+Parameter unit: category
+Causal scope: identity rule for the 30 recurrent parents retained per heterotic pool
+Candidate levels: phenotypic_top_P; random_P
+Direction: maximize
+Metric ID: all_ho_hybrid_true_total_genetic_value
+Metric statistic: absolute_final_mean
+Metric population ID: obtained_hybrid_population
+Metric measurement time: after_recurrent_cycle_20
+Metric trait: true_total_genetic_value
+Metric baseline mode: none
+Metric unit: genetic_value_units
+Minimum practical difference: 0 genetic_value_units
+
+Required response:
+Realize only the parent-choice rule, keep all shared conditions identical, rank candidates using the primary metric with paired uncertainty, and report secondary diagnostics separately.

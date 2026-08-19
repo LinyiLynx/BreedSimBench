@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "crossword.Korani2019.case01_selfing_family",
+  "software": "crossword",
+  "study_id": "Korani2019",
+  "case_dir": "case01_selfing_family",
+  "source_collection": "more_real_v2",
+  "original_case_id": "crossword_Korani2019_selfing_family",
+  "doi": "10.1038/s41598-018-38348-y",
+  "source_url": "https://doi.org/10.1038/s41598-018-38348-y",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "crossword",
+  "granularity": "paper_level"
+}

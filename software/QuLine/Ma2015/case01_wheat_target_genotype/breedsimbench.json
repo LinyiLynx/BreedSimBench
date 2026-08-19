@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "QuLine.Ma2015.case01_wheat_target_genotype",
+  "software": "QuLine",
+  "study_id": "Ma2015",
+  "case_dir": "case01_wheat_target_genotype",
+  "source_collection": "more_real_v2",
+  "original_case_id": "QuLine_Ma2015_wheat_target_genotype",
+  "doi": "10.1007/s11032-015-0268-7",
+  "source_url": "https://doi.org/10.1007/s11032-015-0268-7",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "QuLine",
+  "granularity": "paper_level"
+}

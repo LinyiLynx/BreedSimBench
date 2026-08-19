@@ -1,0 +1,83 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Kang2025.case03_evaluation_method_by_gxe",
+  "objective": "For each reported initial NE-CE genetic correlation, does PBLUP or the published ssGBLUP configuration with T&B TG genotyping and 50 SG genotypes maximize cumulative CE body-weight genetic gain from G0 to G30 in the biosecurity program?",
+  "decision_variable": "breeding_value_evaluation_method",
+  "decision_variable_definition": {
+    "id": "breeding_value_evaluation_method",
+    "type": "categorical",
+    "unit": "method",
+    "description": "Pedigree-only evaluation versus the complete published single-step genomic evaluation configuration."
+  },
+  "primary_metric": "cumulative_genetic_gain_bodyweight_CE; mean across 10 replicates; nucleus population evaluated for commercial-environment breeding value; generation G30 relative to G0",
+  "primary_metric_definition": {
+    "id": "cumulative_genetic_gain_bodyweight_CE",
+    "statistic": "mean across 10 replicates",
+    "population": "nucleus population evaluated for commercial-environment breeding value",
+    "measurement_time": "generation G30 relative to G0",
+    "direction": "maximize",
+    "unit": "genetic-value units"
+  },
+  "secondary_metrics": [
+    "loss relative to non-biosecurity upper bound",
+    "prediction accuracy",
+    "inbreeding rate"
+  ],
+  "trait": "body weight",
+  "species": "Pacific white shrimp (Litopenaeus vannamei)",
+  "breeding_program_type": "biosecurity-based family aquaculture breeding",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "31 generations, G0 through G30.",
+  "replication": "10 independent stochastic replicates per method and correlation scenario",
+  "evaluation_scenario_count": 3,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the biosecurity-based TG/SG design.",
+      "For ssGBLUP use T&B genotyping of 50 TG animals and genotype 50 SG animals per candidate family; PBLUP has no genotyping by definition.",
+      "Keep the same top-50-family preselection, parent candidate pool and AlphaMate optimum-contribution mating objective.",
+      "Keep the published genome, body-weight variance components, family sizes and mating design fixed.",
+      "Use 10 independent simulation replicates per method and correlation scenario."
+    ],
+    "candidate_effect_boundary": "Only breeding_value_evaluation_method may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "corr_0p2",
+      "label": "initial NE-CE genetic correlation 0.2",
+      "fixed_conditions": [
+        "Fix the initial NE-CE genetic correlation at 0.2."
+      ]
+    },
+    {
+      "id": "corr_0p5",
+      "label": "initial NE-CE genetic correlation 0.5",
+      "fixed_conditions": [
+        "Fix the initial NE-CE genetic correlation at 0.5."
+      ]
+    },
+    {
+      "id": "corr_0p8",
+      "label": "initial NE-CE genetic correlation 0.8",
+      "fixed_conditions": [
+        "Fix the initial NE-CE genetic correlation at 0.8."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "PBLUP",
+      "description": "Pedigree BLUP without genotyping."
+    },
+    {
+      "id": "ssGBLUP",
+      "description": "Single-step genomic BLUP with T&B genotyping of 50 TG and 50 SG animals per candidate family."
+    }
+  ],
+  "candidate_count": 2
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Seck2024.case03_two_year_prediction_basis_long_term_no_gei",
+  "objective": "In the absence of GEI, does between-cohort or within-cohort prediction maximize gain per year for a two-year recycling program over the full 30-year horizon?",
+  "decision_variable": "two_year_prediction_basis",
+  "decision_variable_definition": {
+    "id": "two_year_prediction_basis",
+    "type": "categorical",
+    "unit": "cohort relationship",
+    "description": "Between-cohort or within-cohort genomic prediction used for two-year parent recycling."
+  },
+  "primary_metric": "genetic_gain_per_year; mean slope over all 30 future breeding years; recycled rice breeding parents; long-term years 1 through 30",
+  "primary_metric_definition": {
+    "id": "genetic_gain_per_year",
+    "statistic": "mean slope over all 30 future breeding years",
+    "population": "recycled rice breeding parents",
+    "measurement_time": "long-term years 1 through 30",
+    "direction": "maximize",
+    "unit": "genetic-value units per year"
+  },
+  "secondary_metrics": [
+    "genomic-prediction accuracy",
+    "genetic variance remaining",
+    "rate of genetic gain per year (%)"
+  ],
+  "trait": "rice yield performance across target environments",
+  "species": "rice (Oryza sativa L.)",
+  "breeding_program_type": "two-year rapid-cycling rice program with genomic parent recycling",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "30 future breeding years.",
+  "replication": "100 stochastic simulation replicates per candidate",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Fix GEI variance at 0.",
+      "Use the publication's two-year recycling topology, post-burn-in population and RR-BLUP setup.",
+      "Keep the genome, trait, stage capacities, field information and random seeds matched.",
+      "Vary only whether genomic prediction is between cohorts or within the current cohort.",
+      "Evaluate 100 stochastic replicates per candidate."
+    ],
+    "candidate_effect_boundary": "Only two_year_prediction_basis may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "between_cohort_BP",
+      "description": "Two-year between-cohort prediction."
+    },
+    {
+      "id": "within_cohort_WP",
+      "description": "Two-year within-cohort prediction."
+    }
+  ],
+  "candidate_count": 2
+}

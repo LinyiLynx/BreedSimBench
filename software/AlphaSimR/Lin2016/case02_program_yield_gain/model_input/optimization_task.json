@@ -1,0 +1,60 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Lin2016.case02_program_yield_gain",
+  "objective": "At the common approximately 20-year post-branch endpoint, which complete breeding program produces the greater cumulative genetic gain for yield: the published conventional phenotypic program or the published genomic-selection program?",
+  "decision_variable": "breeding_program_strategy",
+  "decision_variable_definition": {
+    "id": "breeding_program_strategy",
+    "type": "categorical",
+    "unit": "program",
+    "description": "The complete post-checkpoint breeding program, including its published selection stages and cycle length."
+  },
+  "primary_metric": "cumulative_genetic_gain; mean cumulative response relative to the Cycle 4 branch checkpoint; selection candidates produced by the complete breeding program; common approximately 20-year post-branch endpoint",
+  "primary_metric_definition": {
+    "id": "cumulative_genetic_gain",
+    "statistic": "mean cumulative response relative to the Cycle 4 branch checkpoint",
+    "population": "selection candidates produced by the complete breeding program",
+    "measurement_time": "common approximately 20-year post-branch endpoint",
+    "direction": "maximize",
+    "unit": "Cycle 4 genetic standard deviations"
+  },
+  "secondary_metrics": [
+    "rate of inbreeding",
+    "genetic variance retained",
+    "accuracy of genomic prediction"
+  ],
+  "trait": "yield",
+  "species": "perennial ryegrass (Lolium perenne L.)",
+  "breeding_program_type": "open-pollinated perennial ryegrass commercial breeding program",
+  "simulation_engine": "AlphaSim",
+  "simulation_horizon": "Four shared conventional cycles followed by an approximately 20-calendar-year paired branch comparison; conventional Cycle 6 is the 20-year endpoint and genomic Cycle 7 at 18 years is the nearest published endpoint.",
+  "replication": "50 paired stochastic replicates branching from the same per-replicate Cycle 4 checkpoint",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the same founder genome, genetic architecture, trait parameters and historical reference information for both candidates.",
+      "Run the same first four conventional cycles and branch both candidates from the identical Cycle 4 checkpoint.",
+      "Keep the complete multi-trait commercial breeding objective and all candidate-invariant demographic assumptions fixed.",
+      "Evaluate 50 paired simulation replicates.",
+      "Use the publication's 10-year conventional cycle and 6-year genomic-selection cycle without changing individual stages."
+    ],
+    "candidate_effect_boundary": "Only breeding_program_strategy may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "conventional_phenotypic",
+      "description": "Published conventional phenotypic-selection program with a 10-year cycle."
+    },
+    {
+      "id": "proposed_genomic_selection",
+      "description": "Published genomic-selection program with a 6-year cycle."
+    }
+  ],
+  "candidate_count": 2
+}

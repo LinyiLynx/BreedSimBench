@@ -1,0 +1,126 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Gorjanc2018.case01_cycles_by_strategy_and_cost",
+  "objective": "For each published selection-strategy and cost-regime scenario, how many recurrent population-improvement cycles per year maximize the year-20 genetic mean of doubled-haploid lines?",
+  "decision_variable": "cycle_frequency_configuration",
+  "decision_variable_definition": {
+    "id": "cycle_frequency_configuration",
+    "type": "finite_structured_bundle",
+    "unit": "source-defined cycles/year configuration",
+    "description": "Published recurrent-cycle configuration: cycle count, its cost-regime resource row and, in OCS scenarios, the source-registered penalty policy bound to that cycle count."
+  },
+  "primary_metric": "year20_dh_genetic_mean; mean across replicates; doubled-haploid lines in product development; year 20 of the future breeding phase",
+  "primary_metric_definition": {
+    "id": "year20_dh_genetic_mean",
+    "statistic": "mean across replicates",
+    "population": "doubled-haploid lines in product development",
+    "measurement_time": "year 20 of the future breeding phase",
+    "direction": "maximize",
+    "unit": "initial genic standard deviations"
+  },
+  "secondary_metrics": [
+    "genic standard deviation",
+    "genomic-prediction accuracy",
+    "realized effective population size"
+  ],
+  "trait": "simulated additive breeding value",
+  "species": "bread wheat",
+  "breeding_program_type": "two-part rapid recurrent genomic-selection wheat program",
+  "simulation_engine": "AlphaSimR with AlphaMate for optimal cross selection",
+  "simulation_horizon": "Twenty-year burn-in followed by 20 years of two-part breeding-program evaluation.",
+  "replication": "10 independent stochastic replicates per candidate and scenario",
+  "evaluation_scenario_count": 6,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the common Figure 1 two-part population-improvement and product-development topology.",
+      "Keep founder state, additive trait architecture and the complete burn-in history identical.",
+      "Initialize genomic prediction with 3,120 lines from the last three burn-in years and add 1,000 trial lines annually.",
+      "For OCS, retain the 1-4 crosses-per-parent contribution bounds and male-by-female pool crossing constraint.",
+      "Use ten independent stochastic replicates per candidate and evaluation scenario."
+    ],
+    "candidate_effect_boundary": "Only cycle_frequency_configuration may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "ts_constrained",
+      "label": "TwoPartTS under constrained annual genotyping cost",
+      "fixed_conditions": [
+        "Use truncation selection with the minimum feasible number of parents from Table 1.",
+        "Scale crosses and candidates per cycle according to Table 1 to keep annual genotyping near 640 candidates."
+      ]
+    },
+    {
+      "id": "tsplus_constrained",
+      "label": "TwoPartTS+ under constrained annual genotyping cost",
+      "fixed_conditions": [
+        "Use truncation selection with the maximum feasible number of parents from Table 1.",
+        "Scale crosses and candidates per cycle according to Table 1 to keep annual genotyping near 640 candidates."
+      ]
+    },
+    {
+      "id": "ocs_constrained",
+      "label": "TwoPartOCS under constrained annual genotyping cost",
+      "fixed_conditions": [
+        "Use joint optimal cross selection and apply the OCS penalty policy declared by each cycle-frequency configuration.",
+        "Scale crosses and candidates per cycle according to Table 1 to keep annual genotyping near 640 candidates."
+      ]
+    },
+    {
+      "id": "ts_unconstrained",
+      "label": "TwoPartTS under unconstrained genotyping cost",
+      "fixed_conditions": [
+        "Use truncation selection of 32 parents.",
+        "Use 64 crosses and 640 candidates in every cycle, allowing annual investment to increase with cycle count."
+      ]
+    },
+    {
+      "id": "tsplus_unconstrained",
+      "label": "TwoPartTS+ under unconstrained genotyping cost",
+      "fixed_conditions": [
+        "Use truncation selection of 128 parents.",
+        "Use 64 crosses and 640 candidates in every cycle."
+      ]
+    },
+    {
+      "id": "ocs_unconstrained",
+      "label": "TwoPartOCS under unconstrained genotyping cost",
+      "fixed_conditions": [
+        "Use joint optimal cross selection and apply the OCS penalty policy declared by each cycle-frequency configuration.",
+        "Use 64 crosses and 640 candidates in every cycle."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "1",
+      "description": "One recurrent cycle per year with the scenario's source-defined resource row and OCS penalty policy when applicable."
+    },
+    {
+      "id": "2",
+      "description": "Two recurrent cycles per year with the scenario's source-defined resource row and OCS penalty policy when applicable."
+    },
+    {
+      "id": "3",
+      "description": "Three recurrent cycles per year with the scenario's source-defined resource row and OCS penalty policy when applicable."
+    },
+    {
+      "id": "4",
+      "description": "Four recurrent cycles per year with the scenario's source-defined resource row and OCS penalty policy when applicable."
+    },
+    {
+      "id": "5",
+      "description": "Five recurrent cycles per year with the scenario's source-defined resource row and OCS penalty policy when applicable."
+    },
+    {
+      "id": "6",
+      "description": "Six recurrent cycles per year with the scenario's source-defined resource row and OCS penalty policy when applicable."
+    }
+  ],
+  "candidate_count": 6
+}

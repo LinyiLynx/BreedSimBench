@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: ZPLANplus_Taubert2011_holstein_gs
+engine: ZPLAN+
+species_or_population: Holstein dairy cattle
+breeding_program_type: conventional progeny-testing or genomic-selection dairy breeding
+trait: Holstein aggregate breeding objective
+simulation_horizon: ZPLAN+ investment period
+replication_semantics: deterministic gene-flow calculation
+
+DECISION
+breeding-program architecture and use of genomic preselection
+
+CANDIDATE STRATEGIES
+- conventional_progeny_test: retain the conventional progeny-testing pathway
+- strict_genomic_program: replace progeny testing with early genomic selection
+- mixed_genomic_program: combine genomic preselection with a reduced progeny-test pathway
+
+SCENARIO AXES
+- program architecture
+- genomic accuracy
+- testing capacity
+
+FIXED DESIGN
+- common economic objective
+- consistent gene-flow discounting
+
+METRICS
+- primary: discounted profit
+- annual genetic gain
+- generation interval
+- program cost
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

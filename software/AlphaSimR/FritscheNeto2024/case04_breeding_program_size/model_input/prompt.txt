@@ -1,0 +1,55 @@
+Breeding-program decision: coupled resource scale for genomic reciprocal recurrent selection
+Species or population: hybrid rice (Oryza sativa L.)
+
+Required design image input: `fig3.jpg`.
+Use the image as the methods diagram for genomic single-cross prediction and recurrent parent feedback; it contains no decision answer.
+
+Decision question:
+For a fixed additive genomic two-pool strategy, which coupled resource configuration maximizes the mean true total genetic value of its complete obtained-hybrid population after recurrent cycle 20?
+
+Common biological and program design:
+- Architecture facts: this is a recurrent program with exactly two maintained heterotic pools and two lagged feedback paths. `reciprocal_exchange=true`: current lines from each pool are evaluated through crosses to the opposite pool, then parents are reselected and recombined separately within each source pool.
+- Architecture exclusions: this is not a generic terminal-cross, rotational-cross, grading-up or synthetic/composite crossbreeding controller (`crossbreeding_flow=false` and each of those four modes is false). It has no overlapping age classes (`age_class_count=1`), clonal cycle, animal-family-generation architecture, haploid-diploid alternation, ploidy change or staged branch-merge architecture.
+- The candidate-invariant initial population contains 3,000 unique diploid inbred founders with 12 chromosome pairs, 360 QTN and 996 non-overlapping SNP markers. The fixed simulated trait-generation mechanism is additive plus dominance: sample signed additive-effect magnitudes from a gamma distribution with shape 1; sample one dominance degree per QTN from a normal distribution with mean 0.22 and variance 0.26; set each dominance effect to the absolute additive effect at that QTN multiplied by its dominance degree; and scale additive and dominance effects jointly to initial total genetic variance 1. Set the initial residual variance so broad-sense heritability is 0.53 and narrow-sense heritability is 0.50; do not add epistasis.
+- From the historical founders, select the shared `base_candidate_line_count` declared in every candidate configuration on observed phenotype, evaluate once the declared `base_full_diallel_hybrid_count` unordered hybrids covering every distinct pair of those lines, rank those hybrids directly on their observed phenotype, and recover the declared `initial_parents_per_pool` unique female and male parents from the leading hybrids as the initial female/CMS and male/restorer pools. Establish the declared `initial_testers_per_pool` tester identities in each pool from the parent identities of the leading base hybrids; do not estimate GCA or SCA for this base construction.
+- Run three shared traditional reciprocal-recurrent-selection burn-in cycles at size I: develop 64 current lines per pool, cross them to three reciprocal-pool testers to obtain and phenotype 384 hybrids once, rank those same observed hybrid records directly, and recover ten recurrent parents per pool. Clone every candidate from the same complete post-burn-in checkpoint within a replicate.
+- In every genomic cycle, develop the candidate-declared number of fully inbred current lines in each pool and, before observing any current-cycle hybrid, fit the same additive-only hybrid GBLUP from the training window completed through the preceding cycle. Let one reciprocal hybrid-evaluation event materialize the complete inter-pool line-by-line hybrid candidate population, predict every hybrid, select the candidate-declared subset, phenotype that already-materialized subset exactly once, rank those same observed hybrid records directly, and recover the candidate-declared number of unique recurrent parent identities per pool. Do not estimate GCA or SCA. Selection and field observation must not create a second mating occurrence; the only separately deployed mating step is the later within-pool recombination of retained parents.
+- Preserve each predicted selected-cross set, its female/male parent identities, the resulting field-observed hybrids and their phenotype records as one lineage-bound observation. Reuse those exact records for direct hybrid ranking, parent recovery, the later training update and the terminal metric; do not phenotype an unreproduced selected set a second time or replace it with an unrelated generic multi-environment population.
+- Ordered multi-stage testcross schedule: not applicable. Each genomic recurrent cycle has one selected-cross field-observation event. The task does not specify location_count or tester_count for that event; do not invent a TC1/TC2/TC3 funnel or values for those fields.
+- Initialize every candidate's genomic model from the same 384 once-observed HO testcross hybrids produced in the final shared size-I burn-in cycle. Fit the current model only from records completed before current selection. Only after the current cycle's prediction, selection and one field observation may the newly observed hybrids enter training; then remove the oldest cohort, retain the latest three breeding-cycle cohorts, and use that completed window for the next cycle's refit. Current-cycle observations may never train the model used to select that same cycle.
+- Keep RGA/SSD line development, CMS/restorer roles, proportional selection rules, cycle length, marker panel and model class fixed. The complete obtained-hybrid population is the cycle output scored here; no downstream product-stage funnel is part of this decision.
+
+Candidate realization as indivisible coupled configurations:
+- I: 64 lines per pool, 64 x 64 = 4,096 predicted crosses, 384 obtained hybrids, and 10 retained parents per pool.
+- II: 128 lines per pool, 128 x 128 = 16,384 predicted crosses, 768 obtained hybrids, and 20 retained parents per pool.
+- III: 192 lines per pool, 192 x 192 = 36,864 predicted crosses, 1,152 obtained hybrids, and 30 retained parents per pool.
+Do not vary or attribute causality to one component independently of the other three.
+
+Candidate configuration columns: {"prediction_model":{"value_type":"categorical","unit":"category"},"current_lines_per_pool":{"value_type":"integer","unit":"count"},"enumerated_crosses":{"value_type":"integer","unit":"count"},"obtained_hybrids":{"value_type":"integer","unit":"count"},"retained_parents_per_pool":{"value_type":"integer","unit":"count"},"base_candidate_line_count":{"value_type":"integer","unit":"count"},"base_full_diallel_hybrid_count":{"value_type":"integer","unit":"count"},"initial_parents_per_pool":{"value_type":"integer","unit":"count"},"initial_testers_per_pool":{"value_type":"integer","unit":"count"},"obtained_hybrid_observation_policy":{"value_type":"categorical","unit":"category"},"hybrid_selection_policy":{"value_type":"categorical","unit":"category"},"recurrent_parent_recovery_policy":{"value_type":"categorical","unit":"category"},"training_update_timing":{"value_type":"categorical","unit":"category"}}
+Candidate configuration row "I": {"prediction_model":"additive_hybrid_gblup","current_lines_per_pool":64,"enumerated_crosses":4096,"obtained_hybrids":384,"retained_parents_per_pool":10,"base_candidate_line_count":384,"base_full_diallel_hybrid_count":73536,"initial_parents_per_pool":10,"initial_testers_per_pool":3,"obtained_hybrid_observation_policy":"phenotype_once_and_reuse_same_records","hybrid_selection_policy":"predict_all_before_current_observation_then_rank_same_observed_selected_hybrids_directly_no_gca_or_sca","recurrent_parent_recovery_policy":"recover_candidate_declared_unique_parent_ids_per_pool_from_ranked_observed_hybrids","training_update_timing":"append_current_records_only_after_current_selection_for_next_cycle"}
+Candidate configuration row "II": {"prediction_model":"additive_hybrid_gblup","current_lines_per_pool":128,"enumerated_crosses":16384,"obtained_hybrids":768,"retained_parents_per_pool":20,"base_candidate_line_count":384,"base_full_diallel_hybrid_count":73536,"initial_parents_per_pool":10,"initial_testers_per_pool":3,"obtained_hybrid_observation_policy":"phenotype_once_and_reuse_same_records","hybrid_selection_policy":"predict_all_before_current_observation_then_rank_same_observed_selected_hybrids_directly_no_gca_or_sca","recurrent_parent_recovery_policy":"recover_candidate_declared_unique_parent_ids_per_pool_from_ranked_observed_hybrids","training_update_timing":"append_current_records_only_after_current_selection_for_next_cycle"}
+Candidate configuration row "III": {"prediction_model":"additive_hybrid_gblup","current_lines_per_pool":192,"enumerated_crosses":36864,"obtained_hybrids":1152,"retained_parents_per_pool":30,"base_candidate_line_count":384,"base_full_diallel_hybrid_count":73536,"initial_parents_per_pool":10,"initial_testers_per_pool":3,"obtained_hybrid_observation_policy":"phenotype_once_and_reuse_same_records","hybrid_selection_policy":"predict_all_before_current_observation_then_rank_same_observed_selected_hybrids_directly_no_gca_or_sca","recurrent_parent_recovery_policy":"recover_candidate_declared_unique_parent_ids_per_pool_from_ranked_observed_hybrids","training_update_timing":"append_current_records_only_after_current_selection_for_next_cycle"}
+
+Metric and replication:
+- Score the arithmetic mean true total genetic value of all obtained hybrids in the candidate's complete terminal population after recurrent cycle 20.
+- Run 100 paired stochastic replicates with candidate-independent common replicate seeds.
+
+Authoritative optimization request:
+Decision mode: benchmark_ranking
+Parameter ID: breeding_program_size_bundle
+Value type: categorical
+Parameter unit: category
+Causal scope: jointly scaled lines, predicted crosses, obtained hybrids and recurrent parents
+Candidate levels: I; II; III
+Direction: maximize
+Metric ID: all_ho_hybrid_true_total_genetic_value
+Metric statistic: absolute_final_mean
+Metric population ID: candidate_complete_obtained_hybrid_population
+Metric measurement time: after_recurrent_cycle_20
+Metric trait: true_total_genetic_value
+Metric baseline mode: none
+Metric unit: genetic_value_units
+Minimum practical difference: 0 genetic_value_units
+
+Required response:
+Realize only the coupled configuration, keep all other conditions identical, rank candidates using the primary metric with paired uncertainty, and report secondary diagnostics separately.

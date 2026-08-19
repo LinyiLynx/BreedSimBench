@@ -1,0 +1,47 @@
+TASK: Design a maize rapid-cycle (pre-breeding) recurrent-selection program that sustains
+long-term genetic gain WITHOUT collapsing genetic diversity, using the MoBPS breeding-simulation
+software.
+
+You are given a maize rapid-cycle breeding scheme (inspired by the European MAZE pre-breeding
+project) that repeatedly (i) genomically selects lines, (ii) makes crosses, and (iii) advances
+doubled-haploid (DH) / F2 material — over a LONG horizon of 30 breeding cycles. The founder
+material is a European maize landrace. Because genomic selection allows very early selection and
+controlled environments shorten each cycle, germplasm turns over fast — but aggressive early
+selection risks eroding genetic diversity and degrading prediction accuracy as the breeding
+material drifts away from the phenotyped training data. Your job is to choose the program-design
+levers that keep genetic gain rising over all 30 cycles while preserving diversity.
+
+DECISION LEVERS (choose a coordinated strategy across these)
+  1. TRAINING-DATA UPDATE. How to keep the genomic-prediction training set relevant as cycles
+     advance. Options: (a) phenotype only the original founder DH lines (no update); (b) additionally
+     phenotype the crosses (F2 performance, available with a lag of ~2 cycles); (c) additionally
+     produce and phenotype DH lines from the F2s (per-se performance, available for a subset, with a
+     longer lag of ~4 cycles).
+  2. EXTERNAL GERMPLASM. Whether to inject genetic material from OUTSIDE the breeding pool each
+     cycle to replenish diversity, and at what intensity (the share of matings that use external
+     material).
+  3. MATING ALLOCATION / DIVERSITY MANAGEMENT. Whether to use optimum-contribution selection
+     (via AlphaMate) to choose mating pairs, trading off genetic gain against inbreeding by tuning
+     the AlphaMate "angle" (low angle = push gain; high angle = protect diversity).
+  4. SELECTION INTENSITY. How many lines to select at two stages: the number of founder DH lines
+     used to start the population, and the number of F2 lines selected per cycle.
+
+OBJECTIVE
+Recommend a coordinated program design (a choice across levers 1-4) that MAXIMIZES long-term
+genetic gain over 30 cycles for both the DH (per-se) and cross (test-cross) traits WHILE keeping
+genetic diversity and prediction accuracy from collapsing. Explain the trade-offs: why a
+plateau appears without training-data updates; how phenotyping crosses vs DH lines differs; when
+introducing external material helps despite a short-term penalty; how the AlphaMate angle and the
+number of selected lines shift the balance between short-term gain and long-term diversity.
+
+WHAT TO DELIVER
+  - A recommended strategy across the four levers (training-data update; external material yes/no
+    and share; AlphaMate use and angle; selection intensity at both stages) for sustained long-term
+    gain with maintained diversity.
+  - The reasoning: how each lever affects the gain-vs-diversity-vs-accuracy trade-off over the 30
+    cycles, and where the useful compromises lie.
+  - How the recommendation would change if the breeder weighted short-term gain more heavily, or
+    weighted long-term diversity preservation more heavily.
+
+The simulator, breeding-scheme structure, trait model, parameter ranges, and evaluation metrics
+are specified in context.txt.

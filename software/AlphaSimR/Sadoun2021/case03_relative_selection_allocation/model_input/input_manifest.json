@@ -1,0 +1,25 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_Sadoun2021.case03_relative_selection_allocation",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "fig1.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 1 methods diagram defining selection steps 3 and 4 and the lambda-dependent selection-rate allocation.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values"
+    }
+  ],
+  "joint_interpretation": {
+    "required": false,
+    "instruction": "Interpret the active design image with prompt.txt and context.txt."
+  }
+}

@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: Blib_Zhang2022_hybrid_testers
+engine: Blib / ISB-B4H
+species_or_population: hybrid crop model such as maize
+breeding_program_type: two-heterotic-group hybrid breeding with tester choice
+trait: hybrid performance with additive, dominance, and optional epistatic effects
+simulation_horizon: hybrid breeding cycles in Blib case study IV
+replication_semantics: simulation runs reported for the application module
+
+DECISION
+tester identity or tester construction rule
+
+CANDIDATE STRATEGIES
+- elite_single_line_tester: use an elite inbred from the opposite heterotic group as tester
+- broad_base_tester: use a broader genetic tester representing the opposite pool
+- contrasting_tester: choose a tester with contrasting allele composition
+
+SCENARIO AXES
+- tester type
+- genetic model
+- heterotic group
+
+FIXED DESIGN
+- two heterotic groups with 50 inbred parents each
+- ISB-B4H hybrid-development topology
+
+METRICS
+- primary: hybrid breeding efficiency
+- combining-ability response
+- selected-line genetic value
+- tester discrimination
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

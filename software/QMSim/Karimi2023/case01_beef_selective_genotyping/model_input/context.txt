@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: QMSim_Karimi2023_beef_selective_genotyping
+engine: QMSim
+species_or_population: beef cattle
+breeding_program_type: multi-breed beef population with rotational crossing and selective genotyping
+trait: quantitative beef performance
+simulation_horizon: historical burn-in and genomic-selection phase
+replication_semantics: stochastic replicates reported in the article
+
+DECISION
+individual sampling rule, breed or group quota, and genotyping count
+
+CANDIDATE STRATEGIES
+- random_genotyping: sample candidates randomly across the eligible population
+- phenotypic_extremes: prioritize animals with extreme phenotypes
+- breed_balanced_sampling: enforce sampling quotas across breed groups
+- family_balanced_sampling: enforce pedigree-family representation
+
+SCENARIO AXES
+- sampling rule
+- genotyping count
+- breed composition
+
+FIXED DESIGN
+- multi-breed rotational population structure
+- consistent marker density and prediction method
+
+METRICS
+- primary: genomic prediction accuracy
+- prediction bias
+- accuracy by breed group
+- reference-population diversity
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

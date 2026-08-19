@@ -1,0 +1,59 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Lin2025.case04_prediction_model_class",
+  "objective": "With F2 parent selection, F2 retraining and the mixed F2-plus-F5 training source held fixed, should the program use ridge regression or the publication's neural-network predictor to maximize terminal percentage gain after three cycles?",
+  "decision_variable": "prediction_model_class",
+  "decision_variable_definition": {
+    "id": "prediction_model_class",
+    "type": "categorical",
+    "unit": "model class",
+    "description": "Parametric ridge-regression or nonparametric neural-network genomic prediction model."
+  },
+  "primary_metric": "terminal_seed_yield_gain_percent; mean percentage gain across simulation replicates; common-bean lines at the terminal evaluation of recurrent cycle 3; end of recurrent cycle 3",
+  "primary_metric_definition": {
+    "id": "terminal_seed_yield_gain_percent",
+    "statistic": "mean percentage gain across simulation replicates",
+    "population": "common-bean lines at the terminal evaluation of recurrent cycle 3",
+    "measurement_time": "end of recurrent cycle 3",
+    "direction": "maximize",
+    "unit": "%"
+  },
+  "secondary_metrics": [
+    "genomic-prediction accuracy",
+    "genetic variance retained"
+  ],
+  "trait": "per-plant seed yield",
+  "species": "common bean (Phaseolus vulgaris L.)",
+  "breeding_program_type": "self-pollinated common-bean line-development program with recurrent genomic selection",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Three recurrent breeding cycles.",
+  "replication": "10 stochastic simulation replicates",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the publication's 122 founders and 200-cross recurrent program.",
+      "Select recurrent parents at F2.",
+      "Retrain the model at F2.",
+      "Use the mixed F2-plus-F5 training source.",
+      "Match all population, stage, marker and stochastic conditions across model classes."
+    ],
+    "candidate_effect_boundary": "Only prediction_model_class may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "RR",
+      "description": "Ridge-regression genomic prediction."
+    },
+    {
+      "id": "NN",
+      "description": "The neural-network genomic prediction model evaluated by the publication."
+    }
+  ],
+  "candidate_count": 2
+}

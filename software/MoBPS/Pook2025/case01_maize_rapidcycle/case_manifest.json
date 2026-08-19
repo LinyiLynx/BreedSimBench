@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "MoBPS_Pook2025_maize_rapidcycle",
+  "engine_group": "MoBPS",
+  "simulation_engine": "MoBPS",
+  "doi": "10.1093/g3journal/jkaf100",
+  "source_url": "",
+  "candidate_count": "",
+  "decision_variable": "A coordinated choice across four design levers: (1) training-data update strategy {none | phenotype crosses | phenotype DH lines}; (2) external-germplasm introduction and its share of matings; (3) mating allocation via AlphaMate optimum-contribution selection with a tunable gain-vs-diversity angle; (4) selection intensity at two stages (number of founder DH lines used, number of F2 lines selected per cycle).",
+  "model_input_answer_withheld": true
+}

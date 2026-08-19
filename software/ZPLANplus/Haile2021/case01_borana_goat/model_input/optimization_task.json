@@ -1,0 +1,68 @@
+{
+  "case_id": "ZPLANplus_Haile2021_borana_goat",
+  "objective": "Choose breeding structure and management settings that increase genetic gain and economic benefit in a community program.",
+  "decision_variable": "index trait set, buck-to-doe ratio, survival, and nucleus or base population size",
+  "candidate_options": [
+    {
+      "name": "current_community_design",
+      "description": "represent the current or reference community breeding structure"
+    },
+    {
+      "name": "optimized_selection_index",
+      "description": "improve the trait index while retaining the reference structure"
+    },
+    {
+      "name": "optimized_structure_management",
+      "description": "jointly change index, population structure, and reproductive management"
+    }
+  ],
+  "selection_strategies": [
+    "current_community_design: represent the current or reference community breeding structure",
+    "optimized_selection_index: improve the trait index while retaining the reference structure",
+    "optimized_structure_management: jointly change index, population structure, and reproductive management"
+  ],
+  "primary_metric": "discounted profit",
+  "secondary_metrics": [
+    "annual genetic gain",
+    "selection intensity",
+    "operating cost"
+  ],
+  "trait": "community-defined goat breeding objective",
+  "species": "Borana pastoral goats",
+  "breeding_program_type": "community-based goat breeding program",
+  "simulation_engine": "ZPLAN+",
+  "simulation_horizon": "ZPLAN+ investment period",
+  "replication": "deterministic gene-flow calculation",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "current_community_design",
+      "optimized_selection_index",
+      "optimized_structure_management"
+    ],
+    "auxiliary_axes": [
+      "index trait set",
+      "buck-to-doe ratio",
+      "survival",
+      "population size"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "Borana pastoral production context",
+      "community-based gene-flow structure"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "discounted profit for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

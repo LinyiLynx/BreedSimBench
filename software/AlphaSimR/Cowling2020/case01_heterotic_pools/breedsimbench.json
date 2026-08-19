@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Cowling2020.case01_heterotic_pools",
+  "software": "AlphaSimR",
+  "study_id": "Cowling2020",
+  "case_dir": "case01_heterotic_pools",
+  "source_collection": "more_real_v2",
+  "original_case_id": "AlphaSimR_Cowling2020_heterotic_pools",
+  "doi": "10.1038/s41598-020-61031-0",
+  "source_url": "https://doi.org/10.1038/s41598-020-61031-0",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR",
+  "granularity": "paper_level"
+}

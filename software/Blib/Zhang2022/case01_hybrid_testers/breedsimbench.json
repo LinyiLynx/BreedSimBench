@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "Blib.Zhang2022.case01_hybrid_testers",
+  "software": "Blib",
+  "study_id": "Zhang2022",
+  "case_dir": "case01_hybrid_testers",
+  "source_collection": "more_real_v2",
+  "original_case_id": "Blib_Zhang2022_hybrid_testers",
+  "doi": "10.1038/s42003-022-04151-9",
+  "source_url": "https://doi.org/10.1038/s42003-022-04151-9",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "Blib",
+  "granularity": "paper_level"
+}

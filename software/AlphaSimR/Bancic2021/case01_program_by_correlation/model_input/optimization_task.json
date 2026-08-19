@@ -1,0 +1,93 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Bancic2021.case01_program_by_correlation",
+  "objective": "For each published monocrop-intercrop genetic-correlation scenario, which of the five complete breeding programs maximizes mean intercrop genetic value at the doubled-haploid stage in year 20 under the medium annual budget?",
+  "decision_variable": "intercrop_breeding_program",
+  "decision_variable_definition": {
+    "id": "intercrop_breeding_program",
+    "type": "categorical",
+    "unit": "program",
+    "description": "The complete published phenotypic or genomic-selection breeding-program topology."
+  },
+  "primary_metric": "mean_intercrop_genetic_value; replicate mean; doubled-haploid lines in the DH stage; year 20 of the future breeding phase",
+  "primary_metric_definition": {
+    "id": "mean_intercrop_genetic_value",
+    "statistic": "replicate mean",
+    "population": "doubled-haploid lines in the DH stage",
+    "measurement_time": "year 20 of the future breeding phase",
+    "direction": "maximize",
+    "unit": "intercrop genetic-value units"
+  },
+  "secondary_metrics": [
+    "intercrop genetic variance",
+    "selection accuracy for general intercropping ability"
+  ],
+  "trait": "intercrop grain yield",
+  "species": "paired component crops grown as an intercrop",
+  "breeding_program_type": "coupled two-species intercrop breeding program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "20-year phenotypic burn-in followed by 20 years of future breeding-program comparison.",
+  "replication": "30 independent stochastic replicates per program and correlation scenario",
+  "evaluation_scenario_count": 3,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Fix the annual operating budget at the publication's medium level, approximately US$500,000.",
+      "Use the same founder populations, genome, trait architecture, stage costs and burn-in history for all candidates.",
+      "Evaluate the five complete program designs shown in Figures 1 and 2 without changing their stage sizes or training-information routes.",
+      "Use 30 stochastic replicates per program and correlation scenario."
+    ],
+    "candidate_effect_boundary": "Only intercrop_breeding_program may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "corr_0p4",
+      "label": "monocrop-intercrop genetic correlation 0.4",
+      "fixed_conditions": [
+        "Fix the genetic correlation between monocrop and intercrop grain yield at 0.4."
+      ]
+    },
+    {
+      "id": "corr_0p7",
+      "label": "monocrop-intercrop genetic correlation 0.7",
+      "fixed_conditions": [
+        "Fix the genetic correlation between monocrop and intercrop grain yield at 0.7."
+      ]
+    },
+    {
+      "id": "corr_0p9",
+      "label": "monocrop-intercrop genetic correlation 0.9",
+      "fixed_conditions": [
+        "Fix the genetic correlation between monocrop and intercrop grain yield at 0.9."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "Pheno",
+      "description": "Phenotypic selection breeding program."
+    },
+    {
+      "id": "Baseline-GS",
+      "description": "Baseline conventional genomic-selection breeding program."
+    },
+    {
+      "id": "PYT-GS",
+      "description": "Conventional genomic-selection program starting genomic selection at the preliminary yield trial."
+    },
+    {
+      "id": "DH-GS",
+      "description": "Conventional genomic-selection program starting genomic selection at the doubled-haploid stage."
+    },
+    {
+      "id": "Grid-GS",
+      "description": "Reorganized genomic-selection program using the intercrop grid stage."
+    }
+  ],
+  "candidate_count": 5
+}

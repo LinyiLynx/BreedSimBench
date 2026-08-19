@@ -1,0 +1,24 @@
+CODE & DATA AVAILABILITY — AlphaSimR_Sadoun2021_economic_gs
+==========================================================
+
+PAPER-SPECIFIC CODE REPOSITORY (author-provided):
+  Simulation pipeline (R): https://forgemia.inra.fr/umr-gdec/gps
+  Stated in Materials and Methods, p.4: "The scripts of the pipeline are available using the following
+  link: https://forgemia.inra.fr/umr-gdec/gps".
+  NOTE: This is a GitLab (INRAE ForgeMIA) repository, not a stock package. It was NOT snapshotted into
+  this archive (only the link is recorded, to avoid mirroring a repository whose license/versioning was
+  not verified). Reviewer should clone directly from the link if the exact scripts are needed.
+
+GENOTYPE DATA (real reference population):
+  INRAE Dataverse: https://data.inrae.fr/dataset.xhtml?persistentId=doi:10.15454/M8SAYH
+  757 winter bread-wheat lines, 280K SNP array (subset of 12,119 SNP used in the simulation).
+
+SOFTWARE CITED / USED:
+  - R statistical environment.
+  - rrBLUP (ridge-regression genomic prediction).
+  - Agricolae (Student-Newman-Keuls test).
+  The usefulness-criterion mating optimisation (optimal-haploid-value style) is implemented within the
+  authors' own pipeline.
+
+SUMMARY: paper-specific code exists (ForgeMIA GitLab, link recorded above) but is not mirrored here;
+genotype data available at the INRAE Dataverse DOI above.

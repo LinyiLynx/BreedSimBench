@@ -1,0 +1,37 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_Werner2023.case02_breeding_program_structure",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "fig1.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 1 schematic of the conventional funnel showing the Conv and Conv GS parent-recycling routes.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values"
+    },
+    {
+      "path": "fig2.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 2 schematic of the two-part program showing the population-improvement cycle and its seedling-stage recycling route.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values"
+    }
+  ],
+  "joint_interpretation": {
+    "required": true,
+    "instruction": "Interpret both design images together with prompt.txt and context.txt; they define one program comparison."
+  }
+}

@@ -1,0 +1,58 @@
+Breeding-program decision: training-set generation composition for early recurrent genomic selection
+Species or population: common bean (Phaseolus vulgaris L.)
+
+Required design image input: `fig1.jpg`.
+Use the image only as a methods diagram for the self-pollinated line-development stages and genomic-selection feedback; it contains no decision answer.
+
+Decision question:
+Should each 120-line ridge-model training set contain F2 records, F5 records, or an equal F2-plus-F5 mixture to maximize terminal per-plant seed-yield gain after three recurrent cycles, evaluated separately for an early F2-selection route and a late F5-selection route?
+
+Common biological design:
+- Generate one candidate-invariant synthetic founder panel of 122 unique diploid lines with 4,616 segregating loci distributed across 11 chromosome pairs. Use the same realized founder haplotypes and map for every candidate within a replicate; no empirical genotype file is supplied to the agent.
+- Simulate per-plant seed yield with mean 8.8 g and four causal loci per chromosome. Scale founder additive genetic variance to 0.14 and set narrow-sense heritability to 0.14. Draw additive and pairwise additive-by-additive epistatic coefficients from mean-zero, variance-one normal distributions, and set genotype-by-environment variance to 1e-6.
+- Build one cycle-zero phenotypic-selection pipeline to initialize training records and the immutable baseline. Clone every candidate from that same complete checkpoint within a replicate.
+
+Common line-development program:
+- In each recurrent cycle select exactly five parents at the stage fixed by the evaluation scenario, using ridge genomic predictions, and make 200 random biparental crosses.
+- Obtain 600 F1 plants, self to 12,000 F2 plants, retain 1,000 F2:3 lines, then 150 F2:4 lines, 120 F2:5 lines, 60 preliminary-yield-trial lines and 30 advanced-yield-trial lines. Keep all family and within-family selection intensities fixed.
+- At the model-refresh stage fixed by the evaluation scenario in every recurrent cycle, including cycles 2 and 3, build the declared 120-record training set from the immediately previous completed cycle and refit ridge regression. Sample eligible records without replacement using common random numbers; do not freeze the cycle-one training set or model.
+- Use genomic predictions for operational selection. True genetic values and future-cycle phenotypes are unavailable to all operational decisions.
+
+Candidate realization:
+- F2: use 120 F2 records and no F5 records.
+- F5: use 120 F5 records and no F2 records.
+- MIX: use exactly 60 F2 records and 60 F5 records.
+
+Candidate configuration columns: {"training_source_policy":{"value_type":"categorical","unit":"category"},"training_f2_count":{"value_type":"integer","unit":"count"},"training_f5_count":{"value_type":"integer","unit":"count"},"training_total_count":{"value_type":"integer","unit":"count"},"prediction_model":{"value_type":"categorical","unit":"category"},"refresh_every_cycle":{"value_type":"boolean","unit":"boolean"}}
+Candidate configuration row "F2": {"training_source_policy":"F2_only","training_f2_count":120,"training_f5_count":0,"training_total_count":120,"prediction_model":"ridge_regression","refresh_every_cycle":true}
+Candidate configuration row "F5": {"training_source_policy":"F5_only","training_f2_count":0,"training_f5_count":120,"training_total_count":120,"prediction_model":"ridge_regression","refresh_every_cycle":true}
+Candidate configuration row "MIX": {"training_source_policy":"balanced_F2_F5","training_f2_count":60,"training_f5_count":60,"training_total_count":120,"prediction_model":"ridge_regression","refresh_every_cycle":true}
+
+Evaluation scenarios (score and rank candidates independently):
+- early_parent_selection_f2: select the five recurrent parents at F2 and refresh the ridge model at F2 in every recurrent cycle.
+- late_parent_selection_f5: select the five recurrent parents at F5 and refresh the ridge model at F5 in every recurrent cycle.
+
+Metric and replication:
+- For each replicate, define the immutable baseline as the mean true per-plant seed yield of the terminal line population from the shared cycle-zero pipeline. Score 100 x (terminal cycle-3 mean - immutable baseline mean) / abs(immutable baseline mean).
+- Run 10 paired stochastic replicates with candidate-independent common replicate seeds.
+
+Authoritative optimization request:
+Decision mode: benchmark_ranking
+Parameter ID: training_set_composition
+Value type: categorical
+Parameter unit: category
+Causal scope: generation composition of the fixed-size ridge-model training set
+Candidate levels: F2; F5; MIX
+Evaluation scenarios: early_parent_selection_f2; late_parent_selection_f5
+Direction: maximize
+Metric ID: terminal_seed_yield_gain_percent
+Metric statistic: gain_from_immutable_baseline
+Metric population ID: terminal_selected_line_population
+Metric measurement time: after_recurrent_cycle_3
+Metric trait: true_per_plant_seed_yield
+Metric baseline mode: immutable_cycle_zero
+Metric unit: percent
+Minimum practical difference: 0 percent
+
+Required response:
+Realize only the training-set composition within each scenario, keep all shared conditions identical, rank candidates separately for early_parent_selection_f2 and late_parent_selection_f5 using the primary metric with paired uncertainty, and report secondary diagnostics separately. Do not collapse the two scenario rankings into one global winner.

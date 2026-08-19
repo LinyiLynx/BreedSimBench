@@ -1,0 +1,39 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_Taagen2022.case02_recombination_distribution",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "fig1.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 1 methods workflow defining the breeding and genomic-selection program.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "taagen_workflow_and_maps"
+    },
+    {
+      "path": "fig2.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 2 methods schematic defining pericentromeric and whole-chromosome recombination distributions.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "taagen_workflow_and_maps"
+    }
+  ],
+  "joint_interpretation": {
+    "required": true,
+    "instruction": "Interpret all active images jointly as one atomic methods definition."
+  }
+}

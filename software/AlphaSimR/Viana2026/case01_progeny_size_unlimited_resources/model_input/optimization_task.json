@@ -1,0 +1,97 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Viana2026.case01_progeny_size_unlimited_resources",
+  "objective": "With 40 crosses fixed and no cap on total F2 individuals, which progeny size per cross—25, 50, 100 or 200—maximizes cumulative response after 50 years at each epistasis level?",
+  "decision_variable": "f2_progeny_size_per_cross",
+  "decision_variable_definition": {
+    "id": "f2_progeny_size_per_cross",
+    "type": "categorical",
+    "unit": "F2 individuals per cross",
+    "description": "Number of F2 individuals generated within each of 40 fixed crosses in the genomic-selection program."
+  },
+  "primary_metric": "cumulative_response_to_selection; mean across stochastic simulation replicates; whole genomic-selection rice breeding population; after 50 years, genomic-selection cycle 10",
+  "primary_metric_definition": {
+    "id": "cumulative_response_to_selection",
+    "statistic": "mean across stochastic simulation replicates",
+    "population": "whole genomic-selection rice breeding population",
+    "measurement_time": "after 50 years, genomic-selection cycle 10",
+    "direction": "maximize",
+    "unit": "genetic-value units"
+  },
+  "secondary_metrics": [
+    "annual genetic gain (%)",
+    "true genetic value of the best line",
+    "additive variance remaining",
+    "additive-by-additive variance remaining",
+    "GBLUP accuracy"
+  ],
+  "trait": "rice grain yield with additive and optional additive-by-additive effects",
+  "species": "rice (Oryza sativa L.)",
+  "breeding_program_type": "self-pollinated rice genomic-selection program using test-and-shelf family evaluation",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "15-year traditional burn-in followed by 10 five-year genomic-selection cycles (50 future breeding years).",
+  "replication": "100 stochastic simulation replicates per progeny-size-by-epistasis scenario",
+  "evaluation_scenario_count": 3,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the publication's rice founder genome, 360-QTN trait and initial broad-sense heritability near 0.63.",
+      "Make exactly 40 random crosses among 40 parents in every genomic-selection cycle.",
+      "Do not impose a cap on total F2 individuals; total population size therefore increases with progeny size.",
+      "Use the source's F2 test-and-shelf design: 20% test advanced to F5 and 80% shelf predicted through genomic relationships.",
+      "Fit additive and, when present, additive-by-additive GBLUP components exactly as defined in the methods.",
+      "Evaluate absence, moderate and high epistasis as separate preregistered scenarios with 100 replicates each."
+    ],
+    "candidate_effect_boundary": "Only f2_progeny_size_per_cross may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "no_epistasis",
+      "label": "No additive-by-additive epistasis",
+      "fixed_conditions": [
+        "Set additive-by-additive epistatic effects to zero.",
+        "Keep 40 crosses and unlimited total F2 resources."
+      ]
+    },
+    {
+      "id": "moderate_epistasis",
+      "label": "Moderate additive-by-additive epistasis",
+      "fixed_conditions": [
+        "Use the publication's moderate epistasis level.",
+        "Keep 40 crosses and unlimited total F2 resources."
+      ]
+    },
+    {
+      "id": "high_epistasis",
+      "label": "High additive-by-additive epistasis",
+      "fixed_conditions": [
+        "Use the publication's high epistasis level.",
+        "Keep 40 crosses and unlimited total F2 resources."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "25",
+      "description": "Generate 25 F2 individuals per cross (1,000 F2 individuals total)."
+    },
+    {
+      "id": "50",
+      "description": "Generate 50 F2 individuals per cross (2,000 F2 individuals total)."
+    },
+    {
+      "id": "100",
+      "description": "Generate 100 F2 individuals per cross (4,000 F2 individuals total)."
+    },
+    {
+      "id": "200",
+      "description": "Generate 200 F2 individuals per cross (8,000 F2 individuals total)."
+    }
+  ],
+  "candidate_count": 4
+}

@@ -1,0 +1,33 @@
+Breeding-program decision: per-individual genotyping cost in a winter-wheat program
+Species or population: winter bread wheat (Triticum aestivum L.)
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+Across the declared balanced genomic-strategy blocks, does reducing per-individual genotyping cost from EUR37 to EUR10 increase marginal terminal genetic gain?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: individual_genotyping_cost
+- Decision type: categorical
+- Unit: EUR per genotype
+- Candidate levels:
+  - EUR37: Genotyping costs EUR37 per individual.
+  - EUR10: Genotyping costs EUR10 per individual.
+- Direction: maximize
+- Primary endpoint: terminal_genetic_gain; balanced marginal mean across genomic strategy and source scenario blocks; 200 best lines selected at the final step of cycle 3; end of cycle 3, year 15
+- Endpoint unit: true-breeding-value units above the reference mean
+- Simulation horizon: Three five-year breeding cycles (15 years).
+
+Common candidate-invariant conditions:
+- Restrict the marginal comparison to the four genomic strategies GPS.n2, GPS.NC, GPSopt.n2 and GPSopt.NC.
+- Apply the declared cost equations so that genotyping price changes feasible stage sizes under each fixed budget.
+- Retain balanced mating, allocation, lambda, budget, heritability and QTL-sampling blocks.
+- Keep all non-price inputs and stochastic draws matched within every block.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

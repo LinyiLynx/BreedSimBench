@@ -1,0 +1,62 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_FritscheNeto2024.case01_genomic_single_cross_prediction",
+  "objective": "For the fixed size-III hybrid-rice program, does genomic prediction of all possible single crosses using an additive model produce a higher mean true total genetic value of all HO hybrids at cycle 20 than the traditional phenotypic reciprocal-recurrent-selection program?",
+  "decision_variable": "hybrid_selection_scheme",
+  "decision_variable_definition": {
+    "id": "hybrid_selection_scheme",
+    "type": "categorical",
+    "unit": "complete program strategy",
+    "description": "The complete recurrent hybrid-selection scheme after the shared three-cycle traditional burn-in."
+  },
+  "primary_metric": "all_ho_hybrid_true_total_genetic_value; mean true total genetic value; all 1,152 HO hybrids in the size-III program; end of post-branch cycle 20",
+  "primary_metric_definition": {
+    "id": "all_ho_hybrid_true_total_genetic_value",
+    "statistic": "mean true total genetic value",
+    "population": "all 1,152 HO hybrids in the size-III program",
+    "measurement_time": "end of post-branch cycle 20",
+    "direction": "maximize",
+    "unit": "source genetic-value units"
+  },
+  "secondary_metrics": [
+    "additive genetic value",
+    "dominance genetic value",
+    "genetic variance retained",
+    "genomic prediction accuracy"
+  ],
+  "trait": "hybrid grain yield represented by true total genetic value",
+  "species": "hybrid rice (Oryza sativa L.)",
+  "breeding_program_type": "two-pool CMS/restorer reciprocal recurrent hybrid-rice breeding program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Three shared traditional RRS burn-in cycles followed by 20 candidate-specific recurrent-selection cycles of equal duration.",
+  "replication": "100 paired stochastic replicates branching from the same post-burn-in state",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use 3,000 unique diploid inbred founders, 12 chromosomes, 360 QTN and 996 non-overlapping SNP markers under the declared additive-plus-dominance trait architecture.",
+      "Fix initial additive-plus-dominance genetic variance to 1, broad-sense heritability to 0.53 and narrow-sense heritability to 0.50.",
+      "Use program size III: 192 lines per heterotic pool, 36,864 possible HI testcrosses, 1,152 HO hybrids and 30 retained parents per pool.",
+      "Initialize genomic training from 384 observed single crosses and retain the declared three-cycle genomic training window.",
+      "Keep RGA/SSD line development, CMS/restorer pool roles, cycle length and all candidate-invariant selection intensities fixed.",
+      "Evaluate 100 paired stochastic replicates from the same per-replicate post-burn-in checkpoint."
+    ],
+    "candidate_effect_boundary": "Only hybrid_selection_scheme may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "TRAD_RRS",
+      "description": "Traditional phenotypic reciprocal recurrent selection with three fixed testers and observed hybrid performance."
+    },
+    {
+      "id": "GS_A_RRS",
+      "description": "Genomic reciprocal recurrent selection using an additive model to predict all 36,864 possible single crosses from the current parental-line pools."
+    }
+  ],
+  "candidate_count": 2
+}

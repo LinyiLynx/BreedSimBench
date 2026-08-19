@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "MoBPS_Buttgen2025_layer_genotyping",
+  "engine_group": "MoBPS",
+  "simulation_engine": "MoBPS",
+  "doi": "10.1186/s12711-025-00948-4",
+  "source_url": "",
+  "candidate_count": "",
+  "decision_variable": "A coordinated choice across four levers: (1) generation-interval structure {63 weeks both sexes | 31.5 weeks males-only via two time-shifted subpopulations | 31.5 weeks both sexes}; (2) female selection method {phenotype only | pedigree-BLUP | ssGBLUP | GBLUP}; (3) genotyping strategy {males only | + selected females | + random females | all males and females}; (4) inbreeding management {optimum-contribution selection on/off; number of female selection candidates under limited housing}.",
+  "model_input_answer_withheld": true
+}

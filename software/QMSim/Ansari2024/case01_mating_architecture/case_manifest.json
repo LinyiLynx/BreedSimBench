@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "QMSim_Ansari2024_mating_architecture",
+  "engine_group": "QMSim",
+  "simulation_engine": "QMSim",
+  "doi": "10.1016/j.vas.2024.100373",
+  "source_url": "",
+  "candidate_count": 5,
+  "decision_variable": "mating_design imposed on the population from which the genomic-prediction reference and validation sets are drawn",
+  "model_input_answer_withheld": true
+}

@@ -1,0 +1,42 @@
+Breeding-program decision: long-term prediction basis with genotype-by-environment interaction
+Species or population: rice (Oryza sativa L.)
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+When GEI is present, does between-cohort or within-cohort prediction maximize gain per year for a two-year recycling program over the full 30-year horizon?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: two_year_prediction_basis
+- Decision type: categorical
+- Unit: cohort relationship
+- Candidate levels:
+  - between_cohort_BP: Two-year between-cohort prediction.
+  - within_cohort_WP: Two-year within-cohort prediction.
+- Evaluation scenarios (score each independently):
+  - gei_variance_4: Intermediate GEI variance
+    - GEI variance is 4.
+    - Endpoint is long-term gain per year through year 30.
+  - gei_variance_8: High GEI variance
+    - GEI variance is 8.
+    - Endpoint is long-term gain per year through year 30.
+- Direction: maximize
+- Primary endpoint: genetic_gain_per_year; mean slope over all 30 future breeding years; recycled rice breeding parents; long-term years 1 through 30
+- Endpoint unit: genetic-value units per year
+- Simulation horizon: 30 future breeding years.
+
+Common candidate-invariant conditions:
+- Use the declared two-year recycling topology, post-burn-in population and RR-BLUP setup.
+- Keep the genome, trait, stage capacities and random seeds matched.
+- Vary only the between-cohort versus within-cohort prediction basis.
+- Evaluate intermediate and high GEI as separate preregistered condition blocks.
+- Use 100 stochastic replicates for each candidate-by-GEI scenario.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

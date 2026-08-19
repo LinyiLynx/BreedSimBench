@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: QMSim_Konig2011_dairy_gs_strategy
+engine: QMSim
+species_or_population: dairy cattle
+breeding_program_type: dairy nucleus with genomic preselection and variable reproductive intensity
+trait: dairy quantitative breeding objective
+simulation_horizon: multi-generation dairy breeding horizon
+replication_semantics: 50 stochastic replicates
+
+DECISION
+genomic accuracy, reproductive rate of bull dams, and number of selection candidates
+
+CANDIDATE STRATEGIES
+- conventional_progeny_testing: retain progeny-test-led sire selection
+- genomic_preselection: genomically preselect candidates before progeny testing
+- early_genomic_sire_use: select and use young sires from genomic information
+
+SCENARIO AXES
+- genomic accuracy
+- bull-dam reproductive rate
+- candidate number
+
+FIXED DESIGN
+- dairy population history generated in QMSim
+- matched trait architecture
+
+METRICS
+- primary: genetic gain across simulated generations
+- inbreeding
+- generation interval
+- selection accuracy
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

@@ -1,0 +1,174 @@
+CONTEXT — background for the breeding-program optimization (model input)
+========================================================================
+Case: MoBPS_Hassanpour2024_resource_allocation
+
+The excerpts below are quoted (verbatim, lightly trimmed) from the Materials and
+Methods of the source paper. They describe the breeding program, the decision
+variables, the objective function, the constraints, and the simulation setup.
+Sentences that state RESULTS, the identified optimum, or the author's conclusions
+have been removed and replaced with [results omitted]. Each Source has an
+[explanation] note. A NOT_REPORTED / INFERRED section follows at the end.
+
+------------------------------------------------------------------------
+Source 1 — Why breeding-program design is an optimization problem (Introduction)
+------------------------------------------------------------------------
+"While these advancements help breeders refine their strategies, they also turn
+modern breeding programs into complex resource allocation problems, requiring a
+balance between short-term genetic gain and long-term sustainability. ... As
+breeding actions are interdependent, where changes in one step affect key
+characteristics like genetic gain, diversity, and cost simultaneously, breeders
+must consider risks and the trade-offs of each decision, carefully evaluating the
+costs and benefits of every potential allocation of resources. A strategy that
+recently gained in popularity is to use stochastic simulation to assess breeding
+program design before practically implementing them. For this, a variety of
+software can be used, including MoBPS (Pook et al. 2020), AlphaSim, Adam, and
+QMsim."
+
+[explanation] Establishes the task: choose how to allocate limited resources
+(numbers of animals at each stage) to balance genetic gain against diversity and
+cost, using stochastic simulation. This paper uses MoBPS as the simulator.
+
+------------------------------------------------------------------------
+Source 2 — Definition of the optimization problem (Step 0)
+------------------------------------------------------------------------
+"Firstly, the breeding problem is formulated as an optimization problem, defining
+objectives, constraints, and decision variables. Two main types of decision
+variables are considered: class variables with a limited number of possible
+realizations (e.g. whether genomic selection is applied in a specific step of the
+breeding program) and continuous variables that can take values from a continuous
+scale, or at least a large number of discrete realizations (e.g. number of
+candidates selected, phenotyped, and genotyped, or weights in a selection index)."
+
+[explanation] The decision variables in this case (x1, x2, x3) are continuous /
+large-discrete counts of animals. (The optional extension adds a binary class
+variable x4.)
+
+------------------------------------------------------------------------
+Source 3 — The dairy-cattle breeding scheme and its parameters (Scenario 1)
+------------------------------------------------------------------------
+"Here, we are considering a traditional dairy cattle scheme, illustrated
+schematically in Fig. 2 ... As performance traits of bulls cannot be directly
+measured, preselected test bulls (x2) must be mated with cows to produce test
+daughters (x1). Bulls are selected as sires (x3) based on the performance of their
+offspring. For simplification purposes, we are explicitly not considering the
+genotyping as commonly done in dairy cattle breeding in the last 15 years, and
+both bulls and cows are chosen based on pedigree breeding value estimates. We are
+considering here only a single quantitative trait (milk yield), with heritability
+(h2) of 0.30. The three parameters we consider for optimization are:
+x1: number of test daughters; x2: number of test bulls; x3: number of selected
+sires."
+
+[explanation] This is the breeding program to simulate (see image_01.png = Fig. 2).
+Single trait, milk yield, h2 = 0.30, pedigree BLUP, no genomic selection. The
+three decision variables are defined here.
+
+------------------------------------------------------------------------
+Source 4 — Constraints and objective function (Scenario 1)
+------------------------------------------------------------------------
+"As constraints, the breeding program at hand is limited by an annual budget of
+10,000,000 Euros with housing costs of 3,000 Euros per bull and 4,000 Euros per
+cow.
+    x1 + x2 + x3 >= 0
+    4,000 x1 + 3,000 x2 - 10,000,000 <= 0
+Note that the initial bounds established during the initialization step are not
+constraints that are enforced throughout the optimization process. Instead, they
+serve as a starting point ...
+Exactly as in our previous study (Hassanpour et al. 2023), the objective function
+(m) is a linear combination of the expected genetic gain (g) and the expected
+inbreeding level (f) after 10 generations (5 years of burn-in + 10 years of future
+breeding), to prioritize/weigh between the genetic gain and diversity:
+    m(x) = g(x) - 50 x f(x)."
+
+[explanation] Objective and constraints given verbatim. Maximize
+m = g - 50*f after 10 generations (5 yr burn-in + 10 yr breeding). Budget 10M EUR;
+bull housing 3,000 EUR, cow housing 4,000 EUR.
+
+------------------------------------------------------------------------
+Source 5 — Seeding the search / budget scaling (Step 1)
+------------------------------------------------------------------------
+"As spending more budget is not penalized in the target function, we know a priori
+that an optima will make use of the full budget. Hence, a scaling step is applied
+to variables x1 and x2 to meet the budget constraint. For example, if x1 = 1,025,
+x2 = 300, and the total cost is 5,000,000 Euros, both values are doubled to match
+the budget of 10,000,000. If the budget cannot be exactly met due to rounding, the
+program cost is kept slightly below the maximum by rounding down ... To avoid
+unnecessary computations, unreasonable breeding program designs like the use of
+too many bulls or selecting just a single bull per year are excluded by additional
+constraints. These constraints are only enforced in the initialization step:
+    100 <= x2 <= 700
+    3 <= x3 <= 30."
+
+[explanation] Practical guidance for the search: an optimum uses the full budget,
+so scale x1/x2 to the budget; seed x2 in [100,700] and x3 in [3,30] (not enforced
+after initialization).
+
+------------------------------------------------------------------------
+Source 6 — Evaluating a design by simulation (Step 2)
+------------------------------------------------------------------------
+"the suitability of all [candidate] breeding program designs needs to be evaluated
+regarding the breeding objective as given by the objective function m. For this
+evaluation, each respective breeding program is simulated via stochastic
+simulation. We here use the R package MoBPS (Pook et al. 2020) with scripts given
+in https://github.com/AHassanpour88/Evolutionary_Snakemake/tree/main/scripts ...
+Thus, multiple replicates are necessary to reliably estimate the expected outcomes
+of a breeding scheme ... in our case 100 replicates, to get an unbiased estimate
+for expected performance but also assess variances."
+
+[explanation] Each candidate design's objective is estimated by MoBPS stochastic
+simulation, averaged over 100 replicates (which also give the variance).
+
+------------------------------------------------------------------------
+Source 7 — Optional class-variable extension (Scenario 3)
+------------------------------------------------------------------------
+"For showcasing the optimization of a class variable with two possible outcomes
+(yes/no, or 0/1), we extend scenario 1 by introducing a binary variable, x4. This
+variable represents a breeding strategy that leads to improved phenotyping. ...
+This suggests that while the genetic variance remains constant, the residual
+variance decreases due to more precise measurements. Consequently, the heritability
+(h2) increases from 0.30 to 0.32 when this binary variable is active. ... We are
+here considering two versions of the scenario (3a/3b) with varying additional costs
+of 1,000 EUR / 10 EUR per phenotyped cow if the improved phenotyped is used
+(x4 = 1), respectively. Resulting in new budget constraints:
+    3a: x1 (4,000 + 1,000 x4) + 3,000 x2 - 10,000,000 <= 0
+    3b: x1 (4,000 +    10 x4) + 3,000 x2 - 10,000,000 <= 0."
+
+[explanation] Optional extension only. A binary variable x4 turns on improved
+phenotyping (h2 0.30 -> 0.32) at extra cost per cow; two cost levels (3a: 1,000
+EUR, 3b: 10 EUR). Decide whether x4 = 1 improves the objective at each cost level.
+
+------------------------------------------------------------------------
+Source 8 — Simulation cost / compute (Computer hardware)
+------------------------------------------------------------------------
+"Simulations were conducted on single nodes using a single core per simulation,
+taking approximately 15 minutes, and peak memory usage of 5 GB RAM per simulation.
+The computing time of all other steps combined increases approximately linearly in
+the number of iterations ..."
+
+[explanation] Each MoBPS simulation of one design (100 replicates' worth of a
+generation set) takes ~15 min on one core, ~5 GB RAM. Useful for budgeting the
+number of design evaluations.
+
+========================================================================
+NOT_REPORTED / INFERRED
+========================================================================
+- [NOT_REPORTED in the excerpts] Exact founder/base population size, number of
+  chromosomes, number of loci/QTL, and marker map for the MoBPS simulation. These
+  are defined in the published scripts
+  (github.com/AHassanpour88/Evolutionary_Snakemake, scripts/) and in the previous
+  study (Hassanpour et al. 2023, G3, doi:10.1093/g3journal/jkad217), which uses the
+  same dairy scheme. Use those scripts as the authoritative simulation setup.
+- [NOT_REPORTED] The exact number of females/cows in the base population and the
+  mating design details beyond the x1/x2/x3 parameters; taken from the scripts.
+- [NOT_REPORTED] Random seed(s) for the simulation; the workflow is stochastic and
+  uses 100 replicates rather than a single fixed seed.
+- [INFERRED] "10 generations" corresponds to the 10 years of future breeding
+  (one generation per year in this scheme) that follow the 5-year burn-in, as
+  stated in Source 4.
+- [INFERRED] The objective is to be MAXIMIZED (larger genetic gain, smaller
+  inbreeding penalty). The paper states the weighting but the maximization
+  direction is implied by "prioritize/weigh between the genetic gain and
+  diversity"; g enters with +1 and f with -50.
+- [NOT INCLUDED HERE] The number of candidate designs evaluated per iteration and
+  the specific evolutionary-algorithm settings are part of the SOLVER, not the
+  breeding program; a solver of the user's choice may be used. The identified
+  optimum and all performance numbers are results and are [results omitted].

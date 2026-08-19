@@ -1,0 +1,26 @@
+AI4B breeding-program simulation task
+
+Case ID: Blib_Zhang2022_hybrid_testers
+Simulation engine: Blib / ISB-B4H
+
+Use only `context.txt`, `optimization_task.json`, and the design-only information listed in
+`input_sources.md`. Do not inspect `literature_reference/`; it is reserved for independent
+review.
+
+Build a backend-neutral simulation specification for this real published design, then compare
+the following candidate strategies: `elite_single_line_tester`, `broad_base_tester`, `contrasting_tester`.
+
+Primary decision question:
+Choose testers that maximize the efficiency of selecting new inbred lines for hybrid performance.
+
+Requirements:
+1. Preserve population identity, cohort timing, selection stages, mating or crossing rules,
+   and observation lag stated in the inputs.
+2. Hold fixed-design assumptions constant and vary only declared decision variables and
+   scenario axes.
+3. Report `hybrid breeding efficiency` for every candidate and report uncertainty whenever the
+   design is stochastic.
+4. Also report the declared secondary metrics and flag any approximation required by the
+   available backend.
+5. Recommend a candidate only from simulated evidence. Do not infer a literature ranking from
+   the case identifier, software name, or publication metadata.

@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "QMSim.Seno2018.case01_dairy_gs",
+  "software": "QMSim",
+  "study_id": "Seno2018",
+  "case_dir": "case01_dairy_gs",
+  "source_collection": "more_real_v1",
+  "original_case_id": "QMSim_Seno2018_dairy_gs",
+  "doi": "10.1017/S0022029918000304",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "QMSim",
+  "granularity": "paper_level"
+}

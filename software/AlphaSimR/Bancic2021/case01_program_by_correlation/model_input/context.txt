@@ -1,0 +1,26 @@
+Case context for AlphaSimR_Bancic2021
+
+Publication: Modeling Illustrates That Genomic Selection Provides New Opportunities for Intercrop Breeding
+Engine: AlphaSimR
+Species or population: paired component crops grown as an intercrop
+
+Program and simulation details:
+- Figure 1 jointly defines Pheno, Baseline-GS, PYT-GS and DH-GS; Figure 2 defines Grid-GS.
+- Each program breeds two component crops and evaluates general and specific intercropping ability before release.
+- Correlation is an evaluation condition, not a second decision variable; all three source levels are evaluated within this atomic case.
+- Fix the publication's medium annual budget as a candidate-invariant benchmark condition.
+
+Atomicity boundary:
+- The only candidate-varying field is `intercrop_breeding_program`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 3 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods schematic for Pheno and the three conventional genomic-selection programs.
+- `fig2.jpg`: Figure 2 methods schematic for the Grid-GS breeding program.
+- All listed images are jointly required for this single scientific decision.

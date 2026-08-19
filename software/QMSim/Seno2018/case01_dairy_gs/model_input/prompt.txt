@@ -1,0 +1,33 @@
+TASK FOR AI4B (breeding-simulation decision-support agent)
+
+You are advising a dairy-cattle breeding program that wants to know whether — and how — to change the way it selects animals for its main production trait (milk yield). Four candidate selection strategies are on the table, ranging from no genetic evaluation at all up to single-step genomic evaluation. The program must decide which selection strategy to adopt, weighing both the genetic response it produces and whether it pays for itself economically.
+
+Using a stochastic simulation of the population (genome, historical demography, and 25-year selection horizon defined in the accompanying context and input files), evaluate the four candidate selection strategies and determine which strategy the program should adopt.
+
+DECISION TO MAKE
+Recommend one selection strategy (or a defensible ordering of the strategies) for this dairy-cattle breeding program, given the population structure, the sex-limited milk-yield trait, and the 25-year planning horizon. Your recommendation must be justified on BOTH:
+  (1) the genetic response the strategy is expected to deliver over the horizon, and
+  (2) whether the strategy is economically worthwhile relative to the cost of implementing it.
+
+CANDIDATE STRATEGIES TO EVALUATE
+  - RS   : selection on random values (baseline / no genetic evaluation)
+  - PS   : selection on phenotypic values (own record + relatives, no pedigree BLUP)
+  - Blup : selection on estimated breeding values (EBVs) from pedigree-based BLUP (animal model)
+  - GBlup / GBlupi : selection on single-step genomic EBVs; genomic information added from year 10 onward.
+                     GBlup and GBlupi share the SAME genetic progress and differ ONLY in genotyping cost
+                     (GBlup = high-density panel throughout; GBlupi = high-density in year 10 then
+                     low-density + imputation from year 11). Treat them as one genetic strategy with two
+                     cost variants when reasoning about economics.
+
+WHAT TO PRODUCE
+  1. The recommended selection strategy (or ranked ordering) for this program.
+  2. The reasoning: expected genetic response of each strategy over the 25-year horizon (average true/estimated
+     breeding value for milk yield) AND the co-response in average inbreeding coefficient (F).
+  3. An economic assessment of each strategy over the horizon (e.g., net present value, internal rate of return,
+     benefit-cost ratio) at the stated discount rate, and a clear statement of which strategies are economically
+     viable versus not.
+  4. Any trade-offs the program should be aware of (genetic gain vs. inbreeding accumulation; extra genotyping cost
+     vs. incremental gain; when in the horizon genomic selection begins to pay off).
+
+Do NOT assume a particular strategy is best in advance. Derive the recommendation from the simulated genetic
+response and the economic indicators.

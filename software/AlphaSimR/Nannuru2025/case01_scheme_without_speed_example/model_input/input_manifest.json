@@ -1,0 +1,52 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_Nannuru2025.case01_scheme_without_speed_example",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "fig1.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 1 design schematic for the conventional PHENO program.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "nannuru_no_speed_programs"
+    },
+    {
+      "path": "fig2.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 2 design schematic for GSF8, GSF2F8 and SpeedBreeding+GS; only the first two GS designs are candidates here.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "nannuru_no_speed_programs"
+    },
+    {
+      "path": "fig3.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 3 design schematic for annual crossing-block feedback across overlapping cycles.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "nannuru_no_speed_programs"
+    }
+  ],
+  "joint_interpretation": {
+    "required": true,
+    "instruction": "Interpret all active images jointly as one atomic methods definition."
+  }
+}

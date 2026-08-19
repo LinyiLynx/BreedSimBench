@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "breedSimulatR.Diot2023.case01_bayesian_budget",
+  "software": "breedSimulatR",
+  "study_id": "Diot2023",
+  "case_dir": "case01_bayesian_budget",
+  "source_collection": "more_real_v1",
+  "original_case_id": "breedSimulatR_Diot2023_bayesian_budget",
+  "doi": "10.3389/fpls.2022.1050198",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "breedSimulatR",
+  "granularity": "paper_level"
+}

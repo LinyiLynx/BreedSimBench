@@ -1,0 +1,23 @@
+Case context for AlphaSimR_Lin2025
+
+Publication: Simulations of genomic selection implementation pathways in common bean (Phaseolus vulgaris L.) using parametric and nonparametric models
+Engine: AlphaSimR
+Species or population: common bean (Phaseolus vulgaris L.)
+
+Program and simulation details:
+- Figure 1 identifies F2 and F5 record sources and the corresponding parent-selection and retraining stages.
+- The early and late parent-selection settings are explicit evaluation scenarios because the preferred training source changes.
+- The decision variable remains training-set composition in both scenarios.
+
+Atomicity boundary:
+- The only candidate-varying field is `training_set_composition`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 2 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the F2, F5 and mixed training-source routes and their stage timing.

@@ -1,0 +1,68 @@
+{
+  "case_id": "QuLinePlus_Lin2023_drybean_gain",
+  "objective": "Choose a breeding pathway and advancement method that maximize genetic gain per year for dry bean.",
+  "decision_variable": "technology pathway, generation-advance method, and parent number",
+  "candidate_options": [
+    {
+      "name": "conventional_breeding",
+      "description": "standard seasonal generation advance and phenotypic selection"
+    },
+    {
+      "name": "speed_breeding",
+      "description": "rapid generation advance with phenotypic selection"
+    },
+    {
+      "name": "genomic_selection",
+      "description": "use genomic prediction to recycle or advance candidates"
+    }
+  ],
+  "selection_strategies": [
+    "conventional_breeding: standard seasonal generation advance and phenotypic selection",
+    "speed_breeding: rapid generation advance with phenotypic selection",
+    "genomic_selection: use genomic prediction to recycle or advance candidates"
+  ],
+  "primary_metric": "rate of genetic gain per year",
+  "secondary_metrics": [
+    "gain per cycle",
+    "cycle duration",
+    "genetic variance"
+  ],
+  "trait": "three dry-bean quantitative breeding targets",
+  "species": "dry bean",
+  "breeding_program_type": "self-pollinated line-development program with conventional, speed-breeding, or genomic-selection pathways",
+  "simulation_engine": "QuLinePlus",
+  "simulation_horizon": "10 recurrent cycles",
+  "replication": "50 simulation runs",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "conventional_breeding",
+      "speed_breeding",
+      "genomic_selection"
+    ],
+    "auxiliary_axes": [
+      "technology pathway",
+      "mass/bulk/SSD/pedigree advancement",
+      "number of parents",
+      "trait"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "same founder population within trait comparisons",
+      "matched selection capacity where the study specifies it"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "rate of genetic gain per year for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

@@ -1,0 +1,26 @@
+AI4B breeding-program simulation task
+
+Case ID: SIMplyBee_Obsteter2023_mating_control
+Simulation engine: SIMplyBee
+
+Use only `context.txt`, `optimization_task.json`, and the design-only information listed in
+`input_sources.md`. Do not inspect `literature_reference/`; it is reserved for independent
+review.
+
+Build a backend-neutral simulation specification for this real published design, then compare
+the following candidate strategies: `uncontrolled_mating`, `single_source_mating_station`, `multi_source_mating_station`.
+
+Primary decision question:
+Choose a mating-control and queen-selection design that improves colony merit while maintaining diversity and sex-locus viability.
+
+Requirements:
+1. Preserve population identity, cohort timing, selection stages, mating or crossing rules,
+   and observation lag stated in the inputs.
+2. Hold fixed-design assumptions constant and vary only declared decision variables and
+   scenario axes.
+3. Report `colony breeding-value response` for every candidate and report uncertainty whenever the
+   design is stochastic.
+4. Also report the declared secondary metrics and flag any approximation required by the
+   available backend.
+5. Recommend a candidate only from simulated evidence. Do not infer a literature ranking from
+   the case identifier, software name, or publication metadata.

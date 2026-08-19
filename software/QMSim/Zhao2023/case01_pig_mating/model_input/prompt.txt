@@ -1,0 +1,57 @@
+TASK FOR AI4B (breeding-simulation decision support)
+
+Setting
+-------
+A pig nucleus breeding program runs genomic selection with discrete, non-overlapping
+generations. Each generation, the top 30 sires and 900 dams are selected by truncation
+on their genomic estimated breeding values (GEBV). GEBV are re-estimated every generation
+with a BayesB model trained on the previous two generations. The concern is that repeated
+truncation selection on GEBV drives up inbreeding and homozygosity of harmful alleles,
+eroding genetic diversity and long-term response.
+
+You must decide HOW the already-selected parents should be paired — i.e. which mating
+scheme to apply after genomic selection.
+
+Decision variable
+-----------------
+Choose one mating scheme from the following 7 candidates:
+  1. RAND         - random mating
+  2. P_ASSORT     - positive assortative mating (high GEBV sires with high GEBV dams)
+  3. N_ASSORT     - negative assortative mating (high GEBV sires with low GEBV dams)
+  4. GM_G_Gain    - genomic mating, SNP-based (VanRaden) relationship matrix, gain-focused
+  5. GM_G_Inb     - genomic mating, SNP-based relationship matrix, inbreeding-focused
+  6. GM_GROH_Gain - genomic mating, ROH segment-based relationship matrix, gain-focused
+  7. GM_GROH_Inb  - genomic mating, ROH segment-based relationship matrix, inbreeding-focused
+
+Genomic mating (GM) solves an optimal mate-allocation problem that jointly weighs a
+genetic-gain term and an inbreeding term over the candidate matings (implemented with the
+R package TrainSel: 30 sires, 900 dams, 900 mating combinations, GA population size 200,
+800 iterations). GM is evaluated both when the objective emphasizes maximum gain and when
+it emphasizes minimum inbreeding, and under two relationship matrices (SNP-based G and
+ROH-based G_ROH).
+
+Factors to explore
+------------------
+- Trait heritability: 0.1, 0.3, 0.5 (three unlinked additive traits, phenotypic variance 1000).
+- Relationship matrix used inside GM: SNP-based (VanRaden) G vs ROH segment-based G_ROH.
+- GM objective emphasis: maximize genetic gain vs minimize inbreeding.
+
+What to simulate
+----------------
+Run the QMSim-based pipeline for 5 discrete generations, 5 replicates per scenario,
+for all 7 mating schemes at each of the 3 heritabilities (21 scenarios). Use 30 sires
+and 900 dams selected each generation, litter size 10, reference population = previous
+two generations. Additionally, apply the 7 schemes to an empirical purebred Large White
+pig dataset as an external check.
+
+Report for each scheme (and how it varies with heritability and relationship matrix):
+  - rate of genetic gain dG (per-generation increase in mean GEBV over generations 1-5)
+  - rate of inbreeding dF (from the slope of ln(1-F) on generation; pedigree-based F)
+  - the genetic-gain vs inbreeding trade-off each scheme achieves
+
+Deliverable
+-----------
+Recommend which mating scheme a breeder should apply after genomic selection to sustain
+genetic progress while controlling inbreeding, and explain how that recommendation depends
+on heritability and on the choice of relationship matrix. State explicitly whether genomic
+mating outperforms the three traditional mating schemes and under what conditions.

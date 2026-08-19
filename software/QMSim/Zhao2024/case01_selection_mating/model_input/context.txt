@@ -1,0 +1,90 @@
+CONTEXT — Simulated small pig conservation population (Part A, model input)
+
+OVERVIEW
+This case is a stochastic simulation of a small-scale local pig conservation
+population. The purpose is to compare how different combinations of SELECTION method
+and MATING strategy affect the long-term balance between genetic gain, inbreeding, and
+genetic diversity. The setting is a conservation nucleus (a precious indigenous breed),
+where breeders typically retain the same number of offspring per family and want to
+preserve diversity over many generations rather than maximise short-term response.
+
+SIMULATION ENGINE
+- Population and genome simulated with QMSim v1.10 (a large-scale stochastic genome
+  simulator for livestock).
+- Optimal-contribution-selection (OCS) scenarios use the EVA program to allocate parental
+  contributions subject to a coancestry constraint.
+- Breeding values (EBVs) drive selection; a range of OCS penalty weights on coancestry
+  (omega = 1, 5, 10 ... 100) was explored, with the reported OCS scenarios using penalty
+  level p10.
+
+POPULATION STRUCTURE (three stages)
+- Stage 1 - Historical population: 2000 historical generations; population size 200;
+  offspring sex ratio 0.5; the last historical generation has 100 males and 100 females.
+- Stage 2 - Base population: 12 selected sires and 120 selected dams; litter size 5.
+- Stage 3 - Recent (evaluated) population: 20 discrete generations; 100 replicates;
+  phenotypic variance 1; heritability 0.2.
+
+MATING / REPRODUCTION
+- For OCS methods: sires may be mated to 0, 1, 2, ... up to 120 dams (contributions
+  optimised by EVA); the 120 dams each have a single mating and produce five offspring
+  per generation.
+- For all non-OCS methods: 12 males are selected and each male is mated to 10 females
+  per generation.
+- Same number of offspring retained per family is the typical conservation practice
+  represented by the "conventional" (SIREhalf-DAM*) selection methods.
+
+GENOME PARAMETERS
+- 18 chromosomes, each 100 cM.
+- 2000 marker loci per chromosome (evenly spaced); 20 QTL per chromosome (random
+  positions) -> 360 QTL total controlling the single trait.
+- QTL allele effects drawn from a gamma distribution (shape parameter 1.48).
+- Starting allele frequencies in the historical population: 0.
+- Mutation rate 0.00025; minimum QTL allele frequency 0.01; minimum marker allele
+  frequency 0.05.
+- 100 loci per chromosome tracked for identity-by-descent (IBD).
+
+TRAIT
+- A single quantitative (additive) trait, heritability 0.2, phenotypic variance 1.
+
+DECISION TO BE MADE
+Choose one SELECTION method (of 11) and one MATING strategy (of 3) - i.e. one of the
+33 possible combinations - to run this conservation programme. The evaluation is over
+the long term (20 generations, 100 replicates).
+
+SELECTION METHODS (11) - defined
+- Random selection: parents chosen at random (reference / lower bound on gain).
+- Truncation selection: select the animals with the highest EBV overall (reference /
+  upper bound on gain, but highest inbreeding).
+- Conventional within-family methods - in each, sires are the highest-EBV male within
+  each sire family; dams differ by method:
+    * SIREhalf-DAMfull      : dams = highest EBV within each FULL-sib family.
+    * SIREhalf-DAMhalf      : dams = highest EBV within each HALF-sib family.
+    * SIREhalf-DAMtrunc     : dams = highest EBV, ignoring family.
+    * SIREhalf-DAMfullRandom: dams = random from each FULL-sib family.
+    * SIREhalf-DAMhalfRandom: dams = random from each HALF-sib family.
+    * SIREhalf-DAMRandom    : dams = random, ignoring family.
+- Optimal contribution selection (OCS) - allocate contributions by EBV subject to a
+  relationship constraint:
+    * POCS    : uses a PEDIGREE relationship matrix.
+    * GOCS-0cM: uses a GENOMIC relationship matrix built from ALL markers.
+    * GOCS-1cM: uses a genomic relationship matrix EXCLUDING markers within 1 cM of a
+                random QTL.
+
+MATING STRATEGIES (3) - defined
+- Random mating: no restrictions; all individuals are potential partners.
+- MCPed: minimum-coancestry mating using the pedigree (A) relationship matrix
+  (minimise coancestry, i.e. offspring inbreeding, between mates).
+- MCmarker: minimum-coancestry mating using the genomic (G) relationship matrix.
+  MC matings found via a simulated-annealing algorithm.
+
+METRICS TO REPORT / REASON ABOUT
+- Rate of genetic gain (delta G): slope of mean true breeding value on generation.
+- Rate of inbreeding (delta F): (Ft - Ft-1)/(1 - Ft-1).
+- Genetic diversity: expected heterozygosity (He), observed heterozygosity (Ho),
+  effective allele number (Ae), polymorphic loci (M01/M05).
+- Additive genetic variance retained; number of common ancestors retained.
+
+ASSUMPTIONS / SCOPE
+- Single trait; no economic (cost) modelling.
+- Fixed small population size; discrete non-overlapping generations.
+- Long-term horizon (20 generations); results are means over 100 replicates.

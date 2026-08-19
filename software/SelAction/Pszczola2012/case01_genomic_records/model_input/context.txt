@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: SelAction_Pszczola2012_genomic_records
+engine: SelAction
+species_or_population: dairy-cattle-like population model
+breeding_program_type: conventional or genomic selection with a limited phenotyping stream
+trait: quantitative animal breeding objective
+simulation_horizon: equilibrium and repeated-generation deterministic evaluation
+replication_semantics: deterministic SelAction calculations
+
+DECISION
+selection system and number of phenotypic records supporting genomic prediction
+
+CANDIDATE STRATEGIES
+- conventional_selection: select using traditional pedigree and phenotype information
+- genomic_selection_small_reference: use genomic selection with a restricted reference population
+- genomic_selection_expanded_reference: allocate more phenotypic records to genomic model training
+
+SCENARIO AXES
+- selection system
+- phenotypic-record count
+- reference-population size
+
+FIXED DESIGN
+- common genetic parameters
+- explicit Bulmer-effect adjustment
+
+METRICS
+- primary: equilibrium response to selection
+- prediction accuracy
+- Bulmer reduction in variance
+- phenotyping requirement
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Nannuru2025.case02_scheme_without_speed_masbasis",
+  "publication_id": "AlphaSimR_Nannuru2025",
+  "atomic_case_number": 2,
+  "atomic_question_slug": "scheme_without_speed_masbasis",
+  "grade": "B",
+  "grade_reason": "This is a source-input gap, not architectural impossibility. The current architecture can represent a real founder haplotype panel, its marker/QTL map and every breeding mechanism in the case, but the original NMBU MASBASIS 25K genotypes and raw GWAS-informed locus mapping are absent. A reusable verified import/source package is required; a synthetic replacement would not reproduce the paper-specific state.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1007/s11032-024-01527-z",
+  "doi": "10.1007/s11032-024-01527-z",
+  "model_input_answer_withheld": true,
+  "candidate_count": 3,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 3,
+  "literature_answer_status": "QUALITATIVE_CONCLUSION",
+  "literature_scenario_statuses": []
+}

@@ -1,0 +1,22 @@
+Late AYT allocation is generally small because late-stage records add relatively little prediction information per cost.
+The two-cycle year-12 optimum demonstrates that PIC allocation is not a monotonic rule of thumb; every scenario must be optimized separately.
+
+[one_cycle_year6] one PIC cycle per year; target year 6
+Status: REPORTED_EXACT
+PIC 0.324, SPN 0.416, PYT 0.236 and AYT 0.024; predicted gain 25.5 with SE 0.9.
+Caveat: The near-optimal surface is broad, so exact component equality should not be the only acceptable scientific scoring rule.
+
+[one_cycle_year12] one PIC cycle per year; target year 12
+Status: REPORTED_EXACT
+PIC 0.372, SPN 0.401, PYT 0.202 and AYT 0.025; predicted gain 48.2 with SE 1.0.
+Caveat: The near-optimal surface is broad, so exact component equality should not be the only acceptable scientific scoring rule.
+
+[two_cycles_year6] two PIC cycles per year; target year 6
+Status: REPORTED_EXACT
+PIC 0.386, SPN 0.423, PYT 0.139 and AYT 0.052; predicted gain 32.3 with SE 1.6.
+Caveat: The near-optimal surface is broad, so exact component equality should not be the only acceptable scientific scoring rule.
+
+[two_cycles_year12] two PIC cycles per year; target year 12
+Status: REPORTED_EXACT
+PIC 0.252, SPN 0.342, PYT 0.384 and AYT 0.022; predicted gain 53.9 with SE 1.5.
+Caveat: The near-optimal surface is broad, so exact component equality should not be the only acceptable scientific scoring rule.

@@ -1,0 +1,62 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Sabadin2022.case03_training_set_update_policy",
+  "objective": "For GSF2SF4 with 48 parents, which training-set update policy best maintains genomic prediction accuracy over 20 recurrent cycles?",
+  "decision_variable": "training_set_update_policy",
+  "decision_variable_definition": {
+    "id": "training_set_update_policy",
+    "type": "categorical",
+    "unit": "policy",
+    "description": "Published static, current-generation, cumulative-history or three-generation rolling training-set policy."
+  },
+  "primary_metric": "prediction_accuracy_trajectory; mean true-value/GEBV Pearson correlation across replicates; selection candidates; recurrent cycles 1-20",
+  "primary_metric_definition": {
+    "id": "prediction_accuracy_trajectory",
+    "statistic": "mean true-value/GEBV Pearson correlation across replicates",
+    "population": "selection candidates",
+    "measurement_time": "recurrent cycles 1-20",
+    "direction": "maximize",
+    "unit": "correlation"
+  },
+  "secondary_metrics": [],
+  "trait": "rice yield genetic value with additive and dominance effects",
+  "species": "rice",
+  "breeding_program_type": "recurrent self-pollinating rice line-development program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Twenty-year burn-in followed by 20 recurrent GSF2SF4 cycles.",
+  "replication": "100 independent stochastic replicates per update policy",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Fix GSF2SF4, 48 parents, 30 crosses and 230 F2 plants per cross.",
+      "Use the source-defined training-set membership rule for each candidate without changing the breeding program.",
+      "Keep genome, marker panel, RR-BLUP and 100 replicates fixed."
+    ],
+    "candidate_effect_boundary": "Only training_set_update_policy may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "TSC0",
+      "description": "Static initial training set of 1,536 lines with no updates."
+    },
+    {
+      "id": "TSCN",
+      "description": "Rebuild a 384-line training set each cycle from 13 random individuals per F4 family."
+    },
+    {
+      "id": "TSALL",
+      "description": "Start with 384 and append 384 newly phenotyped lines every cycle."
+    },
+    {
+      "id": "TSGPO",
+      "description": "Maintain three 384-line sets from the most recent grandparent, parent and offspring generations."
+    }
+  ],
+  "candidate_count": 4
+}

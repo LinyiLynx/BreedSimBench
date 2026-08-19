@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Werner2023.case01_parent_selection_criterion",
+  "objective": "In the fixed two-part clonal program at mean dominance degree 0.3, does ranking parents on genomic estimated breeding values or on genomic predicted cross performance maximize the mean total genetic value of clonal stage 1 after 20 future years?",
+  "decision_variable": "parent_selection_criterion",
+  "decision_variable_definition": {
+    "id": "parent_selection_criterion",
+    "type": "categorical",
+    "unit": "category",
+    "description": "Whether the 60 recycled parents are chosen by ranking individual predicted additive merit, or by ranking predicted progeny performance of candidate crosses and recovering parent identities from the best crosses."
+  },
+  "primary_metric": "clonal_stage_1_mean_total_genetic_value; arithmetic mean true total genetic value (additive plus dominance); the clonal stage 1 cohort; after clonal stage 1 is formed in scored year 20",
+  "primary_metric_definition": {
+    "id": "clonal_stage_1_mean_total_genetic_value",
+    "statistic": "arithmetic mean true total genetic value (additive plus dominance)",
+    "population": "the clonal stage 1 cohort",
+    "measurement_time": "after clonal stage 1 is formed in scored year 20",
+    "direction": "maximize",
+    "unit": "source genetic-value units"
+  },
+  "secondary_metrics": [
+    "genetic variance retained",
+    "inbreeding",
+    "prediction accuracy"
+  ],
+  "trait": "total genetic value, additive plus dominance",
+  "species": "clonally propagated diploid crop (strawberry-like)",
+  "breeding_program_type": "two-part clonal breeding program with one crossing cycle per year",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "20-year conventional phenotypic burn-in followed by 20 scored years.",
+  "replication": "20 paired stochastic replicates branching from a shared post-burn-in checkpoint",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use 60 diploid founders in Hardy-Weinberg equilibrium and hold the crossing block at 60 parents.",
+      "Use 20 chromosome pairs at 100 cM each, 20,000 QTN and 20,000 markers disjoint from the QTN.",
+      "Fix the mean degree of dominance at 0.3.",
+      "Hold the product-development funnel fixed: seedling 15,000 (h2 0.10), clonal stage 1 1,000 (0.30), stage 2 100 (0.46), stage 3 20 (0.63), stages 4 and 5 5 each (0.72).",
+      "Run exactly one crossing cycle per year under both candidates.",
+      "Refit the shared genome-wide regression once per year with the same rolling training data; never select on the oracle true value."
+    ],
+    "candidate_effect_boundary": "Only parent_selection_criterion may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "gebv",
+      "description": "Rank seedlings on genomic estimated breeding value and take the top 60 as parents."
+    },
+    {
+      "id": "gpcp",
+      "description": "Rank candidate crosses on predicted mean total genetic value of their progeny, then traverse that ranking collecting unseen parent identities until 60 are held."
+    }
+  ],
+  "candidate_count": 2
+}

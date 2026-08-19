@@ -1,0 +1,13 @@
+{
+  "benchmark": "BreedSimBench",
+  "date": "2026-08-18",
+  "n_software": 31,
+  "n_studies": 80,
+  "n_cases": 115,
+  "source_collections": [
+    "alphasim_atomic",
+    "more_real_v1",
+    "more_real_v2",
+    "table1_v1"
+  ]
+}

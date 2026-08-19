@@ -1,0 +1,1 @@
+phenotypic_PS and genomic_GPS_n2 form the supported tie set; their marginal means are 15.62 and 15.4.

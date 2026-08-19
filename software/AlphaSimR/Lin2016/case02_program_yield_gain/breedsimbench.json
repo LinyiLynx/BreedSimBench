@@ -1,0 +1,16 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Lin2016.case02_program_yield_gain",
+  "software": "AlphaSimR",
+  "study_id": "Lin2016",
+  "case_dir": "case02_program_yield_gain",
+  "source_collection": "alphasim_atomic",
+  "original_case_id": "AlphaSimR_Lin2016.case02_program_yield_gain",
+  "doi": "10.3835/plantgenome2015.06.0046",
+  "source_url": "https://acsess.onlinelibrary.wiley.com/doi/full/10.3835/plantgenome2015.06.0046",
+  "ai4b_v4_grade": "C",
+  "table1_study_id": "",
+  "literature_answer_status": "REPORTED_EXACT",
+  "quality_flag": "",
+  "original_engine": "AlphaSim"
+}

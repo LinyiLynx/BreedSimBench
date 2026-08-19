@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Seck2024
+
+Publication: Stochastic simulation to optimize rice breeding at IRRI
+Engine: AlphaSimR
+Species or population: rice (Oryza sativa L.)
+
+Program and simulation details:
+- The long-term comparison reverses the medium-term raw ordering in the no-GEI setting.
+- The endpoint is the full 30-year slope, not the first-15-year slope.
+- Figure 1 defines the two prediction pathways and their cohort timing.
+
+Atomicity boundary:
+- The only candidate-varying field is `two_year_prediction_basis`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the 2-Year-BP and 2-Year-WP cohort timing.

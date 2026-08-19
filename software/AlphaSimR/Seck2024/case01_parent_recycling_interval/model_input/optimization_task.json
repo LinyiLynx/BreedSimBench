@@ -1,0 +1,91 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Seck2024.case01_parent_recycling_interval",
+  "objective": "Over the first 15 future breeding years, which parent-recycling interval—5 years, 3 years, or 2 years with within-cohort prediction—maximizes gain per year at each preregistered GEI variance level?",
+  "decision_variable": "parent_recycling_interval",
+  "decision_variable_definition": {
+    "id": "parent_recycling_interval",
+    "type": "categorical",
+    "unit": "years",
+    "description": "Calendar interval from cross creation to recycling genomic-selected parents, with the source-defined stage topology for each interval."
+  },
+  "primary_metric": "genetic_gain_per_year; mean slope over the first 15 future breeding years; recycled rice breeding parents; medium-term years 1 through 15",
+  "primary_metric_definition": {
+    "id": "genetic_gain_per_year",
+    "statistic": "mean slope over the first 15 future breeding years",
+    "population": "recycled rice breeding parents",
+    "measurement_time": "medium-term years 1 through 15",
+    "direction": "maximize",
+    "unit": "genetic-value units per year"
+  },
+  "secondary_metrics": [
+    "rate of genetic gain per year (%)",
+    "genomic-prediction accuracy",
+    "genetic variance remaining",
+    "favourable-QTL fixation"
+  ],
+  "trait": "rice yield performance across target environments",
+  "species": "rice (Oryza sativa L.)",
+  "breeding_program_type": "rapid-cycling rice variety-development program with recurrent genomic selection",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "30 future breeding years, with the primary comparison calculated over the first 15 years.",
+  "replication": "100 stochastic simulation replicates per scheme-by-GEI scenario",
+  "evaluation_scenario_count": 3,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the same post-burn-in founder population, rice genome, 3,000-QTL trait architecture and RR-BLUP setup.",
+      "Use genomic selection in all three candidates.",
+      "For the two-year candidate, use the publication's within-cohort prediction route.",
+      "Keep stage capacities, phenotyping, crossing and seed assumptions matched wherever the interval does not structurally require a timing change.",
+      "Evaluate each GEI variance level as a separate preregistered scenario over 100 stochastic replicates."
+    ],
+    "candidate_effect_boundary": "Only parent_recycling_interval may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "gei_variance_0",
+      "label": "No genotype-by-environment interaction variance",
+      "fixed_conditions": [
+        "GEI variance is 0.",
+        "The primary horizon is the first 15 future breeding years."
+      ]
+    },
+    {
+      "id": "gei_variance_4",
+      "label": "Intermediate genotype-by-environment interaction variance",
+      "fixed_conditions": [
+        "GEI variance is 4.",
+        "The primary horizon is the first 15 future breeding years."
+      ]
+    },
+    {
+      "id": "gei_variance_8",
+      "label": "High genotype-by-environment interaction variance",
+      "fixed_conditions": [
+        "GEI variance is 8.",
+        "The primary horizon is the first 15 future breeding years."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "5_year",
+      "description": "Five-year parent recycling with genomic selection."
+    },
+    {
+      "id": "3_year",
+      "description": "Three-year parent recycling with genomic selection."
+    },
+    {
+      "id": "2_year_WP",
+      "description": "Two-year recycling using within-cohort genomic prediction."
+    }
+  ],
+  "candidate_count": 3
+}

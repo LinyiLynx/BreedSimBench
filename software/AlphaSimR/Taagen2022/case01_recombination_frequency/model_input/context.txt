@@ -1,0 +1,25 @@
+Case context for AlphaSimR_Taagen2022
+
+Publication: If it ain't broke, don't fix it: evaluating the effect of increased recombination on response to selection for wheat breeding
+Engine: AlphaSimR
+Species or population: bread wheat (Triticum aestivum L.)
+
+Program and simulation details:
+- Figure 1 defines founder sampling, phenotypic burn-in, training-population creation and the 10-cycle genomic-selection phase.
+- Figure 2 defines wild-type, pericentromeric and chromosome-wide genetic maps at 2x and 20x frequencies.
+- The three scenarios vary only QTL count and heritability while retaining high-repulsion starting scenario 4 and the remaining common design.
+
+Atomicity boundary:
+- The only candidate-varying field is `recombination_frequency_multiplier`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 3 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods workflow defining founder sampling, burn-in, training-population construction and genomic-selection cycles.
+- `fig2.jpg`: Figure 2 methods schematic defining wild-type, pericentromeric and chromosome-wide map shapes at 2x and 20x recombination.
+- All listed images are jointly required for this single scientific decision.

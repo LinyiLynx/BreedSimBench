@@ -1,0 +1,23 @@
+Case context for AlphaSimR_Gorjanc2018
+
+Publication: Optimal cross selection for long-term genetic gain in two-part programs with rapid recurrent genomic selection
+Engine: AlphaSimR with AlphaMate for optimal cross selection
+Species or population: bread wheat
+
+Program and simulation details:
+- The source-defined cycle-frequency configuration is the only decision variable; strategy and cost regime define independently scored evaluation scenarios.
+- Under constrained cost the Table 1 resource row is intrinsically bound to each cycle count; under unconstrained cost every cycle remains 64 crosses and 640 candidates.
+- In OCS scenarios the source-tuned penalty policy is an explicit component of the cycle configuration, not a hidden second optimization; case03 isolates penalty choice at a fixed four-cycle schedule.
+
+Atomicity boundary:
+- The only candidate-varying field is `cycle_frequency_configuration`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 6 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods topology for the common two-part population-improvement and product-development program.

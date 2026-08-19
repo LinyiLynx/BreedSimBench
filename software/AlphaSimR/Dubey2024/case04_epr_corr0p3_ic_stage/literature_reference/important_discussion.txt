@@ -1,0 +1,14 @@
+PYT is supported across all three heritability scenarios.
+
+[h2_0p3] trait heritability 0.3
+Status: QUALITATIVE_CONCLUSION
+PYT is the supported entry stage.
+
+[h2_0p5] trait heritability 0.5
+Status: QUALITATIVE_CONCLUSION
+PYT is the supported entry stage.
+
+[h2_0p9] trait heritability 0.9
+Status: QUALITATIVE_CONCLUSION
+PYT remains the supported entry stage, with AYT close.
+Caveat: The source describes AYT as close, not as a formal tie.

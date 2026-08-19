@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: APSIM-QUGENE_Chapman2003_dryland_strategy
+engine: APSIM-Sorg + QU-GENE
+species_or_population: sorghum
+breeding_program_type: recurrent selection evaluated across sampled dryland target environments
+trait: yield adaptation under water-limited sorghum environments
+simulation_horizon: breeding cycles and environment sequences defined in the article
+replication_semantics: Monte Carlo environment and genetic replicates reported in the article
+
+DECISION
+selection strategy and target-environment sampling design
+
+CANDIDATE STRATEGIES
+- phenotype_led_strategy: select from field phenotypes across the sampled target environments
+- gene_informed_strategy: use modeled gene effects together with environment simulation in selection
+- environment_targeted_strategy: weight selection toward a defined subset of dryland environment types
+
+SCENARIO AXES
+- gene-action model
+- dryland environment type
+- selection strategy
+
+FIXED DESIGN
+- APSIM-Sorg supplies environment-dependent phenotypes
+- QU-GENE supplies genetic segregation and selection
+
+METRICS
+- primary: expected genetic response across the target population of environments
+- response stability
+- genotype-by-environment interaction
+- probability of favorable adaptation
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

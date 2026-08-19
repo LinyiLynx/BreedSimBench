@@ -1,0 +1,26 @@
+Case context for AlphaSimR_Viana2026
+
+Publication: Optimizing progeny size and number of crosses under genomic selection to capture the additive and epistatic effects
+Engine: AlphaSimR
+Species or population: rice (Oryza sativa L.)
+
+Program and simulation details:
+- Figure 1 defines the 15-year traditional burn-in used to create the branch population.
+- Figure 2 defines the 50-year genomic-selection scheme, F2 family creation and 20% test/80% shelf split.
+- Because cross count is fixed at 40, increasing progeny size increases total F2 population from 1,000 to 8,000.
+- The source compares progeny-size distributions with Welch ANOVA and Bonferroni-adjusted Games–Howell tests.
+
+Atomicity boundary:
+- The only candidate-varying field is `f2_progeny_size_per_cross`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 3 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the traditional 15-year burn-in breeding scheme.
+- `fig2.jpg`: Figure 2 methods diagram defining the 50-year genomic-selection test-and-shelf scheme and family sizes.
+- All listed images are jointly required for this single scientific decision.

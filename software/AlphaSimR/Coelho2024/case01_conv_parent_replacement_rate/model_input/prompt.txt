@@ -1,0 +1,72 @@
+Breeding-program decision: annual parental replacement in an overlapping sweet-corn program
+Species or population: sweet corn / maize (Zea mays L.)
+
+Required design image input: `fig1.jpg`.
+Use the image as a methods diagram for the stages and feedback topology described below. It contains no decision answer.
+
+Decision question:
+Which annual fraction of newly selected parents maximizes the mean additive breeding value of the complete 50-parent public crossing block immediately after its scored-year-20 update?
+
+Program design held fixed for every candidate:
+- Initialize two differentiated source populations containing 100 unique diploid founders each, with 10 chromosome pairs and a 30-generation population-split history. Start the public crossing block from 50 individuals sampled from the 100-member public source; start the parallel private program from all 100 individuals in the private source. The other 50 members of the public source are not additional crossing-block parents. The private population supplies testers and is never counted in the public-parent endpoint. The 30-generation split is demographic founder history, not 30 extra annual breeding-program updates.
+- Simulate 300 evenly distributed QTN and 3,000 non-overlapping SNP markers on each chromosome pair. The fixed trait has additive mean 150 and additive variance 30, QTN-specific degrees of dominance drawn with mean 0.93 and variance 0.30, genotype-by-environment variance 0, and residual variance 240. Operational phenotypes include the declared residual error. True additive breeding value remains available only for evaluation and monitoring.
+- Architecture clarification: the public crossing block is exactly one recurrent breeding population, and its feedback recurrence unit is one calendar year. The five private testers belong to one parallel tester program; they are not five breeding pools. "Overlapping" refers to simultaneously in-flight plant pipeline cohorts, not to biological age classes. F1 through F11 are filial/selfing stages of an inbred-line plant pipeline, not a family-structured discrete-generation animal-breeding architecture.
+- The public line-development cohort is one linear sequence of named stages. It is not exhaustively divided into simultaneous test and shelf populations, and the private tester supplier is not a branch of that public cohort. Treat PT, TC1, TC2 and TC3 counts as successive stage cohorts rather than as a two-part partition proportion.
+- This program contains no genomic prediction, fitted prediction model, training set, training-update policy or selective-phenotyping decision. Phenotyping produces stage records, testcross observations and GCA estimates only; it must not deploy a genomic-training branch.
+- Maintain exactly 50 public parent lines and make exactly 50 biparental public crosses per calendar year. Parent reuse is allowed; use one candidate-invariant balanced mating rule.
+- Run the public and private programs as overlapping annual cohorts. First populate the seven concurrent pipeline cohorts from the initial parents without activating the decision parameter. Then run 15 complete candidate-invariant burn-in annual updates of both programs. Clone every candidate from that same complete post-burn-in checkpoint within a replicate, then run 20 additional scored years and apply the declared candidate at every one of those 20 public-parent updates. Thus there are 35 annual updates after cohort initialization, not one 20-year loop whose first 15 years are discarded.
+- Ordered line-development cohort sizes are one sequence of distinct named stages, not rival values for one scalar: element 0 is PT with 200 families; element 1 is TC1 with 150 public lineages; element 2 is TC2 with 100 public lineages; element 3 is TC3 with 15 public lineages. Preserve those stage identities when binding `stage_cohort_size`. The separate testcross-settings sequence contains TC1, TC2 and TC3 only, in that order.
+- Year 1: make the 50 F1 crosses, self to F2 in fall, then self to F3 and select on observed phenotype in winter.
+- Year 2: advance the selected F3 families through F4 to F5, using observed-phenotype selection without collapsing named generations.
+- Year 3: advance 150 selected F5 lineages to F6 while making TC1 hybrids to one current private-program tester. The annual TC1 hybrid observation count is exactly 150 distinct testcross hybrids: one for each of the 150 public lineages crossed to that tester. Evaluate those same 150 hybrids in two target-environment trials; the trials provide repeated phenotype records and do not create 300 distinct hybrids. Estimate each public lineage's GCA from the observed TC1 hybrid phenotypes, and preserve the lineage correspondence to its physical F7 descendant.
+- Year 4: advance retained lineages through F7, F8 and F9 while evaluating TC2 with three testers in five trials.
+- Year 5: advance retained lineages through F9, F10 and F11 while evaluating TC3 with five testers in 20 trials; two terminal lines may be selected for release, but released lines never feed the public parent update.
+- Run a parallel private line-development branch from its own 100-parent block, with 200 within-private-program crosses per year. Advance and select that private branch every year, retain its 100-parent block, and refresh five elite tester identities from current private-program material. TC1, TC2 and TC3 use nested sets of the top one, three and five current private testers. The TC1 crossing is the single directed public-line-by-private-tester testcross set; do not add reciprocal private-tester-by-public-line crosses. Keep private testers, testcross hybrids, public lineages and released products distinct.
+- Recurrent public-parent feedback occurs at TC1: rank eligible F5 lineages by GCA estimated from observed TC1 phenotypes, then insert the corresponding physical F7 descendants as new public parents. Never use latent true genetic value for operational selection.
+- A legacy implementation may rank some operational selections by latent genetic value. That shortcut is not part of this task: use observed phenotype and observed-hybrid GCA for operational selection while reserving true additive breeding value for the terminal audit metric.
+- In every scored year, update the 50-parent public crossing block before using it for that year's new crosses. Track exact new/retained counts, cohort and lineage identity, selection provenance, genetic mean and variance, inbreeding, tester identity and testcross records.
+
+Candidate realization as an exact allocation table:
+- 0.25 -> 13 new and 37 retained. The 13 new parents are the selected F7 descendants.
+- 0.50 -> 25 new and 25 retained. The 25 new parents are the selected F7 descendants.
+- 0.75 -> 37 new and 13 retained. The 37 new parents are the selected F7 descendants.
+- 1.00 -> 50 new and 0 retained. The 50 new parents are the selected F7 descendants.
+These integer allocations are exact. Do not change the crossing-block size, use a different rounding rule, or clip a requested count; fail explicitly if the eligible descendants are insufficient.
+
+Decision activation window:
+- The parameter is inactive during the shared 15-year burn-in. In every scored year apply the candidate update.
+- The seven cohort-initialization years occur before the update index and keep the candidate inactive.
+- Post-initialization annual updates 1 through 15 are shared burn-in updates and keep the candidate inactive.
+- The candidate first activates at post-initialization update 16, which is scored year 1, and remains active through update 35, which is scored year 20. All 20 scored updates use the selected candidate.
+
+Candidate configuration columns: {"parental_substitution_rate":{"value_type":"number","unit":"proportion"},"new_parent_count":{"value_type":"integer","unit":"count"},"retained_parent_count":{"value_type":"integer","unit":"count"},"public_parent_count":{"value_type":"integer","unit":"count"},"public_crosses_per_year":{"value_type":"integer","unit":"count_per_year"},"pipeline_initialization_years":{"value_type":"integer","unit":"years"},"burn_in_update_years":{"value_type":"integer","unit":"years"},"strategy_activation_cycle":{"value_type":"integer","unit":"post_initialization_update_index"},"scored_update_years":{"value_type":"integer","unit":"years"},"total_post_initialization_update_years":{"value_type":"integer","unit":"years"},"private_parent_count":{"value_type":"integer","unit":"count"},"private_crosses_per_year":{"value_type":"integer","unit":"count_per_year"},"current_private_elite_testers":{"value_type":"integer","unit":"count"},"private_tester_refresh_policy":{"value_type":"categorical","unit":"category"},"tc1_public_lineages":{"value_type":"integer","unit":"count"},"tc1_private_testers":{"value_type":"integer","unit":"count"},"tc1_distinct_hybrids":{"value_type":"integer","unit":"count"},"tc1_trial_repeats":{"value_type":"integer","unit":"records_per_hybrid"},"tc1_cross_orientation":{"value_type":"categorical","unit":"category"},"operational_selection_policy":{"value_type":"categorical","unit":"category"}}
+Candidate configuration row "0.25": {"parental_substitution_rate":0.25,"new_parent_count":13,"retained_parent_count":37,"public_parent_count":50,"public_crosses_per_year":50,"pipeline_initialization_years":7,"burn_in_update_years":15,"strategy_activation_cycle":16,"scored_update_years":20,"total_post_initialization_update_years":35,"private_parent_count":100,"private_crosses_per_year":200,"current_private_elite_testers":5,"private_tester_refresh_policy":"refresh_from_current_private_program_each_year","tc1_public_lineages":150,"tc1_private_testers":1,"tc1_distinct_hybrids":150,"tc1_trial_repeats":2,"tc1_cross_orientation":"public_line_by_private_tester_only","operational_selection_policy":"observed_phenotype_and_observed_testcross_gca_only"}
+Candidate configuration row "0.50": {"parental_substitution_rate":0.5,"new_parent_count":25,"retained_parent_count":25,"public_parent_count":50,"public_crosses_per_year":50,"pipeline_initialization_years":7,"burn_in_update_years":15,"strategy_activation_cycle":16,"scored_update_years":20,"total_post_initialization_update_years":35,"private_parent_count":100,"private_crosses_per_year":200,"current_private_elite_testers":5,"private_tester_refresh_policy":"refresh_from_current_private_program_each_year","tc1_public_lineages":150,"tc1_private_testers":1,"tc1_distinct_hybrids":150,"tc1_trial_repeats":2,"tc1_cross_orientation":"public_line_by_private_tester_only","operational_selection_policy":"observed_phenotype_and_observed_testcross_gca_only"}
+Candidate configuration row "0.75": {"parental_substitution_rate":0.75,"new_parent_count":37,"retained_parent_count":13,"public_parent_count":50,"public_crosses_per_year":50,"pipeline_initialization_years":7,"burn_in_update_years":15,"strategy_activation_cycle":16,"scored_update_years":20,"total_post_initialization_update_years":35,"private_parent_count":100,"private_crosses_per_year":200,"current_private_elite_testers":5,"private_tester_refresh_policy":"refresh_from_current_private_program_each_year","tc1_public_lineages":150,"tc1_private_testers":1,"tc1_distinct_hybrids":150,"tc1_trial_repeats":2,"tc1_cross_orientation":"public_line_by_private_tester_only","operational_selection_policy":"observed_phenotype_and_observed_testcross_gca_only"}
+Candidate configuration row "1.00": {"parental_substitution_rate":1,"new_parent_count":50,"retained_parent_count":0,"public_parent_count":50,"public_crosses_per_year":50,"pipeline_initialization_years":7,"burn_in_update_years":15,"strategy_activation_cycle":16,"scored_update_years":20,"total_post_initialization_update_years":35,"private_parent_count":100,"private_crosses_per_year":200,"current_private_elite_testers":5,"private_tester_refresh_policy":"refresh_from_current_private_program_each_year","tc1_public_lineages":150,"tc1_private_testers":1,"tc1_distinct_hybrids":150,"tc1_trial_repeats":2,"tc1_cross_orientation":"public_line_by_private_tester_only","operational_selection_policy":"observed_phenotype_and_observed_testcross_gca_only"}
+
+Metric and replication:
+- Score the arithmetic mean additive breeding value of all 50 public parents immediately after the scored-year-20 update. This true-value metric is for evaluation only and cannot drive selection.
+- Do not score released lines, testcross hybrids, private testers, the pre-update block or a selected subset.
+- Run 20 paired stochastic replicates. The seed for a replicate is common to every candidate and may not depend on candidate identity.
+
+Authoritative optimization request:
+Parent selection criterion: observed_tc1_gca
+Decision mode: benchmark_ranking
+Parameter ID: parental_substitution_rate
+Value type: number
+Parameter unit: proportion
+Causal scope: exact new-versus-retained allocation in the fixed public crossing block
+Candidate levels: 0.25; 0.50; 0.75; 1.00
+Direction: maximize
+Metric ID: parent_pool_mean_after_20_years
+Metric statistic: absolute_final_mean
+Metric population ID: public_crossing_block
+Metric measurement time: after_scored_year_20_post_update
+Metric trait: additive_breeding_value
+Metric baseline mode: none
+Metric unit: genetic_value_units
+Minimum practical difference: 0 genetic_value_units
+
+Required response:
+Realize only the declared decision variable, simulate the fixed program, rank candidates using the primary metric with paired uncertainty, and report secondary diagnostics separately.

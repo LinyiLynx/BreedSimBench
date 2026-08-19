@@ -1,0 +1,40 @@
+Source code repository for the simulation / optimization framework
+==================================================================
+
+Repository : Evolutionary_Snakemake
+Owner      : AHassanpour88 (Azadeh Hassanpour)
+URL        : https://github.com/AHassanpour88/Evolutionary_Snakemake
+Branch     : main
+Snapshot   : commit e91dfbf28038c7aa610bbf13c7f915642e6a9094 (repo state 2025-04-03)
+Fetched via: https://github.com/AHassanpour88/Evolutionary_Snakemake/archive/refs/heads/main.zip
+
+Simulator  : MoBPS (Modular Breeding Program Simulator), Pook et al. 2020, G3.
+             Version pinned by this repo = MoBPS 1.10.40
+             (environment/MoBPS_1.10.40.tar.gz in the original repo).
+
+CODE LICENSE (IMPORTANT — different from the paper license)
+----------------------------------------------------------
+The R/Snakemake scripts fall under a NonCommercial-NoDerivatives-NoDistribution
+Public License (see the header comment block in every .R/.r script and the
+repo's License.md). Academic research use only; any commercial use requires a
+separate commercial license from the script owner (Torsten Pook).
+This is NOT the CC BY 4.0 license that covers the paper text/figures.
+
+WHAT WAS COPIED INTO THIS `code/` FOLDER (dairy-cattle example only)
+-------------------------------------------------------------------
+From the repository top level (the dairy-cattle resource-allocation example
+that this case is built on):
+  scripts/    evoScript.r, sampleScript.r, simuScript.r, visualizeParameters.r
+  Functions/  cost_function.R, generate_new.R, termination_criteria.R
+  config/     config.yaml, iterations.csv
+  Snakefile
+  environment/ environment.yaml, installMoBPSOpti.sh   (lightweight repro files)
+  README.md   (full repo README with step-by-step usage)
+
+NOT copied (kept out to keep the case lean; retrieve from the repo if needed):
+  - environment/MoBPS_1.10.40.tar.gz, RandomFieldsUtils_1.0.6.tar.gz,
+    miraculix_1.0.5.tar.gz  (large R package source tarballs; installMoBPSOpti.sh
+    documents how to obtain/install them)
+  - script_wheathybrid/ and script_wheatline/  (two OTHER breeding examples in the
+    same repo — wheat hybrid and wheat line breeding — not used by this dairy case)
+  - images/ (repo illustration PNGs)

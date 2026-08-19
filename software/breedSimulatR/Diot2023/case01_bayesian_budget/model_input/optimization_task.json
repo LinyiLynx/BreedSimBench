@@ -1,0 +1,109 @@
+{
+  "case_id": "breedSimulatR_Diot2023_bayesian_budget",
+  "objective": "u = mean genotypic value of the trait over the individuals in the FINAL population after Ngen cycles, under scheme parameters x; this is the (noisy) objective function each optimiser maximises (direction: maximize).",
+  "decision_variable": "PRIMARY: which black-box optimiser (Bayesian vs random) chooses the free recurrent-genomic-selection scheme parameters; SECONDARY: the four continuous scheme parameters (iinit, i, Brep, phenop) each optimiser sets, under a fixed budget/cost model.",
+  "candidate_options": [
+    {
+      "name": "bayesian_optimisation",
+      "description": "Gaussian-process surrogate + expected-improvement acquisition (Focus Search), constant-liar strategy proposing q parallel points per iteration; returns point with highest GP-predicted value"
+    },
+    {
+      "name": "random_optimisation",
+      "description": "same evaluation budget but candidate points drawn at random from the parameter space; returns best-evaluated point"
+    }
+  ],
+  "selection_strategies": [
+    "select the nSt highest genomic-predicted individuals as parents (ridge-regression genomic prediction)",
+    "parents ordered by a Travelling-Salesperson heuristic on marker-effect-weighted genotype distance",
+    "optimiser comparison: PRIMARY comparison: does model-based search beat naive random search at choosing the free scheme parameters, under the same evaluation budget?"
+  ],
+  "primary_metric": "final_population_mean_genotypic_value — u = mean genotypic value of the trait over the individuals in the FINAL population after Ngen cycles, under scheme parameters x; this is the (noisy) objective function each optimiser maximises",
+  "secondary_metrics": [
+    "optimisation trajectory: cumulative best objective value vs iteration, per method",
+    "region of the 4-D parameter space explored by each method (PCA of sampled points)",
+    "marginal and joint distributions of the optimised parameters (iinit, i, Brep, phenop) across runs, per scenario"
+  ],
+  "trait": "single quantitative trait; 1000 QTNs with additive effects a_m ~ Exp(1) x (+/-1); remaining markers effect 0",
+  "species": "soybean (Glycine max); initial population from a mini-core collection (3000-SNP subset)",
+  "breeding_program_type": "recurrent genomic-selection breeding scheme over Ngen cycles under a fixed budget/cost model, with a phenotyping schedule and budget split; scheme parameters tuned by black-box optimisation",
+  "simulation_engine": "breedSimulatR",
+  "simulation_horizon": "Ngen selection cycles per scenario (Ngen = 5 or 10); objective measured on the final population after the last cycle",
+  "replication": "objective is stochastic; batch1 = 16 runs x (niter=50, q=8) with n_evaluation=32 re-evaluations; batch2 = up to 1024 runs x (niter=15, q=2) with n_evaluation=1",
+  "scenario_count": 8,
+  "scenario_definition": {
+    "axes": {
+      "H2_0": [
+        0.3,
+        0.7
+      ],
+      "Ngen": [
+        5,
+        10
+      ],
+      "budget_B": [
+        "Ngen x 200 x Cp",
+        "Ngen x 600 x Cp"
+      ]
+    },
+    "labelled": {
+      "a": "H2=0.3, Ngen=5,  B=5x200",
+      "b": "H2=0.3, Ngen=5,  B=5x600",
+      "c": "H2=0.3, Ngen=10, B=10x200",
+      "d": "H2=0.3, Ngen=10, B=10x600",
+      "e": "H2=0.7, Ngen=5,  B=5x200",
+      "f": "H2=0.7, Ngen=5,  B=5x600",
+      "g": "H2=0.7, Ngen=10, B=10x200",
+      "h": "H2=0.7, Ngen=10, B=10x600"
+    },
+    "free_parameters_optimised": {
+      "components": [
+        "iinit",
+        "i",
+        "Brep",
+        "phenop"
+      ],
+      "component_definitions": {
+        "iinit": "selection intensity applied to the initial (homozygous) generation",
+        "i": "selection intensity applied to all later generations",
+        "Brep": "fraction of the total budget allocated to phenotyping (remainder produces/genotypes new individuals)",
+        "phenop": "phenotyping period; individuals phenotyped every phenop generations"
+      },
+      "note": "these four are the variables each optimiser sets; their numeric search bounds are defined in the author code repo, not in the paper text (NOT REPORTED here)"
+    }
+  },
+  "constraints_and_assumptions": {
+    "auxiliary_software": [
+      "mlrMBO (Bayesian/model-based optimisation, R)",
+      "glmnet ridge regression (rrBLUP-type genomic prediction)",
+      "custom Travelling-Salesperson mating heuristic"
+    ],
+    "fixed_conditions": {
+      "initial_population": "soybean mini-core collection; nsnp = 3000 SNPs randomly subset from 4,776,813, on 20 chromosomes each set to 1 Morgan",
+      "trait": "single quantitative trait; nqtn = 1000 QTNs with additive effects a_m ~ Exp(1) x (+/-1); remaining markers effect 0",
+      "heritability": "residual variance set to hit target initial heritability H2_0 (0.3 or 0.7 per scenario)",
+      "genomic_prediction": "ridge regression (glmnet) on genome-wide markers; training set accumulates all phenotype+genotype data from cycle 1 onward",
+      "selection": "select the nSt individuals with the highest predicted values as parents",
+      "mating": "parents ordered by a TSP heuristic on marker-effect-weighted genotype distance; progeny allocated evenly across resulting crosses",
+      "cost_model": "Cp = 1 (phenotype one plot), Cn = 2 (generate + genotype one new individual)",
+      "budget_derivation": "nnewtot = round(B*Brep/Cn); nPtot = floor((B - nnewtot*Cn)/Cp); effective budget may differ from B by < Cp",
+      "objective_is_stochastic": true
+    },
+    "optimisation_protocol": {
+      "surrogate": "Gaussian process, squared-exponential kernel k=exp(-d^2/(2 q^2)), q by max-likelihood",
+      "acquisition": "expected improvement (EI) via Focus Search; constant-liar (L = min observed) for q parallel proposals",
+      "duplicate_filter": "points closer than filtertol = 1e-3 to an existing sample replaced by a random point",
+      "initial_design": "5 points from a Latin hypercube (Bayesian); random start for the baseline",
+      "budget_batch1": "16 runs x (niter=50 iterations, q=8 parallel points); n_evaluation=32 re-evaluations of the returned setting",
+      "budget_batch2": "up to 1024 runs x (niter=15, q=2); n_evaluation=1 (mimics a resource-limited breeder)",
+      "stopping": "fixed number of iterations niter"
+    },
+    "answer_withheld": true,
+    "notes": "No author recommendation, ranking, winning-method statement, or result numbers appear in this file or in prompt.txt / context.txt. Candidate levels kept as original strings/definitions. The engine is breedSimulatR (not AlphaSimR); a companion AlphaSimR case on the same optimisation topic exists (AlphaSimR_Jannink2023_bayesian_budget)."
+  },
+  "expected_output": [
+    "per scenario: distribution of final-population genotypic values for each method's returned setting (from independent re-evaluations) + paired comparison of the two methods",
+    "per scenario: optimisation-progress curves for both methods",
+    "distributions of the four optimised parameters across many runs, per scenario, and how they shift with the constraints",
+    "decision read-out: does model-based optimisation add value over random search, and is there a constraint-independent rule of thumb for the free parameters or must they be re-optimised per situation"
+  ]
+}

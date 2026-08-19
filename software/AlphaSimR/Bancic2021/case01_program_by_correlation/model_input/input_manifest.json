@@ -1,0 +1,39 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_Bancic2021.case01_program_by_correlation",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "fig1.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 1 methods schematic for Pheno and the three conventional genomic-selection programs.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "bancic_five_programs"
+    },
+    {
+      "path": "fig2.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 2 methods schematic for the Grid-GS breeding program.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "bancic_five_programs"
+    }
+  ],
+  "joint_interpretation": {
+    "required": true,
+    "instruction": "Interpret all active images jointly as one atomic methods definition."
+  }
+}

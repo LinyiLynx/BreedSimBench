@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Sadoun2021.case03_relative_selection_allocation",
+  "publication_id": "AlphaSimR_Sadoun2021",
+  "atomic_case_number": 3,
+  "atomic_question_slug": "relative_selection_allocation",
+  "grade": "C",
+  "grade_reason": "Faithful execution requires the doubled-haploid wheat state, stage-specific selection rates and usefulness-criterion cross optimization, with downstream population sizes determined by an economic model. The current architecture cannot express the full state and coupling.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR-family custom R pipeline",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.20900/cbgg20210008",
+  "doi": "10.20900/cbgg20210008",
+  "model_input_answer_withheld": true,
+  "candidate_count": 3,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 1,
+  "literature_answer_status": "STATISTICAL_TOP_SET_WITH_RAW_MEAN_WINNER",
+  "literature_scenario_statuses": []
+}

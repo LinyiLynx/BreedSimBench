@@ -1,0 +1,40 @@
+CASE DESIGN CONTEXT
+
+case_id: pSBVB_Zingaretti2019_polyploid_gs
+engine: pSBVB
+species_or_population: tetraploid potato and octoploid strawberry
+breeding_program_type: polyploid genomic-selection evaluation
+trait: quantitative polyploid traits under alternative genetic architectures
+simulation_horizon: training and validation generations in the package case studies
+replication_semantics: stochastic replicates reported in the article
+
+DECISION
+training-population size, marker density, and genotype-effect model
+
+CANDIDATE STRATEGIES
+- low_density_small_training: use a sparse marker panel and small training set
+- high_density_small_training: increase marker density while retaining a small training set
+- low_density_large_training: prioritize additional training individuals
+- high_density_large_training: combine a dense marker panel with an expanded training set
+
+SCENARIO AXES
+- species and ploidy
+- marker density
+- training size
+- genetic architecture
+
+FIXED DESIGN
+- dosage-aware polyploid inheritance
+- same validation population within each factorial comparison
+
+METRICS
+- primary: genomic prediction accuracy
+- prediction bias
+- computational demand
+- accuracy by ploidy
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

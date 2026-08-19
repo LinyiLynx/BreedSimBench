@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "AlphaSimR-MoBPS_Hassanpour2025_ea_wheat",
+  "engine_group": "AlphaSimR-MoBPS",
+  "simulation_engine": "AlphaSimR-MoBPS",
+  "doi": "10.1101/2025.05.01.651521**",
+  "source_url": "",
+  "candidate_count": "",
+  "decision_variable": "The full vector of breeding-program design parameters for each program: Program 1 (6 parameters) = {n_Cross, n_DH, n_PYT, n_AYT, n_EYT, n_ParentsReplace}; Program 2 (17 parameters) = {rep_TC2_YTf (binary), n_Crossf, n_Crossm, n_DHf, n_DHm, n_OBS1f, n_OBS1m, n_OBS2f, n_OBS2m, n_OBS3f, n_OBS3m, n_OBS1f_Share, n_OBS2f_Share, n_OBS3f_Share, n_OBS1m_Share, n_OBS2m_Share, n_OBS3m_Share}. Parameters are jointly optimized (they interact and trade off against one another under a fixed budget).",
+  "model_input_answer_withheld": true
+}

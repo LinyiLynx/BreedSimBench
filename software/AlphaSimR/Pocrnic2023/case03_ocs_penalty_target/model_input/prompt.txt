@@ -1,0 +1,35 @@
+Breeding-program decision: optimum-contribution penalty target in a layer line
+Species or population: laying hens
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+With 120 sires fixed, which gain-versus-coancestry target maximizes long-term conversion efficiency: genomic truncation without an OCS penalty, GOCS at 45 degrees, or GOCS at 65 degrees?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: gain_coancestry_penalty_target
+- Decision type: categorical
+- Unit: trigonometric penalty degrees
+- Candidate levels:
+  - GTS_no_ocs: Genomic truncation selection with no OCS penalty target.
+  - GOCS_45deg: Genomic optimal contribution selection at a 45-degree trigonometric penalty target.
+  - GOCS_65deg: Genomic optimal contribution selection at a 65-degree trigonometric penalty target.
+- Direction: maximize
+- Primary endpoint: conversion_efficiency; slope of achieved genetic gain regressed on lost genic standard deviation, averaged across replicates; selection candidates over the 20-year evaluation trajectory; regression over evaluation years 11 through 30
+- Endpoint unit: genetic-gain units per unit genic-SD loss
+- Simulation horizon: 10-year shared burn-in followed by 20 evaluation years (30 years total).
+
+Common candidate-invariant conditions:
+- Use ssGBLUP genomic breeding values for all candidates.
+- Use 1,080 dams and constrain the male parent set to 120 sires.
+- Optimize male contributions only for GOCS candidates and realize them through random pairing.
+- Use pedigree-based coancestry in the OCS objective.
+- Keep all population, trait and stochastic conditions matched across targets.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

@@ -1,0 +1,34 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Seck2024.case02_two_year_prediction_basis_medium_term",
+  "publication_id": "AlphaSimR_Seck2024",
+  "atomic_case_number": 2,
+  "atomic_question_slug": "two_year_prediction_basis_medium_term",
+  "grade": "C",
+  "grade_reason": "The choice requires explicit overlapping cohorts, between-cohort versus within-cohort training/target relationships and genotype-specific GxE records. The current architecture cannot represent those rolling multi-cohort prediction states.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.3389/fpls.2024.1488814",
+  "doi": "10.3389/fpls.2024.1488814",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 3,
+  "input_image_count": 1,
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "literature_scenario_statuses": [
+    {
+      "scenario_id": "gei_variance_0",
+      "status": "RAW_MEAN_WINNER_PAIRWISE_SIGNIFICANCE_UNREPORTED"
+    },
+    {
+      "scenario_id": "gei_variance_4",
+      "status": "REPORTED_MEAN_SINGLE_WINNER"
+    },
+    {
+      "scenario_id": "gei_variance_8",
+      "status": "REPORTED_MEAN_SINGLE_WINNER"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Seck2024.case05_genomic_vs_phenotypic_selection",
+  "publication_id": "AlphaSimR_Seck2024",
+  "atomic_case_number": 5,
+  "atomic_question_slug": "genomic_vs_phenotypic_selection",
+  "grade": "C",
+  "grade_reason": "Faithful execution requires the paper's multi-environment GxE state, annual overlapping cohorts and exact rice stage topology even for the five-year genomic branch. Those biological states are outside the current architecture.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.3389/fpls.2024.1488814",
+  "doi": "10.3389/fpls.2024.1488814",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 3,
+  "input_image_count": 1,
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "literature_scenario_statuses": [
+    {
+      "scenario_id": "gei_variance_0",
+      "status": "REPORTED_MEAN_SINGLE_WINNER"
+    },
+    {
+      "scenario_id": "gei_variance_4",
+      "status": "REPORTED_MEAN_SINGLE_WINNER"
+    },
+    {
+      "scenario_id": "gei_variance_8",
+      "status": "REPORTED_MEAN_SINGLE_WINNER"
+    }
+  ]
+}

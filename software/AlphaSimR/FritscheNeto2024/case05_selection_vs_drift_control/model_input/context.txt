@@ -1,0 +1,19 @@
+Case context for AlphaSimR_FritscheNeto2024
+
+Publication: Improving hybrid rice breeding programs via stochastic simulations: number of parents, number of hybrids, tester update, and genomic prediction of hybrid performance
+Engine: AlphaSimR
+Species or population: hybrid rice (Oryza sativa L.)
+
+Program and simulation details:
+- Figure 2 defines the traditional tester-based hybrid-rice route used by both alternatives.
+- The random alternative is a matched drift control, not a smaller program and not a no-reproduction baseline.
+- The source uses this matched comparison to isolate ranked phenotypic parent choice from random parent identity.
+- Tester updating and genomic selection are excluded here and represented by sibling cases.
+
+Atomicity boundary:
+- The only candidate-varying field is `hybrid_parent_choice_rule`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig2.jpg`: Figure 2 methods diagram defining the traditional tester-based recurrent hybrid-rice program.

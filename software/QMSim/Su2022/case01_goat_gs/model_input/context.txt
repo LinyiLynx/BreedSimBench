@@ -1,0 +1,85 @@
+CONTEXT — Simulated cashmere/meat goat genomic-selection population (Part A, model input)
+
+OVERVIEW
+This case is a stochastic simulation used to decide how to configure a genomic-selection
+(GS) programme for Chinese cashmere/meat goats. Four design factors are studied - SNP
+marker density, reference (training) population size, the sex ratio (number of bucks) in
+the reference population, and the assumed number of QTLs - each evaluated with six
+prediction models, for two economically important traits. The practical driver is that
+goat breeding has limited marginal economic value and genotyping is expensive, so the
+programme wants the cheapest configuration that still delivers reliable genomic breeding
+values (GEBVs).
+
+SIMULATION ENGINE
+- Populations and genome simulated with QMSim (forward-in-time livestock genome
+  simulator).
+- GEBVs predicted with the BGLR and HIBLUP R packages.
+- Accuracy of a GEBV = Pearson correlation between the predicted and the realized
+  (simulated true) phenotype in a validation population.
+
+POPULATION STRUCTURE
+- Historical population: 5000 generations at constant size 1000 (500 males + 500
+  females), then 500 generations expanding gradually from 1000 to 3000 (400 males + 2600
+  females) to build linkage disequilibrium (LD) and reach mutation-drift equilibrium.
+- Expansion: 40 founder males + 400 founder females sampled from the last historical
+  generation; 10 generations simulated at 5 offspring per dam; random mating, no
+  selection.
+- Recent population: another 10 generations from 40 males + 400 females; mimics a real
+  production system with one or two progeny per dam per year, 50% male progeny, selection
+  for high EBV in live body weight and low EBV in fibre diameter, replacement (culling)
+  rate 80% for sires and 30% for dams; sires and dams randomly mated.
+
+GENOME
+- 29 pairs of autosomes with lengths equal to the real Capra hircus genome
+  (de novo assembly), totalling 2922 cM.
+- SNP markers randomly distributed; candidate panel sizes 15K, 30K, 45K, 60K.
+- QTLs randomly distributed among markers; candidate numbers 50, 100, 150.
+- QTL effects drawn from a gamma distribution (shape parameter 0.40).
+- Mutation rate 9.4e-6 per locus per generation; crossover interference set to 5.0.
+
+TRAITS (two, contrasting heritability)
+- Fibre diameter (FD): medium heritability, h2 = 0.34.
+- Live body weight (LBW): low heritability, h2 = 0.11.
+
+REFERENCE AND VALIDATION SETS
+- Reference (training) population sampled from generations 2-7; validation population
+  sampled from generations 8-10.
+- Candidate reference population sizes: 500, 1000, 1500, 2000, 3000.
+- Validation population size fixed at 1000.
+- Each configuration (population size etc.) repeated 3 times (3 replicates).
+
+BUCK (SEX-RATIO) FACTOR
+- With reference size fixed, the number of males (bucks) vs females is varied over six
+  levels: 100M+1400F, 200M+1300F, 400M+1100F, 800M+700F, 1200M+300F, 1500M.
+
+PREDICTION MODELS (six)
+- GBLUP: genomic BLUP; genomic relationship matrix; equal variance assumed for all loci.
+- ssGBLUP: single-step genomic BLUP; combines pedigree (A) and genomic (G) relationship
+  matrices into a single H matrix; uses both genotyped and non-genotyped animals.
+- BayesA: normal prior on SNP effects with locus-specific variances (scaled inverse
+  chi-square); no density spike at zero variance.
+- BayesB: like BayesA but with a high prior probability (pi) that a locus has zero
+  effect (variable selection).
+- Bayesian ridge regression (BRR): Gaussian prior with a common variance across markers.
+- Bayesian LASSO (BL): double-exponential (Laplace) prior on marker effects.
+
+DESIGN FACTORS TO DECIDE (candidate levels)
+1. Marker density panel: 15K / 30K / 45K / 60K.
+2. Reference population size: 500 / 1000 / 1500 / 2000 / 3000.
+3. Buck (male:female) ratio in the reference population: 6 levels above.
+4. Assumed number of QTLs: 50 / 100 / 150.
+5. Prediction model: one of the six above.
+Each factor was analysed while holding the other factors at a fixed reference level, and
+factor effects were tested with a general linear model and Duncan's multiple-comparison
+test.
+
+METRIC
+- GEBV accuracy = correlation between predicted and realized phenotype in the validation
+  population, evaluated separately for FD and LBW, for every factor level x model, as a
+  mean over 3 replicates.
+
+ASSUMPTIONS / SCOPE
+- Two traits only; additive genetic effects; no explicit economic/cost model (cost enters
+  only as the qualitative motivation to prefer cheaper configurations).
+- Goal is to choose configurations that keep GEBV accuracy high while limiting genotyping
+  and data-collection cost.

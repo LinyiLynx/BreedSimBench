@@ -1,0 +1,34 @@
+Breeding-program decision: long-term prediction basis without genotype-by-environment interaction
+Species or population: rice (Oryza sativa L.)
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+In the absence of GEI, does between-cohort or within-cohort prediction maximize gain per year for a two-year recycling program over the full 30-year horizon?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: two_year_prediction_basis
+- Decision type: categorical
+- Unit: cohort relationship
+- Candidate levels:
+  - between_cohort_BP: Two-year between-cohort prediction.
+  - within_cohort_WP: Two-year within-cohort prediction.
+- Direction: maximize
+- Primary endpoint: genetic_gain_per_year; mean slope over all 30 future breeding years; recycled rice breeding parents; long-term years 1 through 30
+- Endpoint unit: genetic-value units per year
+- Simulation horizon: 30 future breeding years.
+
+Common candidate-invariant conditions:
+- Fix GEI variance at 0.
+- Use the declared two-year recycling topology, post-burn-in population and RR-BLUP setup.
+- Keep the genome, trait, stage capacities, field information and random seeds matched.
+- Vary only whether genomic prediction is between cohorts or within the current cohort.
+- Evaluate 100 stochastic replicates per candidate.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

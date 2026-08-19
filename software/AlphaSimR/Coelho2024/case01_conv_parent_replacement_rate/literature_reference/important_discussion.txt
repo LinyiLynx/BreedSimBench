@@ -1,0 +1,2 @@
+The correct answer is 0.75 after exact integer allocation and stable rank-preserving parent retention.
+All results remain qualitative because the paper and production benchmark do not share an identical numeric endpoint table.

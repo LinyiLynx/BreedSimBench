@@ -1,0 +1,11 @@
+whole_chromosome is the source-supported winner in both QTL-definition scenarios.
+
+[random_qtl] Randomly sampled QTL
+Status: REPORTED_MEAN_SINGLE_WINNER
+Whole-chromosome recombination has the greater mean gain.
+Caveat: The whole-chromosome value is reported relative to WT; the exact pericentromere percentage is not stated in the main text.
+
+[deleterious_variant_qtl] SnpEff-derived deleterious-variant QTL
+Status: REPORTED_MEAN_SINGLE_WINNER
+Whole-chromosome recombination has the greater mean gain.
+Caveat: The whole-chromosome value is reported relative to WT; the exact pericentromere percentage is not stated in the main text.

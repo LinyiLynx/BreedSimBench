@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: XSimV2_Chen2022_crossbreeding
+engine: XSim version 2
+species_or_population: animal breeding model
+breeding_program_type: cohort breeding with multi-trait selection and optional embryo transfer
+trait: two-trait selection index with positive and negative trait weights
+simulation_horizon: cohort generations in the XSimV2 species-specific example
+replication_semantics: demonstration simulation; stochastic seed count not standardized in V2
+
+DECISION
+number of transferable embryos and use of embryo transfer
+
+CANDIDATE STRATEGIES
+- natural_reproduction: produce offspring through the baseline mating and litter process
+- limited_embryo_transfer: generate a limited number of embryos from selected donor females
+- intensive_embryo_transfer: increase embryo production and recipient use for elite donors
+
+SCENARIO AXES
+- reproductive technology
+- embryos per donor
+- number of selected females
+
+FIXED DESIGN
+- same founder cohort and selection-index weights
+- XSimV2 mate-select cohort workflow
+
+METRICS
+- primary: selection-index merit of the next cohort
+- offspring number per elite female
+- genetic variance
+- inbreeding
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

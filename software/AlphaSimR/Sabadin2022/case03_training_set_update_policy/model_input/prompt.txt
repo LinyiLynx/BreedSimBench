@@ -1,0 +1,34 @@
+Breeding-program decision: genomic training-set update policy in a rice program
+Species or population: rice
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+For GSF2SF4 with 48 parents, which training-set update policy best maintains genomic prediction accuracy over 20 recurrent cycles?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: training_set_update_policy
+- Decision type: categorical
+- Unit: policy
+- Candidate levels:
+  - TSC0: Static initial training set of 1,536 lines with no updates.
+  - TSCN: Rebuild a 384-line training set each cycle from 13 random individuals per F4 family.
+  - TSALL: Start with 384 and append 384 newly phenotyped lines every cycle.
+  - TSGPO: Maintain three 384-line sets from the most recent grandparent, parent and offspring generations.
+- Direction: maximize
+- Primary endpoint: prediction_accuracy_trajectory; mean true-value/GEBV Pearson correlation across replicates; selection candidates; recurrent cycles 1-20
+- Endpoint unit: correlation
+- Simulation horizon: Twenty-year burn-in followed by 20 recurrent GSF2SF4 cycles.
+
+Common candidate-invariant conditions:
+- Fix GSF2SF4, 48 parents, 30 crosses and 230 F2 plants per cross.
+- Use the declared training-set membership rule for each candidate without changing the breeding program.
+- Keep genome, marker panel, RR-BLUP and 100 replicates fixed.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

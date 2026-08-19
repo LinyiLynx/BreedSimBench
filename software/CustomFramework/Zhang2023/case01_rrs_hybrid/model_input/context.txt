@@ -1,0 +1,84 @@
+SIMULATION CONTEXT - RRS hybrid breeding: predictor x mating x GCA/SCA under transparent/opaque simulators
+
+================================================================================
+SIMULATION ENGINE
+================================================================================
+A modular stochastic simulation framework for reciprocal-recurrent-selection (RRS) hybrid breeding
+(Zhang & Wang, 2023). It is a custom, self-contained framework (not a named third-party package)
+built from interchangeable modules:
+  - simulation modules: heterotic separation, meiosis/recombination, genotyping, phenotyping;
+  - decision-making modules: genomic prediction, genomic selection (with mating strategy and a
+    combining-ability criterion).
+The framework explicitly implements the "transparent" vs "opaque" simulator concepts (see below),
+and, unlike standard truncation-selection tools, its selection modules can account for dominance
+effects (needed for heterosis).
+
+================================================================================
+FOUNDER DATA AND GENOME
+================================================================================
+- Founder genotypes are real diploid maize SNP data: N = 369 maize inbred lines, L = 140,6757 SNP
+  loci (as reported in the source; a large genome-wide marker panel).
+- Recombination rates are taken from the maize nested-association-mapping (NAM) genetic map and
+  treated as the "ground truth" recombination structure.
+- Ground-truth genetic effects are ASSUMED (the true additive and dominance effects are set by the
+  framework and used to compute true breeding values):
+    * additive effects  - see input_images/ (assumed additive-effect architecture per locus);
+    * dominance effects - see input_images/ (assumed positive/negative dominant-effect architecture).
+- Because all authentic genomic effects are assumed, the framework can report "ground truth" GEBVs
+  (true breeding values) as the outcome measure.
+
+================================================================================
+TRANSPARENT vs OPAQUE SIMULATOR (a key modelling axis)
+================================================================================
+- Transparent simulator: the genomic data used by the prediction/selection modules are exactly the
+  loci that generate the phenotype (simplifying assumption). In the reported setting ~1,000 loci
+  are used both to generate phenotypes and for decision-making.
+- Opaque simulator: the phenotype is generated from a larger set of loci (~10,000 in the reported
+  setting) while only a subset (~1,000) is available as markers for prediction/selection; the rest
+  of the genomic signal is hidden. This is the more realistic regime.
+- (The number of markers deployed for phenotyping vs decision-making differs between the two
+  simulators; this is part of the experimental design, not a result.)
+
+================================================================================
+DECISION-MAKING MODULES (the candidate choices)
+================================================================================
+- Predictor (breeding-value estimate used for selection):
+    * perfect    - uses the true breeding value;
+    * phenotypic - uses the observed phenotype;
+    * Bayesian   - genomic prediction via the BayesA model (R package BGLR).
+- Mating strategy (pairing of selected parents across pools A and B):
+    * adjacent      - pair by rank;
+    * complementary - pair to combine complementary favourable alleles (inferior x superior pairings
+      that can yield higher-GEBV progeny).
+- Genomic-selection criterion (scoring crosses from the GEBV matrix of A x B):
+    * GCA (general combining ability)  - row/column means of the cross GEBV matrix;
+    * SCA (specific combining ability) - row/column maxima (targets top performers via dominance).
+
+================================================================================
+RRS PROGRAM STRUCTURE (one run; see input_images/ for the workflow)
+================================================================================
+- Step 1: randomly choose 200 individuals from the 369 founders and split them into heterotic pools
+  A and B using the framework's heterotic-separation algorithm.
+- Step 2: advance pools A and B through one RRS cycle (intra-population breeding + test-cross /
+  hybrid selection using the chosen predictor, mating strategy, and GCA/SCA criterion).
+- Step 3: mutually cross the two updated pools; record the average (ground-truth) GEBV of the top
+  100 hybrid offspring C as the evaluation of hybrid breeding for that cycle.
+- Step 4: repeat Steps 2-3 for the programmed number of cycles (the source used T = 6 cycles).
+
+================================================================================
+EVALUATION PROTOCOL
+================================================================================
+- Each experimental setting is replicated 100 times.
+- Primary metric: genetic gain of the hybrid progeny C = average GEBV of the top-100 hybrid
+  offspring per cycle, minus the baseline value at cycle 0 (i.e. gain over cycles).
+- The full experimental layout traverses all combinations of {simulator} x {predictor} x
+  {mating strategy} x {GCA/SCA}; a heritability sensitivity analysis uses H2 in {0.2, 0.5, 0.8}
+  for the settings that involve the phenotypic or Bayesian predictor.
+
+================================================================================
+DECISION TO SUPPORT
+================================================================================
+Recommend the decision-making combination (predictor x mating x GCA/SCA) that maximises the genetic
+gain of the hybrid progeny; state how that recommendation and the magnitude of the differences
+change between the transparent and opaque simulators; and state how robust it is to broad-sense
+heritability (H2 = 0.2/0.5/0.8).

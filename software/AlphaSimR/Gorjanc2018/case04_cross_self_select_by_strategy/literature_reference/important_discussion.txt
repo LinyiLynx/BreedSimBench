@@ -1,0 +1,16 @@
+Selfing exposes more within-family genetic variation, especially when the small-parent truncation program is diversity-limited.
+
+[ocs] optimal cross selection
+Status: QUALITATIVE_CONCLUSION
+Cross-Self-Select wins under OCS.
+Caveat: The approximately 10% advantage is an author-reported approximation, not an endpoint mean.
+
+[ts_large] truncation selection with the large parent set
+Status: QUALITATIVE_CONCLUSION
+Cross-Self-Select wins with the large-parent truncation strategy.
+Caveat: The approximately 10% advantage is an author-reported approximation, not an endpoint mean.
+
+[ts_small] truncation selection with the small parent set
+Status: QUALITATIVE_CONCLUSION
+Cross-Self-Select wins with the small-parent truncation strategy.
+Caveat: The approximately 25% advantage is an author-reported approximation, not an endpoint mean.

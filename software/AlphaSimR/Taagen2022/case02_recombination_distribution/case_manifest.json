@@ -1,0 +1,30 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Taagen2022.case02_recombination_distribution",
+  "publication_id": "AlphaSimR_Taagen2022",
+  "atomic_case_number": 2,
+  "atomic_question_slug": "recombination_distribution",
+  "grade": "C",
+  "grade_reason": "The decision requires nonuniform meiotic map transformations that selectively expand a 0.2-M pericentromeric interval or the whole chromosome. The current architecture cannot encode or execute those stage-specific genetic-map states.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1093/g3journal/jkac291",
+  "doi": "10.1093/g3journal/jkac291",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 2,
+  "input_image_count": 2,
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "literature_scenario_statuses": [
+    {
+      "scenario_id": "random_qtl",
+      "status": "REPORTED_MEAN_SINGLE_WINNER"
+    },
+    {
+      "scenario_id": "deleterious_variant_qtl",
+      "status": "REPORTED_MEAN_SINGLE_WINNER"
+    }
+  ]
+}

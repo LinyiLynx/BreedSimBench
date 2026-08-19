@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "GOplan.Huang2025.case01_crossbreeding_profit",
+  "software": "GOplan",
+  "study_id": "Huang2025",
+  "case_dir": "case01_crossbreeding_profit",
+  "source_collection": "more_real_v2",
+  "original_case_id": "GOplan_Huang2025_crossbreeding_profit",
+  "doi": "10.1093/g3journal/jkae284",
+  "source_url": "https://doi.org/10.1093/g3journal/jkae284",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "GOplan",
+  "granularity": "paper_level"
+}

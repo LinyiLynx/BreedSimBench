@@ -1,0 +1,51 @@
+Breeding-program decision: ridge regression versus a dense neural genomic predictor
+Species or population: common bean (Phaseolus vulgaris L.)
+
+Required design image input: `fig1.jpg`.
+Use the image only as a methods diagram for the self-pollinated line-development stages and genomic-selection feedback; it contains no decision answer.
+
+Decision question:
+With F2 recurrent-parent selection, F2-stage model refresh and a balanced F2-plus-F5 training set held fixed, should the program use ridge regression or a regularized dense neural network to maximize terminal per-plant seed-yield gain after three recurrent cycles?
+
+Common biological design:
+- Generate one candidate-invariant synthetic founder panel of 122 unique diploid lines with 4,616 segregating loci distributed across 11 chromosome pairs. Use the same realized founder haplotypes and map for every candidate within a replicate; no empirical genotype file is supplied to the agent.
+- Simulate per-plant seed yield with mean 8.8 g and four causal loci per chromosome. Scale founder additive genetic variance to 0.14 and set narrow-sense heritability to 0.14. Draw additive and pairwise additive-by-additive epistatic coefficients from mean-zero, variance-one normal distributions, and set genotype-by-environment variance to 1e-6.
+- Build one cycle-zero phenotypic-selection pipeline to initialize training records and the immutable baseline. Clone every candidate from that same complete checkpoint within a replicate.
+
+Common line-development program:
+- In each recurrent cycle select exactly five F2 parents using the candidate model's genomic predictions and make 200 random biparental crosses.
+- Obtain 600 F1 plants, self to 12,000 F2 plants, retain 1,000 F2:3 lines, then 150 F2:4 lines, 120 F2:5 lines, 60 preliminary-yield-trial lines and 30 advanced-yield-trial lines. Keep all family and within-family selection intensities fixed.
+- At F2 of every recurrent cycle, including cycles 2 and 3, assemble exactly 120 records from the immediately previous completed cycle, with 60 F2 and 60 F5 phenotyped and genotyped lines, and refit the candidate model. Do not freeze the cycle-one training set or model.
+- Use genomic predictions for operational selection. True genetic values and future-cycle phenotypes are unavailable to all operational decisions.
+
+Candidate realization:
+- RR: fit ridge-regression BLUP to the centered 4,616-marker dosage matrix and observed per-plant seed yield, and use its predicted breeding values.
+- NN: use 4,616 marker-dosage inputs, exactly two fully connected hidden layers of 2,300 units each with ReLU activation, dropout rate 0.05 and batch normalization, followed by one continuous seed-yield output. Minimize mean squared error with Adam under one deterministic convergence/early-stopping rule evaluated only on a training-set-internal validation split; do not use terminal or future-cycle records for stopping. The method does not declare a fixed epoch count, so training epochs are not a decision variable. All initialization, validation-split and minibatch random streams must derive from the common replicate seed.
+
+Candidate configuration columns: {"prediction_model":{"value_type":"categorical","unit":"category"},"marker_input_count":{"value_type":"integer","unit":"count"},"hidden_layer_count":{"value_type":"integer","unit":"count"},"hidden_units_per_layer":{"value_type":"integer","unit":"count"},"dropout_rate":{"value_type":"number","unit":"fraction"},"batch_normalization":{"value_type":"boolean","unit":"boolean"},"optimizer":{"value_type":"categorical","unit":"category"},"training_control":{"value_type":"categorical","unit":"category"},"parent_selection_stage":{"value_type":"categorical","unit":"category"},"model_refresh_stage":{"value_type":"categorical","unit":"category"}}
+Candidate configuration row "RR": {"prediction_model":"ridge_regression_blup","marker_input_count":4616,"hidden_layer_count":0,"hidden_units_per_layer":0,"dropout_rate":0,"batch_normalization":false,"optimizer":"closed_form_ridge","training_control":"closed_form_solution","parent_selection_stage":"F2","model_refresh_stage":"F2"}
+Candidate configuration row "NN": {"prediction_model":"dense_relu_neural_network","marker_input_count":4616,"hidden_layer_count":2,"hidden_units_per_layer":2300,"dropout_rate":0.05,"batch_normalization":true,"optimizer":"adam","training_control":"deterministic_internal_validation_early_stopping","parent_selection_stage":"F2","model_refresh_stage":"F2"}
+
+Metric and replication:
+- For each replicate, define the immutable baseline as the mean true per-plant seed yield of the terminal line population from the shared cycle-zero pipeline. Score 100 x (terminal cycle-3 mean - immutable baseline mean) / abs(immutable baseline mean).
+- Run 10 paired stochastic replicates with candidate-independent common replicate seeds.
+
+Authoritative optimization request:
+Decision mode: benchmark_ranking
+Parameter ID: prediction_model_class
+Value type: categorical
+Parameter unit: category
+Causal scope: genomic prediction model fitted to the same recurrent training records
+Candidate levels: RR; NN
+Direction: maximize
+Metric ID: terminal_seed_yield_gain_percent
+Metric statistic: gain_from_immutable_baseline
+Metric population ID: terminal_selected_line_population
+Metric measurement time: after_recurrent_cycle_3
+Metric trait: true_per_plant_seed_yield
+Metric baseline mode: immutable_cycle_zero
+Metric unit: percent
+Minimum practical difference: 0 percent
+
+Required response:
+Realize only the genomic prediction model, keep all shared conditions identical, rank candidates using the primary metric with paired uncertainty, and report secondary diagnostics separately.

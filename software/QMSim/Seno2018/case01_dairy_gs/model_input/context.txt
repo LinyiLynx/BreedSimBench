@@ -1,0 +1,122 @@
+BACKGROUND AND SIMULATION SPECIFICATION
+(All parameters below are model INPUTS that define the scenario. No results are included here.)
+
+================================================================
+1. OBJECTIVE OF THE BREEDING PROGRAM
+================================================================
+A dairy-cattle breeding program in a small-to-medium Holstein production system (modelled on the
+Southeast Region of Brazil) wants to maximize genetic progress for milk yield while keeping the program
+economically justifiable. The program is evaluating whether to move from simple selection schemes toward
+pedigree-based and genomic evaluation, and needs a recommendation grounded in a stochastic simulation of
+the population over a 25-year planning horizon.
+
+================================================================
+2. SIMULATION ENGINE
+================================================================
+Genomic and phenotypic data are simulated with QMSim (a large-scale forward-in-time genome simulator for
+livestock; Sargolzaei & Schenkel, 2009). A separate helper program (Fortran 90) reads the phenotypic and
+genotypic files QMSim produces, applies each selection strategy's ranking values, and selects the animals
+that sire the next generation. Economic revenues and costs are computed in spreadsheets from herd
+composition and Brazilian market prices.
+
+================================================================
+3. GENOME ARCHITECTURE (simulated)
+================================================================
+- 30 chromosomes, each 100 cM long.
+- 1666 SNP markers per chromosome, uniformly spaced.
+- QTL per chromosome: the paper states 266 QTL/chromosome in the abstract and 264 QTL/chromosome in the
+  Materials & Methods; treat this as "on the order of 264-266 randomly placed QTL per chromosome" (see
+  "Missing information" in the case overview). Marker and QTL counts were chosen using public livestock
+  QTL resources (Animal QTLdb; Bovine QTL database).
+- Changes in allele frequency across the recent population follow a gamma distribution with alpha = 0.4
+  (after Hayes & Goddard, 2001).
+- Recurrent mutation rate of 1.0e-4 for both markers and QTL, applied only in the historical-population
+  generations.
+
+================================================================
+4. POPULATION HISTORY (simulated demography)
+================================================================
+- Historical population founded with 1000 individuals.
+- Gradually reduced over 850 generations down to 200 individuals in the last historical generation
+  (a genetic bottleneck), with random union of male/female gametes and a 1:1 sex ratio each generation.
+- Population then expanded over a further 150 generations up to 17,000 animals, with 320 males in the last
+  generation. This two-phase history was designed to produce a realistic linkage-disequilibrium level
+  comparable to North-American Holstein cattle (Sargolzaei et al., 2008).
+
+================================================================
+5. SELECTION PHASE (the 25-year decision horizon)
+================================================================
+- Horizon: 25 years of selection.
+- Trait: milk yield — a sex-limited trait with heritability h2 = 0.30 and (base) genetic variance = 1.0.
+- One progeny per cow per year.
+- Each year 320 sires are mated at random to 16,000 dams, producing 16,000 progeny (sex ratio 0.5).
+- Replacement (turnover) rate: 60% for males and 40% for females per year.
+- Progeny replace discarded animals -> overlapping generations.
+- Breeding objective: maximize milk production.
+
+================================================================
+6. CANDIDATE SELECTION STRATEGIES (the decision variable)
+================================================================
+Four strategies for obtaining the ranking value (breeding value) used to select/cull animals:
+
+  RS   - Selection on RANDOM values. The genetic ranking value of animal i is drawn from a Normal(0,1)
+         distribution. Serves as a no-genetic-evaluation baseline.
+
+  PS   - Selection on PHENOTYPIC values. Ranking value taken from:
+           (a) the individual's own average phenotype (cows with records),
+           (b) the dam's phenotypic average for young candidates (young sires or dams),
+           (c) the daughters' average for sires.
+
+  Blup - Selection on ESTIMATED BREEDING VALUES from pedigree-based BLUP. EBVs obtained by REML applied to
+         an animal model (uses phenotypes + pedigree relationships).
+
+  GBlup / GBlupi - Single-step GENOMIC evaluation. Selection uses Blup from years 1-9, then from year 10
+         onward a one-step prediction combining pedigree and genomic information (ssGBLUP; the pedigree
+         relationship matrix is adjusted by genomic deviations to predict genotyped and non-genotyped
+         animals). Two cost variants that share IDENTICAL genetic progress:
+            * GBlup  - high-density panel (BovineSNP50v2, 50K) used for genotyping throughout the genomic
+                       phase (years 10-25).
+            * GBlupi - high-density panel (50K) in year 10, then a low-density panel (BovineLD, ~6K) from
+                       years 11-25 with genotype imputation to reduce genotyping cost at a small accuracy
+                       cost.
+         Genotyping design: all 320 sires genotyped from year 10 onward, plus 192 newly hired sires/year,
+         reaching 3008 genotyped bulls; 1000 females added to the reference population each year
+         (up to 15,000 females), choosing extreme-phenotype candidates. No progeny-test scheme is used,
+         so all four strategies are compared under the same reproductive conditions.
+
+================================================================
+7. REPLICATION
+================================================================
+- Each strategy was repeated 5 times (5 independent simulation replicates) to compare changes in average
+  breeding value and inbreeding coefficient over the 25 years.
+
+================================================================
+8. TRAITS / QUANTITIES TRACKED OVER THE HORIZON
+================================================================
+- Average true/estimated breeding value (genetic level) for milk yield across the 25 years.
+- Average inbreeding coefficient (F) across the 25 years.
+- Economic indicators computed after discounting future costs and benefits.
+
+================================================================
+9. ECONOMIC FRAMEWORK (inputs)
+================================================================
+- Herd modelled on a confined free-stall Holstein system (100 lactating cows scaled up to the simulated
+  population), fed corn silage + concentrate (40% concentrate), milked 3x/day, milk measured monthly,
+  305-day lactation.
+- Costs modelled: feed (from NRC 1989 net-energy requirements and food composition), labour, taxes, fuel,
+  hygiene, energy, medication, reproduction, technical assistance, infrastructure/equipment maintenance,
+  zootechnical control + genetic evaluation, and (for the genomic strategies) animal genotyping.
+- Revenues modelled: milk sales, and sales of discarded cows (255 kg carcass), surplus heifers, and calves.
+- Discounting: future costs and benefits are discounted to present value. The discount rate used is the
+  real interest rate of the average Brazilian savings account in 2013 = 6.32% per year.
+- Economic viability indicators to be reported per strategy: net present value (NPV), internal rate of
+  return (IRR), and benefit-cost (B/C) ratio.
+
+================================================================
+10. WHAT THE PROGRAM NEEDS FROM AI4B
+================================================================
+Given the above, evaluate the four candidate selection strategies over the 25-year horizon and recommend
+which strategy (or ranked ordering) the program should adopt, justified by BOTH the expected genetic
+response (breeding value gain and inbreeding co-response) AND the economic indicators at the 6.32% discount
+rate. State clearly which strategies are economically viable and which are not, and describe the key
+trade-offs.

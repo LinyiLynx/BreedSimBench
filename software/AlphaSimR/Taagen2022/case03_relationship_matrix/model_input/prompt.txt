@@ -1,0 +1,34 @@
+Breeding-program decision: relationship-matrix choice under altered recombination
+Species or population: bread wheat (Triticum aestivum L.)
+
+Required design image input: `fig1.jpg`, `fig2.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+Under 20x recombination, polygenic high-heritability traits and strong repulsion, should genomic prediction calculate relationships from genome-wide marker genotypes or causal-variant genotypes to maximize marginal cycle-10 genetic gain?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: genomic_relationship_matrix_source
+- Decision type: categorical
+- Unit: relationship-matrix basis
+- Candidate levels:
+  - GW_markers: Relationship matrix calculated from the genome-wide SNP marker panel.
+  - CV_causal_variants: Relationship matrix calculated directly from causal-variant genotypes.
+- Direction: maximize
+- Primary endpoint: marginal_cycle10_genetic_gain; marginal mean across the source's matched map-type and QTL-definition blocks; wheat doubled-haploid genomic-selection population; genomic-selection cycle 10
+- Endpoint unit: source genetic-gain units
+- Simulation horizon: declared phenotypic burn-in followed by 10 cycles of genomic selection.
+
+Common candidate-invariant conditions:
+- Use the full 26-founder population, 200 QTL per chromosome, heritability 0.8, high-repulsion scenario 4 and 20x recombination.
+- Retain the source's matched genetic-map-type and random/deleterious-QTL blocks in the marginal comparison.
+- Use the same rolling training-population update and genomic-selection intensity.
+- Keep all genome, burn-in and 100 replicate draws matched.
+- Vary only the genotype source used to calculate the relationship matrix.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

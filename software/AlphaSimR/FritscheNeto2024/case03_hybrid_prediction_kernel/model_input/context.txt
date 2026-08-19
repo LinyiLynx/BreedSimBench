@@ -1,0 +1,18 @@
+Breeding-program context
+
+Engine: AlphaSimR
+Species or population: hybrid rice (Oryza sativa L.)
+
+Program and simulation details:
+- Figure 3 defines the genomic prediction, all-cross enumeration and recurrent-parent feedback route.
+- The simulated trait contains both additive and dominance effects, making the comparison a model-specification question rather than a change to the true architecture.
+- Both prediction kernels use the same terminal endpoint; no preferred result is supplied in model input.
+- Program size and genomic-versus-traditional scheme are isolated in sibling cases.
+
+Atomicity boundary:
+- The only candidate-varying field is `hybrid_prediction_kernel`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other decision variables belong to separate atomic tasks.
+
+Image interpretation:
+- `fig3.jpg`: Figure 3 methods diagram defining genomic single-cross prediction and recurrent genomic selection.

@@ -1,0 +1,16 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Taagen2022.case01_recombination_frequency",
+  "software": "AlphaSimR",
+  "study_id": "Taagen2022",
+  "case_dir": "case01_recombination_frequency",
+  "source_collection": "alphasim_atomic",
+  "original_case_id": "AlphaSimR_Taagen2022.case01_recombination_frequency",
+  "doi": "10.1093/g3journal/jkac291",
+  "source_url": "https://doi.org/10.1093/g3journal/jkac291",
+  "ai4b_v4_grade": "C",
+  "table1_study_id": "",
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR"
+}

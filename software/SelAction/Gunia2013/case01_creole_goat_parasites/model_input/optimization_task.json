@@ -1,0 +1,73 @@
+{
+  "case_id": "SelAction_Gunia2013_creole_goat_parasites",
+  "objective": "Choose a breeding objective and information system that improves parasite adaptation without sacrificing production.",
+  "decision_variable": "breeding-objective trait set and selection-information source",
+  "candidate_options": [
+    {
+      "name": "production_only",
+      "description": "select only for production performance"
+    },
+    {
+      "name": "production_plus_resistance",
+      "description": "add direct parasite-resistance information"
+    },
+    {
+      "name": "production_plus_resilience",
+      "description": "add resilience under parasite challenge"
+    },
+    {
+      "name": "balanced_adaptation_index",
+      "description": "include production, resistance, and resilience in one index"
+    }
+  ],
+  "selection_strategies": [
+    "production_only: select only for production performance",
+    "production_plus_resistance: add direct parasite-resistance information",
+    "production_plus_resilience: add resilience under parasite challenge",
+    "balanced_adaptation_index: include production, resistance, and resilience in one index"
+  ],
+  "primary_metric": "aggregate genetic response in the breeding objective",
+  "secondary_metrics": [
+    "response in parasite resistance",
+    "response in resilience",
+    "production response"
+  ],
+  "trait": "production, parasite resistance, and resilience",
+  "species": "Creole goats",
+  "breeding_program_type": "overlapping-generation nucleus breeding for production and parasite adaptation",
+  "simulation_engine": "SelAction",
+  "simulation_horizon": "steady-state annual response in an overlapping nucleus",
+  "replication": "deterministic SelAction calculations",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "production_only",
+      "production_plus_resistance",
+      "production_plus_resilience",
+      "balanced_adaptation_index"
+    ],
+    "auxiliary_axes": [
+      "breeding objective",
+      "information source",
+      "economic weight"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "Creole-goat nucleus structure",
+      "reported genetic parameters and gene flow"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "aggregate genetic response in the breeding objective for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

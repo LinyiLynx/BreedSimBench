@@ -1,0 +1,65 @@
+TASK: Choose how to deploy genomic information (and speed breeding) in a commercial wheat program
+
+You are advising a commercial self-pollinated wheat-breeding company that currently runs a
+conventional phenotypic-selection program (cross ~20 parents, then several generations of selfing,
+F1 -> F8, one generation per year). The company wants to know how best to use genomic information
+and whether speed breeding is worth the extra resources, judged by the rate of genetic gain and by
+the amount of genetic variance that remains available for future selection.
+
+Use stochastic simulation of the breeding program (engine and structure below) to compare three
+breeding plans and to characterise how the answer depends on the genetic correlation between the
+two yield-recording stages.
+
+------------------------------------------------------------------------------------------------
+DECISION VARIABLE
+------------------------------------------------------------------------------------------------
+Which breeding plan should the company adopt?
+
+  A. PS  - Phenotypic selection: a 25-year program in which every selection decision uses
+           phenotypic / plot-yield records only (one generation per year; see input_images).
+
+  B. GS  - Genomic selection: the same 25-year program, but with genomic estimated breeding values
+           (GEBV) used for selection from stage F5 onward. The first 10 years are a phenotypic
+           burn-in identical to plan A; genomic selection operates in years 11-25.
+
+  C. SPB - Speed breeding with genomic information: the same program as plan B, except the first
+           four generations (F1-F4) are advanced within a single year instead of four years
+           (rapid generation cycling), shortening the cycle while still using GEBV.
+
+------------------------------------------------------------------------------------------------
+SECONDARY FACTOR (study all three plans across all levels)
+------------------------------------------------------------------------------------------------
+Genetic correlation between yield at the preliminary yield trial (YP) and yield at the advanced
+yield trial (YA): four levels -> 0.1, 0.3, 0.5, 0.7.
+(The genetic correlation of the breeder's-visual-preference trait, BVP, with each yield trait is
+fixed at 0 in every scenario.)
+
+Report results for ALL THREE plans at EACH of the four correlation levels.
+
+------------------------------------------------------------------------------------------------
+WHAT TO EVALUATE
+------------------------------------------------------------------------------------------------
+Primary metric:
+  - Rate of genetic gain for the breeding goal (yield at the advanced yield trial, YA), measured
+    over generations 11-25, averaged across replicates.
+
+Also quantify / report:
+  - The additive genetic variance remaining at the end of the program (generation 25) for YA under
+    each plan.
+  - The relationship between genetic gain and the resources/time required (i.e. the value of speed
+    breeding relative to its added cost, given the runtimes and generation compression).
+
+------------------------------------------------------------------------------------------------
+EXPECTED OUTPUT
+------------------------------------------------------------------------------------------------
+  1. A ranking / recommendation of the three plans (PS vs GS vs speed breeding) for maximising the
+     rate of genetic gain in yield.
+  2. A statement of the genetic-variance trade-off: how much genetic variance each plan leaves at
+     the end of the program and what that implies for sustained long-term gain.
+  3. A statement of how the recommendation and the size of the differences depend on the YP-YA
+     genetic correlation.
+
+Design structure, trait definitions, population sizes, and the simulation engine are given in
+context.txt. Four schematic figures (program structure, speed-breeding structure, and one cycle of
+each of the PS and GS schemes) are provided in input_images/. No results, rankings, or numeric
+outcomes from any prior study are provided; derive them from your own simulation.

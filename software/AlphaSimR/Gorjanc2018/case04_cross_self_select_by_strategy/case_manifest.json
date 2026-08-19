@@ -1,0 +1,34 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Gorjanc2018.case04_cross_self_select_by_strategy",
+  "publication_id": "AlphaSimR_Gorjanc2018",
+  "atomic_case_number": 4,
+  "atomic_question_slug": "cross_self_select_by_strategy",
+  "grade": "C",
+  "grade_reason": "All three evaluation scenarios require exact doubled-haploid product-development lines, and the OCS scenario additionally requires unsupported optimal contribution and mate allocation.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR with AlphaMate for optimal cross selection",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1007/s00122-018-3125-3",
+  "doi": "10.1007/s00122-018-3125-3",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 3,
+  "input_image_count": 1,
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "literature_scenario_statuses": [
+    {
+      "scenario_id": "ocs",
+      "status": "QUALITATIVE_CONCLUSION"
+    },
+    {
+      "scenario_id": "ts_large",
+      "status": "QUALITATIVE_CONCLUSION"
+    },
+    {
+      "scenario_id": "ts_small",
+      "status": "QUALITATIVE_CONCLUSION"
+    }
+  ]
+}

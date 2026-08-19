@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Pocrnic2023.case02_mate_allocation_after_gts",
+  "objective": "After genomic truncation selection with 120 sires, does minimizing progeny inbreeding through optimized mate allocation improve terminal genetic gain over random mating when parental contributions remain equal?",
+  "decision_variable": "post_selection_mate_allocation_rule",
+  "decision_variable_definition": {
+    "id": "post_selection_mate_allocation_rule",
+    "type": "categorical",
+    "unit": "mating rule",
+    "description": "Random pairing or optimized pairing that minimizes expected progeny inbreeding after the same genomic truncation selection."
+  },
+  "primary_metric": "terminal_genetic_gain; mean across biological simulation replicates; selection candidates in the last evaluation generation; year 30, after the 20-year evaluation period",
+  "primary_metric_definition": {
+    "id": "terminal_genetic_gain",
+    "statistic": "mean across biological simulation replicates",
+    "population": "selection candidates in the last evaluation generation",
+    "measurement_time": "year 30, after the 20-year evaluation period",
+    "direction": "maximize",
+    "unit": "burn-in terminal genetic standard deviations"
+  },
+  "secondary_metrics": [
+    "conversion efficiency",
+    "genic standard deviation",
+    "rate of inbreeding",
+    "effective population size"
+  ],
+  "trait": "three-trait commercial layer selection index",
+  "species": "laying hens",
+  "breeding_program_type": "intense closed-nucleus layer breeding program under genomic truncation selection",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "10-year shared burn-in followed by 20 years of genomic selection (30 years total).",
+  "replication": "10 biological simulation replicates",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use genomic truncation selection based on ssGBLUP for both candidates.",
+      "Select 1,080 females and 120 males and give selected parents equal contributions.",
+      "Vary only the pairing algorithm after selection.",
+      "Keep genome, trait, annual candidate cohorts and stochastic seeds matched.",
+      "Evaluate ten biological simulation replicates."
+    ],
+    "candidate_effect_boundary": "Only post_selection_mate_allocation_rule may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "random_mating",
+      "description": "Randomly pair the selected GTS parents."
+    },
+    {
+      "id": "minimize_progeny_inbreeding",
+      "description": "Use optimized pairing to minimize coancestry between mates while retaining equal contributions (GTSMF)."
+    }
+  ],
+  "candidate_count": 2
+}

@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: SelAction_Garreau2018_rabbit_disease
+engine: SelAction
+species_or_population: meat rabbits
+breeding_program_type: closed nucleus with selection- and challenge-environment records
+trait: non-specific disease resistance and production
+simulation_horizon: steady-state annual response
+replication_semantics: deterministic SelAction calculations
+
+DECISION
+traits and environments included in the selection index
+
+CANDIDATE STRATEGIES
+- resistance_selection_challenge: select resistance using records from the challenging environment
+- resistance_selection_routine: select resistance using records from the selection environment
+- resistance_combined: combine resistance information from both environments
+- production_selection: select on production traits as the comparator objective
+
+SCENARIO AXES
+- selection objective
+- recording environment
+- trait information
+
+FIXED DESIGN
+- closed nucleus of 140 dams and 35 sires
+- reported genetic covariance parameters
+
+METRICS
+- primary: annual genetic response in the target objective
+- correlated response by environment
+- accuracy
+- economic response
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

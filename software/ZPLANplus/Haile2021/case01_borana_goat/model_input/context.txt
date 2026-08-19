@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: ZPLANplus_Haile2021_borana_goat
+engine: ZPLAN+
+species_or_population: Borana pastoral goats
+breeding_program_type: community-based goat breeding program
+trait: community-defined goat breeding objective
+simulation_horizon: ZPLAN+ investment period
+replication_semantics: deterministic gene-flow calculation
+
+DECISION
+index trait set, buck-to-doe ratio, survival, and nucleus or base population size
+
+CANDIDATE STRATEGIES
+- current_community_design: represent the current or reference community breeding structure
+- optimized_selection_index: improve the trait index while retaining the reference structure
+- optimized_structure_management: jointly change index, population structure, and reproductive management
+
+SCENARIO AXES
+- index trait set
+- buck-to-doe ratio
+- survival
+- population size
+
+FIXED DESIGN
+- Borana pastoral production context
+- community-based gene-flow structure
+
+METRICS
+- primary: discounted profit
+- annual genetic gain
+- selection intensity
+- operating cost
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "QMSim_Su2022_goat_gs",
+  "engine_group": "QMSim",
+  "simulation_engine": "QMSim",
+  "doi": "10.3389/fvets.2022.770539",
+  "source_url": "",
+  "candidate_count": "",
+  "decision_variable": "The GS-programme configuration: a combination of (1) marker-density panel, (2) reference population size, (3) buck ratio in the reference population, (4) assumed number of QTLs, and (5) prediction model.",
+  "model_input_answer_withheld": true
+}

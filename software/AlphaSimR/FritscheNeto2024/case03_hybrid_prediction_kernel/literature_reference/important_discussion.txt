@@ -1,0 +1,2 @@
+Adding a dominance kernel did not deliver a source-supported improvement in this design despite dominance in the simulated truth.
+Both candidates share the identical all-cross prediction and recurrent-training route.

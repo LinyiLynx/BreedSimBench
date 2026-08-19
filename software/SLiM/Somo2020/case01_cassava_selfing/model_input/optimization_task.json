@@ -1,0 +1,38 @@
+{
+  "case_id": "SLiM_Somo2020_cassava_selfing",
+  "objective": "Decide whether, and in what form, to incorporate a generation of self-fertilization (with phenotypic purging selection on selfed S1 progeny) into a cassava genomic-selection breeding program in order to purge recessive deleterious alleles, and characterise how that choice affects genetic gain, favorable-allele frequency, deleterious-homozygote frequency and inbreeding depression over five selection cycles, and how it interacts with founder-population size, marker density, selection intensity and gene-action model.",
+  "decision_variable": "Breeding-scheme choice: whether to insert a selfing generation into a genomic-selection cassava program, and if so which selfing variant to use.",
+  "candidate_options": [
+    "NoSelf: no selfing; 60 GEBV-selected parents intermated at random directly to the next generation (main selection only).",
+    "Self: selected parents selfed (10 S1 each); S1 phenotyped as seedlings with best 5/family kept (purging selection); retained S1 randomly mated (no within-family matings) to 1,000 outbred progeny; genotype and select best 60 on GEBV.",
+    "Self+: as Self, but S1 phenotypic data fed back into the genomic-prediction training population (each parent assigned the mean value of its 10 S1 progeny) to update the training population more rapidly."
+  ],
+  "selection_strategies": "Each cycle: estimate GEBVs by ridge regression (rrBLUP); select 60 parents on high GEBV ('main selection'). Selfing schemes add 'purging selection': self parents (10 S1 each), phenotype S1 seedlings, keep best 5 of 10 per family; random-mate the retained S1 (excluding within-family matings) to form the outbred progeny; re-estimate GEBVs on outbred progeny using all prior phenotypic data and select the next 60 parents. Standard selection intensity 10% among founders and 6% thereafter. NoSelf omits the selfing/purging step. Self+ additionally augments the training data with S1 family means.",
+  "primary_metric": "genetic_gain: change in mean genotypic (genetic) value of the population across the five genomic-selection cycles relative to the founder baseline, averaged across 24 replicate simulations.",
+  "secondary_metrics": [
+    "weighted composite favorable-allele frequency across cycles (weights 4/8/16/30 for QTL effect classes S/M/L/XL) and per-effect-class favorable-allele frequency",
+    "homozygous-deleterious genotype frequency across cycles (over individuals)",
+    "inbreeding depression: loss of genetic value from one generation of self-fertilization, comparing the founder population with the Cycle-5 population, per scheme",
+    "behaviour of genomic-prediction accuracy across cycles under each scheme (including any change in training-population/candidate relatedness caused by inserting a selfing generation)"
+  ],
+  "trait": "A single quantitative (yield-type) trait under directional dominance (favorable allele dominant over deleterious allele); initial genetic variance 1, founder heritability 0.5. An additive gene-action model is available as a contrasting condition.",
+  "species": "Cassava (Manihot esculenta); clonally propagated, self-compatible crop known for high recessive genetic load and inbreeding depression.",
+  "breeding_program_type": "Recurrent genomic-selection program with optional insertion of a self-fertilization (S1) generation for purging; five recurrent GS cycles; ridge-regression GEBVs.",
+  "simulation_engine": "SLiM (forward-in-time natural-selection simulator) to generate the founder population with realistic recessive deleterious mutations (fitness s, dominance h), coupled with the BreedingSchemeLanguage (BSL) R package (Yabe et al., 2017) to simulate the breeding program (trait effect proportional to s, same dominance as SLiM; no new mutation during breeding).",
+  "simulation_horizon": "Five genomic-selection cycles/generations per run; genetic gain measured relative to the founder (cycle-0) baseline. Founder genome produced by 12,000 generations of forward simulation at census size 500.",
+  "replication": "24 replicate simulations per scheme x setting.",
+  "scenario_count": 9,
+  "scenario_definition": "The primary comparison is scenario_count = 3 schemes (NoSelf, Self, Self+) x 3 founder/training-population sizes (200, 600, 1500) = 9 scenarios under the directional-dominance gene model at the standard setting (1,200 markers/chromosome; 10%/6% selection intensity), evaluated for genetic gain over five cycles and reported for inbreeding depression. Additional sensitivity contrasts are run around the standard scheme (not part of the 9-cell core): marker density 1,200 vs 3,600 per chromosome; selection intensity 10%/6% vs 5%/3%; and directional-dominance vs a purely additive gene-action model. The perfect-additive contrast and the density/intensity contrasts are used to explain the mechanism behind the dominance-model response.",
+  "constraints_and_assumptions": [
+    "Founder population generated in SLiM: mutation rate 1e-7/bp/generation; 12,000 generations; census size 500 (founder Ne about 500).",
+    "QTL effects in four size classes with trait effects 0.04/0.08/0.16/0.30 (S/M/L/XL); stronger-effect classes are more completely recessive; favorable allele always dominant (directional dominance).",
+    "No new mutations arise during the breeding program.",
+    "GEBVs estimated by ridge regression (rrBLUP; Endelman 2011); initial genetic variance 1; founder heritability 0.5.",
+    "Standard scheme: 60 parents selected; 10 S1 per selfed parent; 5 of 10 S1 kept per family; 1,000 outbred progeny; within-family matings excluded.",
+    "Standard training-population/founder size 600 (also 200 and 1500); 1,200 markers/chromosome (also 3,600); selection intensity 10% founders / 6% thereafter (also 5% / 3%).",
+    "All schemes share the same overall breeding-cycle time.",
+    "Five GS cycles; 24 replicates per setting.",
+    "The simulated genome is a simplified stand-in; the real cassava genome (~770 Mbp, 18 chromosomes, ~2,412 cM) differs but the simulation is intended to be instructive."
+  ],
+  "expected_output": "A recommendation on whether to incorporate a selfing generation (and, if so, Self vs Self+) for purging recessive deleterious alleles in this cassava GS program; a statement of the trade-offs among genetic gain, favorable-allele-frequency change, deleterious-homozygote frequency, inbreeding depression, and genomic-prediction accuracy over cycles; and a statement of how robust the recommendation is to founder-population size, marker density, selection intensity, and to whether gene action is additive or directional-dominant."
+}

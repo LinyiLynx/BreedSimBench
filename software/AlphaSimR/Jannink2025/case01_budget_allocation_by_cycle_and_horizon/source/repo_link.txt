@@ -1,0 +1,87 @@
+CODE AND SOFTWARE — AlphaSimR_Jannink2023_bayesian_budget
+==========================================================
+
+Paper: Jannink J-L, Astudillo R, Frazier P (2023). "Insight into a two-part plant
+breeding scheme through Bayesian optimization of budget allocations." Crop Science
+65:e21124. DOI 10.1002/csc2.21124. Open Access (CC BY, Unpaywall-confirmed publisher
+publishedVersion). agriRxiv preprint: DOI 10.31220/agriRxiv.2023.00188 (GREEN OA, CC BY).
+
+--------------------------------------------------------------------------------------
+1. OPTIMISATION CODE (the actual code used for this paper) — ARCHIVED in this folder
+--------------------------------------------------------------------------------------
+Repository : https://github.com/jeanlucj/BayesOpt_BSC
+Description: "Python Bayesian Optimization loop calling BreedSchemeCost to simulate the
+             breeding scheme" (author = jeanlucj = Jean-Luc Jannink)
+License    : MIT (LICENSE archived alongside the code)
+Commit era : created 2021-09-21, last pushed 2021-09-23 (main branch)
+
+Files archived under source/code/ (fetched via GitHub API):
+  - SimpleBreedingSchemeBO.py   The BoTorch Bayesian-optimization loop (SingleTaskGP
+                                surrogate + qExpectedImprovement acquisition, Sobol QMC
+                                sampler, optimize_acqf with inequality constraints on the
+                                budget-fraction vector). Calls R through rpy2.
+  - BreedSimCostSetup.R         Initialises the AlphaSimHlpR two-part program from the four
+                                control files, runs the phenotypic-selection burn-in, then
+                                fills the 3-stage VDP (SDN -> CET -> PYT). Produces the
+                                budget_constraints vector consumed by the Python loop.
+  - SourceToRunWithBudget.R     The objective wrapper: takes a budget-fraction vector,
+                                calls runWithBudget(), returns realised percentages + gain
+                                (gain = end breeding-population mean - start mean).
+  - GenerateInitialData.R       Builds the initial grid/batch of budget vectors and their
+                                gains to seed the surrogate model.
+  - LoadPackages.R              R package loader for the rpy2-driven R instance.
+  - AnalyzeOptData.R            Post-run analysis of the stored optimisation traces.
+  - data/FounderCtrlFile.txt    AlphaSimR founder-genome control (clonal; 7 chr; 100 QTL,
+                                200 SNP per chr; genVar=40; GxY/GxL/GxYxL var; additive).
+  - data/SchemeCtrlFile.txt     VDP + PIC scheme control (nStages=3; nEntries 100/40/16;
+                                nReps 1/1/2; nLocs 1/2/3; errVars 400/120/70; PIC
+                                nBreedingProg=100; nPopImpCycPerYear=2; 6 burn-in cycles).
+  - data/CostsCtrlFile.txt      Cost model (plotCosts 5/20/30; perLocationCost 1000;
+                                crossingCost 0.2; candidateDevelCost 2; qcGenoCost 1.5;
+                                wholeGenomeCost 10).
+  - data/OptimizationCtrlFile.txt  Optimiser control (budget-fraction min/max bounds;
+                                grid step; batchSize; maxNumBatches; tolerance; core count).
+
+--------------------------------------------------------------------------------------
+2. SIMULATION BACKBONE (helper package that wraps AlphaSimR) — link only, not mirrored
+--------------------------------------------------------------------------------------
+Package    : AlphaSimHlpR ("Functions added to AlphaSimR to simplify simulating breeding
+             schemes"), author jeanlucj
+Repository : https://github.com/jeanlucj/AlphaSimHlpR
+Role       : provides initializeProgram(), makeVarietyCandidates(), runVDPtrial(),
+             selectParentsBurnIn(), makeCrossesBurnIn(), runWithBudget(),
+             adjustEntriesToBudget(), and the two-part clonal-program logic that
+             BreedSimCostSetup.R / SourceToRunWithBudget.R call. Built on AlphaSimR.
+Manual     : https://wolfemd.github.io/AlphaSimHlpR/
+
+Core simulator: AlphaSimR (Gaynor, Gorjanc & Hickey 2021, G3 11:jkaa017,
+             doi:10.1093/g3journal/jkaa017), CRAN: https://CRAN.R-project.org/package=AlphaSimR
+
+Bayesian-optimization library: BoTorch (Python; Balandat et al. 2020), https://botorch.org
+             GPyTorch for the Gaussian-process surrogate.
+
+--------------------------------------------------------------------------------------
+3. WHY AlphaSimHlpR / AlphaSimR / BoTorch ARE NOT MIRRORED TO DISK
+--------------------------------------------------------------------------------------
+They are large, actively-maintained, general-purpose libraries (CRAN / PyPI / GitHub),
+not paper-specific artefacts. Only the paper-specific optimisation scripts (BayesOpt_BSC)
+are archived here. Install AlphaSimR from CRAN, AlphaSimHlpR from GitHub
+(devtools::install_github("jeanlucj/AlphaSimHlpR")), and BoTorch from PyPI (pip install
+botorch) to reproduce.
+
+--------------------------------------------------------------------------------------
+4. FULL-TEXT PDF STATUS
+--------------------------------------------------------------------------------------
+The version of record (Crop Science, Wiley) is confirmed Open Access (CC BY) by Unpaywall
+(publisher publishedVersion). However, every automated download route was bot-walled
+(HTTP 403) at fetch time: Wiley pdfdirect/epdf/full, CABI agriRxiv PDF/epdf endpoints, and
+figshare search. The article is NOT in PubMed Central / Europe PMC full text. The paper PDF
+is therefore PENDING MANUAL ARCHIVE (download from
+https://acsess.onlinelibrary.wiley.com/doi/10.1002/csc2.21124 or the agriRxiv preprint at
+https://doi.org/10.31220/agriRxiv.2023.00188 and place as source/paper.pdf).
+
+This does NOT limit the case: the model-input and literature-reference packages are built
+from (a) the verbatim Technical Abstract and Interpretive Summary in the USDA-ARS record
+(publication #429089), (b) the published abstract, and (c) the author's own optimisation
+code (BayesOpt_BSC, archived above), which fixes the exact scheme, cost model, decision
+variables, objective, and optimiser configuration.

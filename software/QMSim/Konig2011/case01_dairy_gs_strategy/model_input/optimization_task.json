@@ -1,0 +1,67 @@
+{
+  "case_id": "QMSim_Konig2011_dairy_gs_strategy",
+  "objective": "Choose genomic-selection accuracy and candidate-flow settings that optimize long-term response.",
+  "decision_variable": "genomic accuracy, reproductive rate of bull dams, and number of selection candidates",
+  "candidate_options": [
+    {
+      "name": "conventional_progeny_testing",
+      "description": "retain progeny-test-led sire selection"
+    },
+    {
+      "name": "genomic_preselection",
+      "description": "genomically preselect candidates before progeny testing"
+    },
+    {
+      "name": "early_genomic_sire_use",
+      "description": "select and use young sires from genomic information"
+    }
+  ],
+  "selection_strategies": [
+    "conventional_progeny_testing: retain progeny-test-led sire selection",
+    "genomic_preselection: genomically preselect candidates before progeny testing",
+    "early_genomic_sire_use: select and use young sires from genomic information"
+  ],
+  "primary_metric": "genetic gain across simulated generations",
+  "secondary_metrics": [
+    "inbreeding",
+    "generation interval",
+    "selection accuracy"
+  ],
+  "trait": "dairy quantitative breeding objective",
+  "species": "dairy cattle",
+  "breeding_program_type": "dairy nucleus with genomic preselection and variable reproductive intensity",
+  "simulation_engine": "QMSim",
+  "simulation_horizon": "multi-generation dairy breeding horizon",
+  "replication": "50 stochastic replicates",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "conventional_progeny_testing",
+      "genomic_preselection",
+      "early_genomic_sire_use"
+    ],
+    "auxiliary_axes": [
+      "genomic accuracy",
+      "bull-dam reproductive rate",
+      "candidate number"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "dairy population history generated in QMSim",
+      "matched trait architecture"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "genetic gain across simulated generations for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

@@ -1,0 +1,35 @@
+Breeding-program decision: relative selection allocation in a fixed-budget winter-wheat program
+Species or population: winter bread wheat (Triticum aestivum L.)
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+For the GPSopt.n2 program, which relative allocation of selection intensity between steps 3 and 4—lambda 0.25, 0.5 or 0.75—maximizes marginal terminal genetic gain?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: relative_selection_allocation_lambda
+- Decision type: categorical
+- Unit: proportion
+- Candidate levels:
+  - lambda_0p25: Set lambda to 0.25, retaining more candidates at step 3 and selecting more strongly at step 4.
+  - lambda_0p5: Set lambda to 0.5.
+  - lambda_0p75: Set lambda to 0.75, selecting more strongly at step 3.
+- Direction: maximize
+- Primary endpoint: terminal_genetic_gain; balanced strategy-by-lambda marginal mean; 200 best lines selected at the final step of cycle 3; end of cycle 3, year 15
+- Endpoint unit: true-breeding-value units above the reference mean
+- Simulation horizon: Three five-year breeding cycles (15 years).
+
+Common candidate-invariant conditions:
+- Use the GPSopt.n2 strategy with RR-BLUP selection and usefulness-criterion optimized mating.
+- Hold cross count fixed and expand progeny per cross under the declared cost model.
+- Fix genotyping cost at EUR37.
+- Retain balanced annual-budget, heritability and 20 QTL-sampling blocks.
+- Keep all other stage and stochastic conditions matched across lambda values.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

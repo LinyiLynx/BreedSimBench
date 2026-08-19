@@ -1,0 +1,58 @@
+Breeding-program decision: recurrent-cycle count by mating strategy and cost
+Species or population: bread wheat
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+For each declared selection-strategy and cost-regime scenario, how many recurrent population-improvement cycles per year maximize the year-20 genetic mean of doubled-haploid lines?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: cycle_frequency_configuration
+- Decision type: finite_structured_bundle
+- Unit: declared cycles/year configuration
+- Candidate levels:
+  - 1: One recurrent cycle per year with the scenario's declared resource row and OCS penalty policy when applicable.
+  - 2: Two recurrent cycles per year with the scenario's declared resource row and OCS penalty policy when applicable.
+  - 3: Three recurrent cycles per year with the scenario's declared resource row and OCS penalty policy when applicable.
+  - 4: Four recurrent cycles per year with the scenario's declared resource row and OCS penalty policy when applicable.
+  - 5: Five recurrent cycles per year with the scenario's declared resource row and OCS penalty policy when applicable.
+  - 6: Six recurrent cycles per year with the scenario's declared resource row and OCS penalty policy when applicable.
+- Evaluation scenarios (score each independently):
+  - ts_constrained: TwoPartTS under constrained annual genotyping cost
+    - Use truncation selection with the minimum feasible number of parents from Table 1.
+    - Scale crosses and candidates per cycle according to Table 1 to keep annual genotyping near 640 candidates.
+  - tsplus_constrained: TwoPartTS+ under constrained annual genotyping cost
+    - Use truncation selection with the maximum feasible number of parents from Table 1.
+    - Scale crosses and candidates per cycle according to Table 1 to keep annual genotyping near 640 candidates.
+  - ocs_constrained: TwoPartOCS under constrained annual genotyping cost
+    - Use joint optimal cross selection and apply the OCS penalty policy declared by each cycle-frequency configuration.
+    - Scale crosses and candidates per cycle according to Table 1 to keep annual genotyping near 640 candidates.
+  - ts_unconstrained: TwoPartTS under unconstrained genotyping cost
+    - Use truncation selection of 32 parents.
+    - Use 64 crosses and 640 candidates in every cycle, allowing annual investment to increase with cycle count.
+  - tsplus_unconstrained: TwoPartTS+ under unconstrained genotyping cost
+    - Use truncation selection of 128 parents.
+    - Use 64 crosses and 640 candidates in every cycle.
+  - ocs_unconstrained: TwoPartOCS under unconstrained genotyping cost
+    - Use joint optimal cross selection and apply the OCS penalty policy declared by each cycle-frequency configuration.
+    - Use 64 crosses and 640 candidates in every cycle.
+- Direction: maximize
+- Primary endpoint: year20_dh_genetic_mean; mean across replicates; doubled-haploid lines in product development; year 20 of the future breeding phase
+- Endpoint unit: initial genic standard deviations
+- Simulation horizon: Twenty-year burn-in followed by 20 years of two-part breeding-program evaluation.
+
+Common candidate-invariant conditions:
+- Use the common Figure 1 two-part population-improvement and product-development topology.
+- Keep founder state, additive trait architecture and the complete burn-in history identical.
+- Initialize genomic prediction with 3,120 lines from the last three burn-in years and add 1,000 trial lines annually.
+- For OCS, retain the 1-4 crosses-per-parent contribution bounds and male-by-female pool crossing constraint.
+- Use ten independent stochastic replicates per candidate and evaluation scenario.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

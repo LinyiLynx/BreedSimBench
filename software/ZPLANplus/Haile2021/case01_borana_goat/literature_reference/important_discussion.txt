@@ -1,0 +1,20 @@
+REVIEWER-ONLY CURATION NOTE — ZPLANplus_Haile2021_borana_goat
+
+This package is design-complete but result-unextracted.
+
+What is supported:
+- A real publication or primary proceedings record exists.
+- The named engine (ZPLAN+) is used for a breeding-program simulation or a
+  documented application example.
+- The case exposes at least two meaningful candidate decisions.
+- The objective, population, program topology, metrics, horizon semantics, and major scenario
+  axes have been curated.
+
+What is not claimed:
+- No numeric result has been copied into this package.
+- No candidate ranking or author recommendation has been inferred.
+- No local PDF or figure is represented as if it were present.
+- A backend-neutral reimplementation is not automatically a reproduction of the publication.
+
+Before using this case as an answer-key benchmark, a reviewer must extract the publication
+outcomes with page/table/figure-level provenance and have a second curator verify them.

@@ -1,0 +1,107 @@
+IMPORTANT DISCUSSION — verbatim excerpts (reviewer-only)
+Paper: Pook, Hassanpour, Niehoff, Calus. Strategies to improve on selection based on
+estimated breeding values. Genet Sel Evol (2026) 58:13. DOI 10.1186/s12711-026-01034-z.
+
+Excerpts are quoted verbatim from the PDF (Discussion pp. 14-15, Conclusions p. 16),
+with standard readability normalization only: soft hyphens removed and words split by a
+hyphen-linebreak rejoined; en-dashes in ranges preserved. Each excerpt is followed by a
+short 中文 note. These sentences contain the author's interpretation and are WITHHELD
+from the model-input package.
+
+------------------------------------------------------------------------------
+[1] (Discussion, p.14 — framing)
+"Our results indicate major differences in outcomes of a breeding program depending on
+the selection strategy used. These findings highlight the need for careful assessment of
+different approaches to ensure efficient breeding program design, particularly for
+breeding companies that must balance short-term genetic gain and commercial performance
+while maintaining a sustainable and genetically diverse breeding population."
+中文注: 选择策略的不同会显著改变育种结果；企业必须在短期遗传进展/商业表现与长期可持续、
+遗传多样性之间权衡。这是全文的核心动机。
+
+------------------------------------------------------------------------------
+[2] (Discussion, p.14 — allele-frequency weighting)
+"In contrast, more moderate upweighting of beneficial rare alleles (p^-1/3) also yielded
+higher long-term genetic gain than strict selection based on EBVs, while avoiding
+short-term losses in genetic gain, making it more feasible for implementation in a
+commercial breeding program."
+中文注: 温和地上调有利稀有等位基因（p^-1/3）在不牺牲短期进展的前提下提高了长期遗传进展，
+比理论最优 p^-1 更适合商业化落地。
+
+------------------------------------------------------------------------------
+[3] (Discussion, p.14 — allele weighting is modest)
+"Overall, weighting SNP effects based on allele frequencies had a comparatively modest
+impact compared to other approaches evaluated."
+中文注: 与其他策略相比，按等位基因频率加权 SNP 效应的单独作用相对有限。
+
+------------------------------------------------------------------------------
+[4] (Discussion, p.14 — kinship-in-index ~ OCS)
+"Including the average kinship of selection candidates to top individuals in the
+population based on EBVs as an additional trait in the selection index performed similar
+to OCS. ... From a practical perspective, this approach offers clear advantages over OCS,
+as it relies on a simple numeric score for each selection candidate, is computationally
+less demanding, and is easier to implement in routine breeding decisions."
+中文注: 把"个体对顶尖群体的平均亲缘系数"作为选择指数中的一个性状，效果与 OCS 相当，但更简单、
+计算量更小、更易于日常育种落地——是重要的实用结论。
+
+------------------------------------------------------------------------------
+[5] (Discussion, p.14 — no MSV benefit here, with reasons)
+"In contrast to the previous studies, we did not observe benefits from accounting for
+predicted progeny variance based on MSV in selection, which may be because the breeding
+program design considered here was not suitable for the application of such strategies.
+First, selection proportions in our breeding scheme were relatively high (8% for males
+and 20% for females) ... Third, the prediction accuracy for MSV was low in our study
+(0.17)."
+中文注: 与既往研究不同，本设计下利用孟德尔抽样方差(MSV)未见收益；原因是选择比例偏高
+(公 8%/母 20%)、未用同型交配、且 MSV 预测准确性低(0.17)。属于"条件依赖"的负结果。
+
+------------------------------------------------------------------------------
+[6] (Discussion, p.14 — avoiding related matings)
+"The results here highlight very limited downsides of avoiding matings between
+individuals that have high pairwise kinships and, therefore, high expected inbreeding
+levels of their offspring."
+中文注: 避免高亲缘（高预期后代近交）个体间交配几乎没有负面代价，是一个"低风险"的多样性管理手段。
+
+------------------------------------------------------------------------------
+[7] (Discussion, pp.14-15 — the gain/inbreeding-ratio critique)
+"Notably, an increase in short-term genetic gain of 1% by changing selection proportions
+led to an increase in inbreeding rates by 4 to 5%. Therefore, a ratio between genetic
+gain and inbreeding ... should not be used as the sole metric to assess long-term
+efficiency of a breeding program, as it will inherently favour strategies with lower
+genetic gain and inbreeding over a fixed time horizon. Instead, scenarios can be made
+more comparable by adjusting selection proportions to achieve similar inbreeding rates."
+中文注: 通过改变选择比例，短期遗传进展每提高 1%，近交率上升 4-5%。因此单纯的"遗传进展/近交"
+比值不应作为长期效率的唯一指标（它天然偏向低进展低近交的策略）；应把不同策略调到相近近交率下再比较。
+
+------------------------------------------------------------------------------
+[8] (Discussion, p.15 — joint optimization is the key message)
+"The breeding program designs suggested by the joint optimization pipeline based on an
+evolutionary algorithm demonstrate that maximizing the efficiency of selection decisions
+in breeding program design requires combining multiple approaches for managing genetic
+diversity, rather than relying on a single strategy."
+中文注: 基于进化算法的联合优化表明：要最大化选择决策的效率，必须"组合"多种多样性管理策略，
+而不是依赖单一策略。这是全文最重要的结论。
+
+------------------------------------------------------------------------------
+[9] (Discussion, p.15 — combined optimum keeps inbreeding low despite low selection proportion)
+"Notably, despite the substantially lower selection proportions recommended by the joint
+optimization pipeline, the resulting inbreeding levels were lower than in the baseline
+scenario with selection based on EBVs."
+中文注: 尽管联合优化推荐了更低的选择比例，最终近交水平仍低于按 EBV 选择的基线——组合策略在两个
+维度上都优于纯 EBV 截断选择。
+
+------------------------------------------------------------------------------
+[10] (Discussion, p.15 — combined beats any single strategy)
+"Despite these limitations, the breeding program designs proposed by the evolutionary
+algorithm substantially outperformed all selection strategies based on a single selection
+strategy, underscoring the utility of the evolutionary algorithm as a powerful tool for
+improving breeding program design."
+中文注: 尽管存在局限，进化算法给出的育种方案显著优于任何单一策略，凸显其作为育种方案优化工具的价值。
+
+------------------------------------------------------------------------------
+[11] (Discussion, p.15 — cost / target-function caveats)
+"in the evolutionary algorithm, 100 iterations with a total of 30,700 simulations were
+performed, which for larger breeding schemes can require substantial computational costs
+and requires highly efficient simulation software ... optimization requires specification
+of an explicit target function."
+中文注: 进化算法成本高(100 次迭代、30,700 次模拟)，对更大规模方案计算负担重，且必须显式给定目标函数；
+为多样性/近交率设定权重比给性状设经济权重更困难。

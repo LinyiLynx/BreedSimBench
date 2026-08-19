@@ -1,0 +1,67 @@
+{
+  "case_id": "QMSim_Aguilar2020_genotyped_bulls",
+  "objective": "Choose how many phenotyped progeny to allocate per genotyped bull for QTL detection and genomic evaluation.",
+  "decision_variable": "number of phenotyped progeny per genotyped bull",
+  "candidate_options": [
+    {
+      "name": "low_progeny_count",
+      "description": "spread phenotyping across bulls with few progeny per bull"
+    },
+    {
+      "name": "moderate_progeny_count",
+      "description": "use an intermediate number of progeny per bull"
+    },
+    {
+      "name": "high_progeny_count",
+      "description": "concentrate phenotyping on more progeny per genotyped bull"
+    }
+  ],
+  "selection_strategies": [
+    "low_progeny_count: spread phenotyping across bulls with few progeny per bull",
+    "moderate_progeny_count: use an intermediate number of progeny per bull",
+    "high_progeny_count: concentrate phenotyping on more progeny per genotyped bull"
+  ],
+  "primary_metric": "genomic evaluation accuracy",
+  "secondary_metrics": [
+    "QTL detection power",
+    "bias",
+    "phenotype count"
+  ],
+  "trait": "quantitative cattle trait controlled by simulated QTL",
+  "species": "cattle",
+  "breeding_program_type": "genomic evaluation supported by genotyped bulls and progeny phenotypes",
+  "simulation_engine": "QMSim",
+  "simulation_horizon": "historical population plus evaluation generations",
+  "replication": "stochastic replicates reported in the article",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "low_progeny_count",
+      "moderate_progeny_count",
+      "high_progeny_count"
+    ],
+    "auxiliary_axes": [
+      "progeny count per bull",
+      "number of genotyped bulls",
+      "QTL architecture"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "common total demographic history",
+      "same genomic evaluation method within matched scenarios"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "genomic evaluation accuracy for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

@@ -1,0 +1,87 @@
+CONTEXT — Maize rapid-cycle pre-breeding program, MoBPS simulation (methods only)
+
+SIMULATION ENGINE
+The breeding program is simulated with MoBPS (Modular Breeding Program Simulator; Pook et al.
+2020), an R package for stochastic simulation of animal/plant breeding programs, driven here from
+the MoBPS interactive web environment (Pook et al. 2021a). Optimum-contribution mating allocation
+(one of the design levers) is performed with the software AlphaMate (Gorjanc & Hickey 2018).
+Each candidate program design is evaluated by simulating it forward for 30 breeding cycles and
+reading out genetic gain, genetic diversity, and prediction accuracy. Because the simulator is
+stochastic, every design is simulated many times and results are averaged.
+
+FOUNDER MATERIAL AND TRAIT MODEL
+- Founders: a pool of 409 founder doubled-haploid (DH) lines of a European maize landrace
+  (genotype data from Mayer et al. 2020).
+- Traits: 3 plant-height (PH) traits measured at different growth stages (V4, V6, final PH), taken
+  from the MAZE pre-breeding project (Hölker et al. 2019). Each PH trait is simulated in TWO
+  variants: performance as an inbred line per se ("DH trait") and performance as a test cross
+  ("cross trait"). Heritabilities, genetic correlations (among traits and between DH/cross
+  variants), and (small) environmental correlations are taken from Hölker et al. (2019).
+- Genetic architecture: each trait is polygenic with 500 purely additive QTL, 500 purely dominant
+  QTL, 100 qualitative-epistatic QTL, and 100 quantitative-epistatic QTL (MoBPS parameters
+  n.additive / n.dominant / n.qualitative / n.quantitative). Because of the genetic correlations,
+  the QTL of each trait also affect the others.
+- Selection index: lines are selected on a selection index with equal weight on the 3 traits
+  (increase the first two PH traits, decrease final PH). Results concern the overall selection
+  index. (Note: a real program may weight final PH differently; here direct index selection is used
+  to keep the index design stable over the long horizon.)
+
+BASELINE BREEDING SCHEME (one rapid cycle; see Fig. 1 = image_01.png)
+- Start from 409 founder DH lines; select 10 DH lines (baseline) as the initial source of diversity.
+- Cross the selected lines (half-diallel), producing C1F1, then self to generate a pool of
+  ~1,035 C1F2 lines per cycle.
+- Perform genomic breeding-value estimation and select the top ~30 C1F2 lines (baseline).
+- From the top selected lines, form 15 crossing pairs to generate the next cycle's F2 pool
+  (again ~1,035 lines); at most 10 C1F2 individuals from the same origin are kept to limit diversity
+  loss. To mimic a finished product, DH lines are produced from the top 3 F2 lines.
+- The training population for breeding-value estimation includes the most recent generations of
+  phenotyped material (see training-data-update lever below).
+- Horizon: 30 breeding cycles (much longer than the handful of cycles used in practice, to study
+  SUSTAINED long-term improvement).
+
+DECISION LEVERS AND THEIR RANGES (the design space to optimize)
+1. TRAINING-DATA UPDATE (which material is additionally phenotyped to keep the training set current):
+   (a) NONE — phenotype only the original founder DH lines (baseline; training set does not track new
+       material);
+   (b) PHENOTYPE CROSSES — additionally phenotype the F2 lines' cross performance; because of a seed-
+       propagation step, phenotypes for selected F2 lines become available with a lag of ~2 cycles;
+   (c) PHENOTYPE DH LINES — additionally produce DH lines from the F2s and phenotype their per-se
+       performance; due to induction/selfing/multiplication/phenotyping and technical failure,
+       phenotypes are available for only ~200 of the ~1,035 F2 lines and with a lag of ~4 cycles.
+       (Training population = last 4 generations of DHs.)
+2. EXTERNAL GERMPLASM (introduce material from outside the breeding pool each cycle to add diversity):
+   the share of matings that use lower-performing external material is varied over
+   {10%, 20% (baseline), 30%, 50%, 70%, 100%}. When used, 200 DH lines from the newly introduced
+   material are generated and phenotyped; the training population is kept at constant size by
+   retaining the last 2 cycles of phenotyped DH lines.
+3. MATING ALLOCATION via AlphaMate (optimum-contribution selection): identify the 15 required mating
+   pairs with each F2 line used at most once (LimitContributionsMax = 1). The AlphaMate "angle"
+   (TargetDegrees) balances gain vs inbreeding and is varied over {10, 20, 30, 40, 50, 60, 70}; a LOW
+   angle weights genetic gain, a HIGH angle weights diversity preservation.
+4. SELECTION INTENSITY (number of selected lines at two stages):
+   (a) number of founder DH lines used to start the population: varied {5 ... 50} (baseline: 10);
+   (b) number of F2 lines selected per cycle from the pool of ~1,035: varied {10 ... 200}
+       (baseline: 30).
+
+EVALUATION METRICS (how designs are scored)
+- Genetic gain for the DH trait: genetic-value improvement of the selected material vs the initial
+  DH population (units: genetic standard deviations, gSD), over the 30 cycles.
+- Genetic gain for the cross trait: F2 lines compared to crosses generated from the initial
+  unselected DH lines (gSD).
+- Genetic diversity: variance of the true underlying genomic values within a cohort; also the share
+  of heterozygous variants and the share of fixed markers in the F2s.
+- Prediction accuracy: correlation between true genomic values and estimated breeding values.
+All reported outcomes are averages of 250 simulations per scenario.
+
+SOFTWARE VERSIONS / REPRODUCIBILITY
+MoBPS R package v1.9.06 (https://github.com/tpook92/MoBPS); AlphaMate v0.2.0
+(https://github.com/AlphaGenes/alphamate). Founder genotype data publicly available (Mayer et al.
+2020; processed per Pook 2019). The exact breeding program is provided as a MoBPSweb project in the
+paper's Supplementary material.
+
+NOTE ON SCOPE
+This context defines the simulator, the breeding scheme, the trait/genetic model, the four decision
+levers and their ranges, and the evaluation metrics ONLY. The realized genetic-gain, diversity, and
+prediction-accuracy values for each scenario, the optimal AlphaMate angle and optimal numbers of
+selected lines, and any figures showing outcome curves are deliberately NOT included here; producing
+the recommended coordinated strategy and its justification is the task.

@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Sadoun2021
+
+Publication: Integrating genomic selection and mating optimisation in a winter wheat breeding scheme under a fixed budget
+Engine: AlphaSimR-family custom R pipeline
+Species or population: winter bread wheat (Triticum aestivum L.)
+
+Program and simulation details:
+- Lambda divides a fixed global selection rate between step 3 and the final step 4.
+- Lower lambda relaxes selection at step 3 and preserves more candidates for step 4.
+- Table 2 reports the strategy-by-lambda marginal means used for this comparison.
+
+Atomicity boundary:
+- The only candidate-varying field is `relative_selection_allocation_lambda`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining selection steps 3 and 4 and the lambda-dependent selection-rate allocation.

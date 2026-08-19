@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "SLiM_Somo2020_cassava_selfing",
+  "engine_group": "SLiM",
+  "simulation_engine": "SLiM",
+  "doi": "10.1101/2020.04.04.025841",
+  "source_url": "",
+  "candidate_count": 3,
+  "decision_variable": "Breeding-scheme choice: whether to insert a selfing generation into a genomic-selection cassava program, and if so which selfing variant to use.",
+  "model_input_answer_withheld": true
+}

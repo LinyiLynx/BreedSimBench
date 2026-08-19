@@ -1,0 +1,60 @@
+{
+  "case_id": "genomicSimulation_Villiers2022_wheat_selection",
+  "objective": "Choose between across-population and within-family selection while tracking gain and diversity.",
+  "decision_variable": "selection scope at the early and later selfing stages",
+  "candidate_options": [
+    {
+      "name": "across_all_lines",
+      "description": "select the top fraction across the complete generation"
+    },
+    {
+      "name": "within_family",
+      "description": "apply the same selection fraction independently within each family"
+    }
+  ],
+  "selection_strategies": [
+    "across_all_lines: select the top fraction across the complete generation",
+    "within_family: apply the same selection fraction independently within each family"
+  ],
+  "primary_metric": "mean genetic breeding value over cycles",
+  "secondary_metrics": [
+    "genetic-value variance",
+    "family representation",
+    "response trajectory"
+  ],
+  "trait": "yield score from marker effects estimated for real wheat founders",
+  "species": "wheat",
+  "breeding_program_type": "nonoverlapping self-pollinated breeding cycles using real founder genotypes",
+  "simulation_engine": "genomicSimulation",
+  "simulation_horizon": "repeated nonoverlapping breeding cycles",
+  "replication": "10 stochastic replicates per condition",
+  "scenario_count": 2,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "across_all_lines",
+      "within_family"
+    ],
+    "auxiliary_axes": [
+      "selection scope"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "50 real founder lines",
+      "20% selection after first two selfing steps at 10% heritability",
+      "50% later selection at 40% heritability"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "mean genetic breeding value over cycles for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

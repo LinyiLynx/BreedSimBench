@@ -1,0 +1,18 @@
+Breeding-program context
+
+Engine: AlphaSimR
+Species or population: generic diploid outcrossing crop
+
+Program and simulation details:
+- The source compares index selection against independent culling over 20 recurrent cycles under an unfavourable trait correlation.
+- Selection accuracy and relative economic weight are separate conditioning axes in the source; this case pins them to one reported setting.
+- How the culling levels are set is a sibling atomic case and is fixed here at the optimized rule.
+- Reviewer-side statistical adjudication is withheld from model input.
+
+Atomicity boundary:
+- The only candidate-varying field is `selection_method`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other decision variables belong to separate atomic tasks.
+
+Image interpretation:
+- `figS1.jpg`: Supplementary S1 selection-scheme schematic showing the parent block, the F1 population, and both the single-stage index route and the two-stage culling route.

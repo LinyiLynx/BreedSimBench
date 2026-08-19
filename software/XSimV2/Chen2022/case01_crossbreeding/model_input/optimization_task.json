@@ -1,0 +1,67 @@
+{
+  "case_id": "XSimV2_Chen2022_crossbreeding",
+  "objective": "Choose a reproductive-technology configuration for producing selected offspring from elite females.",
+  "decision_variable": "number of transferable embryos and use of embryo transfer",
+  "candidate_options": [
+    {
+      "name": "natural_reproduction",
+      "description": "produce offspring through the baseline mating and litter process"
+    },
+    {
+      "name": "limited_embryo_transfer",
+      "description": "generate a limited number of embryos from selected donor females"
+    },
+    {
+      "name": "intensive_embryo_transfer",
+      "description": "increase embryo production and recipient use for elite donors"
+    }
+  ],
+  "selection_strategies": [
+    "natural_reproduction: produce offspring through the baseline mating and litter process",
+    "limited_embryo_transfer: generate a limited number of embryos from selected donor females",
+    "intensive_embryo_transfer: increase embryo production and recipient use for elite donors"
+  ],
+  "primary_metric": "selection-index merit of the next cohort",
+  "secondary_metrics": [
+    "offspring number per elite female",
+    "genetic variance",
+    "inbreeding"
+  ],
+  "trait": "two-trait selection index with positive and negative trait weights",
+  "species": "animal breeding model",
+  "breeding_program_type": "cohort breeding with multi-trait selection and optional embryo transfer",
+  "simulation_engine": "XSim version 2",
+  "simulation_horizon": "cohort generations in the XSimV2 species-specific example",
+  "replication": "demonstration simulation; stochastic seed count not standardized in V2",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "natural_reproduction",
+      "limited_embryo_transfer",
+      "intensive_embryo_transfer"
+    ],
+    "auxiliary_axes": [
+      "reproductive technology",
+      "embryos per donor",
+      "number of selected females"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "same founder cohort and selection-index weights",
+      "XSimV2 mate-select cohort workflow"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "selection-index merit of the next cohort for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

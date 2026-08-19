@@ -1,0 +1,82 @@
+IMPORTANT DISCUSSION / CONCLUSION EXCERPTS — QMSim_Su2022_goat_gs
+(Reviewer-only, Part B. Verbatim quotations from the source article, each followed by a
+short 中文 note. English-language source, so excerpts are in English. Quotes verified
+verbatim against source/paper.pdf; the PDF's "fi"/"ffi" ligatures are preserved.)
+
+Source: Yan X, et al. "Accuracy of Genomic Selection for Important Economic Traits of
+Cashmere and Meat Goats Assessed by Simulation Study." Front Vet Sci 2022; 9: 770539.
+DOI 10.3389/fvets.2022.770539. CC BY.
+
+================================================================================
+[1] Marker density — best panel (Conclusions, p.11-12)
+--------------------------------------------------------------------------------
+"The medium marker density panels were designed for genotyping, which can eﬀectively
+ensure the accuracy of genomic selection of goats."
+
+中文注: 结论——中等标记密度面板（45K）即可有效保证山羊基因组选择的准确性；不必用最高密度芯片。
+
+================================================================================
+[2] Marker density — 60K worse than 45K for LBW (Results, "Effect of Marker Density")
+--------------------------------------------------------------------------------
+"the accuracy of GEBV at 60 K for LBW is signiﬁcantly lower than the accuracy of GEBV at
+45 K"
+
+中文注: 对低遗传力性状（活体重 LBW），60K 的 GEBV 准确性显著低于 45K——密度并非越高越好，
+存在非单调现象。
+
+================================================================================
+[3] Marker density — best-panel accuracies under BayesB (Results)
+--------------------------------------------------------------------------------
+"the correlation coeﬃcients between the predicted and realized phenotypes for the
+validation population with medium and low heritability traits reached 66.7 and 52.7%
+under the BayesB method, respectively."
+
+中文注: 在最优密度下，中/低遗传力性状（FD/LBW）在 BayesB 下的预测准确性分别达到 66.7% 和 52.7%。
+
+================================================================================
+[4] Reference population size — optimum (Conclusions, p.11-12)
+--------------------------------------------------------------------------------
+"When the reference population size was up to 1,500, genomic selection of cashmere and
+meat goats was performed."
+
+中文注: 结论——参考群体规模达到 1,500 时即可进行有效的基因组选择（再增大收益递减）。
+
+================================================================================
+[5] Reference population size — magnitude of effect (Discussion, p.9)
+--------------------------------------------------------------------------------
+"when the reference population increased from 500 to 3,000, the accuracy of GEBV in the
+medium and low heritability traits increased by 15 and 20%, respectively."
+
+中文注: 参考群体从 500 增到 3,000 时，中/低遗传力性状的 GEBV 准确性分别提高约 15% 和 20%。
+
+================================================================================
+[6] Number of QTLs — best for each trait (Conclusions, p.11-12)
+--------------------------------------------------------------------------------
+"The accuracy of GEBV for FD and LBW was better when the number of QTLs was 50 and 100,
+respectively, indicating that both traits were controlled by minor genes."
+
+中文注: 结论——FD 与 LBW 分别在假定 QTL 数为 50 和 100 时准确性最好，说明两性状均由微效基因控制。
+
+================================================================================
+[7] Buck (sex) ratio — plateau (Conclusions, p.11-12)
+--------------------------------------------------------------------------------
+"Meanwhile, the accuracy of GEBV was discovered to be good when the buck population size
+in the reference population was up to 200."
+
+中文注: 结论——参考群体中公羊（buck）数量达到约 200 后，GEBV 准确性即已良好，再增加公羊无显著提升。
+
+================================================================================
+[8] Buck (sex) ratio — single highest accuracies (Results, p.7)
+--------------------------------------------------------------------------------
+"The accuracy values of GEBV in FD and LBW are 70.91 and 58.21%, respectively."
+
+中文注: 公羊比例因素下，FD 与 LBW 的最高 GEBV 准确性分别为 70.91%（400M+1100F）和
+58.21%（100M+1400F）。
+
+================================================================================
+[9] Prediction model — ssGBLUP best (Discussion, p.11)
+--------------------------------------------------------------------------------
+"the accuracy of GEBV in ssGBLUP for FD and LBW was higher than that with other methods
+in our study..."
+
+中文注: 讨论——ssGBLUP 对 FD 和 LBW 的 GEBV 准确性均高于其他方法（且计算效率较好），为推荐模型。

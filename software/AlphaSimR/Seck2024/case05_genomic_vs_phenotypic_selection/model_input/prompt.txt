@@ -1,0 +1,45 @@
+Breeding-program decision: genomic versus phenotypic recurrent selection in rice
+Species or population: rice (Oryza sativa L.)
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+With a five-year parent-recycling interval fixed, does genomic selection or the phenotypic baseline maximize gain per year over the first 15 years at each GEI variance level?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: selection_information_system
+- Decision type: categorical
+- Unit: selection system
+- Candidate levels:
+  - phenotypic_baseline: Five-year scheme without genomic selection.
+  - genomic_5_year: Five-year scheme with RR-BLUP genomic selection.
+- Evaluation scenarios (score each independently):
+  - gei_variance_0: No GEI variance
+    - GEI variance is 0.
+    - Parent recycling interval is five years.
+  - gei_variance_4: Intermediate GEI variance
+    - GEI variance is 4.
+    - Parent recycling interval is five years.
+  - gei_variance_8: High GEI variance
+    - GEI variance is 8.
+    - Parent recycling interval is five years.
+- Direction: maximize
+- Primary endpoint: genetic_gain_per_year; mean slope over the first 15 future breeding years; recycled rice breeding parents; medium-term years 1 through 15
+- Endpoint unit: genetic-value units per year
+- Simulation horizon: 30 future breeding years, with the primary comparison calculated over the first 15 years.
+
+Common candidate-invariant conditions:
+- Use the same five-year parent-recycling interval and stage topology.
+- Use the same post-burn-in population, genome, 3,000 QTL, phenotyping and random seeds.
+- Vary only whether selection uses the phenotypic baseline or RR-BLUP genomic information.
+- Evaluate GEI variances 0, 4 and 8 as separate preregistered scenarios.
+- Use 100 stochastic replicates per candidate-by-GEI scenario.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

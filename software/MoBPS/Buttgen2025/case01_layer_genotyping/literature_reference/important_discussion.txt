@@ -1,0 +1,79 @@
+IMPORTANT DISCUSSION EXCERPTS — MoBPS_Buttgen2025_layer_genotyping (REVIEWER ONLY)
+================================================================================
+Source: Büttgen L, Simianer H, Pook T. Analysis of different genotyping and selection
+strategies in laying hen breeding programs. Genet Sel Evol (2025) 57:18.
+DOI 10.1186/s12711-025-00948-4. PMC11974122. CC BY 4.0.
+
+These are VERBATIM English excerpts from the article's Abstract, Discussion, and
+Conclusions (Part B, reviewer-only). Text has been readability-normalized only:
+soft-hyphen artifacts removed and words split across line breaks rejoined; wording,
+numbers, and en-dashes are unchanged. Each excerpt is followed by a short 中文 note.
+Page locations refer to the 15-page article PDF.
+
+--------------------------------------------------------------------------------
+[1] Abstract — Results (p1)
+"selection based on pedigree-based estimated breeding values was inferior to
+phenotypic selection, as it resulted in a substantial increase in inbreeding rates."
+
+中文注：母鸡若用"系谱BLUP"估计育种值来选择，遗传进展虽略高，但会显著提高近交率，
+按可持续性（ΔG/ΔF）衡量反而不如仅按表型选择。这是本研究最反直觉的结论之一。
+
+--------------------------------------------------------------------------------
+[2] Discussion — Simulations (p11)
+"The ratio ∆G/∆F, which is a major determinant of the sustainability of a closed
+breeding program, was used to compare the different scenarios."
+
+中文注：作者明确以"遗传进展 / 近交增量"之比（ΔG/ΔF）作为封闭育种群可持续性的
+主要评价指标——不是单看遗传进展 ΔG。评分 AI4B 的答案时应以此比值为核心判据。
+
+--------------------------------------------------------------------------------
+[3] Discussion — Genotyping of females (p12)
+"Genotyping all female selection candidates was found to have the greatest effect
+on genetic gain."
+
+中文注：在所有杠杆中，"给全部候选母鸡都做基因分型"对遗传进展的提升最大
+（相对仅分型公畜 +23.2%），但需权衡 6300 只/代的额外分型成本。
+
+--------------------------------------------------------------------------------
+[4] Discussion — diminishing marginal returns of genotyping (p12)
+"genotyping just 10.9% of females additionally to all male selection candidates
+increased the accuracy of EBV from 0.65 to 0.72, while genotyping the remaining
+89.1% of females led to a relatively smaller additional increase in accuracy, to
+0.83, indicating reduced marginal benefits when some of the females are already
+genotyped."
+
+中文注：分型的边际收益递减：仅额外分型 10.9% 的母鸡（即被选中的那部分）就把公畜
+EBV 准确度从 0.65 提到 0.72；把剩余 89.1% 也分型只再提到 0.83。预算受限时应优先
+分型公畜候选 + 被选母鸡。
+
+--------------------------------------------------------------------------------
+[5] Discussion — shortening the generation interval (p12)
+"Overall, reducing the generation interval for both sexes was only favourable when
+females were also genotyped and housing and phenotyping capacities were increased.
+Otherwise, the breeding program with two time-shifted populations was favourable,
+both in terms of higher genetic gain and lower inbreeding per year."
+
+中文注：只有在"母鸡也做基因分型且饲养/表型测定容量增加"时，公母两性都缩短世代
+间隔才划算；否则应采用"两个时间错位亚群"方案（仅公畜缩短世代间隔），它在遗传进展
+更高的同时年近交率更低。
+
+--------------------------------------------------------------------------------
+[6] Conclusions — OCS (p14)
+"the use of OCS is highly recommended because it comes at virtually no cost."
+
+中文注：最优贡献选择（OCS）几乎不损失遗传进展就能降低近交率，作者"强烈推荐"使用。
+
+--------------------------------------------------------------------------------
+[7] Conclusions — OCS limitation (p14)
+"the reduction in inbreeding was not sufficient to fully compensate for the increase
+in inbreeding per year when halving generation intervals."
+
+中文注：OCS 虽有效，但当世代间隔减半带来的年近交率上升较大时，OCS 并不能完全抵消，
+仍需配合提高选择比例等其他措施。
+
+--------------------------------------------------------------------------------
+NOTE ON READABILITY NORMALIZATION
+The source PDF contains soft-hyphen artifacts that split words across line breaks
+(e.g. "add­itional", "geno­typing", "sce­nario"). For each excerpt these were removed
+and the split words rejoined; no wording or numeric value was altered. En-dashes in
+the delta symbols (∆G/∆F) and any numeric ranges are preserved verbatim.

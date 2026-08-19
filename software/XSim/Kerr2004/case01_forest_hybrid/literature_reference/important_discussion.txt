@@ -1,0 +1,41 @@
+重要讨论摘录 — XSim_Kerr2004_forest_hybrid
+(REVIEWER-ONLY. Source-language [English] paraphrase of key findings with 中文 notes.)
+
+IMPORTANT SOURCING CAVEAT (中文): 本案例源文献是 2004 年 NRC 出版社的非开放获取论文，磁盘上没有全文 PDF，
+只能依据摘要与公开的书目/描述信息构建。因此本文件不提供逐字引用的正文段落（无法核对全文原文）；下列为对
+摘要所述结论的转述(paraphrase)，非 verbatim 引用。定量数值、图表与精确遗传结构网格仅存在于付费全文中。
+
+Decision/results paper: Kerr, Dieters & Tier (2004), "Simulation of the comparative gains from four
+different hybrid tree breeding strategies", Can. J. For. Res. 34(1):209-220, DOI 10.1139/x03-180.
+Companion methods/software paper: DOI 10.1139/x03-181 (pp.195-208), describing the bespoke "XSIM" simulator.
+
+================================================================
+[1] Most cost-effective strategy (paraphrase of abstract)
+----------------------------------------------------------------
+The synthetic-species (SYN) strategy was the most cost-effective across the widest range of genetic
+structures, particularly when there was less dominance variance and when the pure-species-to-hybrid genetic
+correlations were positive in both species.
+    中文注释: 合成种(SYN)策略在最广的遗传结构范围内最具成本效益；尤其当显性方差较小、且两个纯种与杂种的
+    遗传相关均为正时优势最明显。
+
+[2] Fallback strategy (paraphrase of abstract)
+----------------------------------------------------------------
+Where the synthetic-species strategy was not the most cost-effective, reciprocal recurrent selection with
+forward selection (RRS-SF) was the best option; its forward-selection component roughly halves the
+generation interval and thereby raises gain per unit time relative to conventional RRS.
+    中文注释: 在 SYN 不是最具成本效益的遗传结构区域，带前向选择的相互轮回选择(RRS-SF)是最佳(备选)方案；
+    前向选择约将世代间隔缩短一半，从而相对传统 RRS 提高单位时间遗传增益。
+
+[3] Genetic-structure dependence (paraphrase)
+----------------------------------------------------------------
+The comparative ranking of the four strategies (RRS, RRS-SF, SYN, PSS) depended on the assumed genetic
+architecture — specifically the proportion of additive vs. dominance variance and the pure-species-to-hybrid
+correlations — so no single strategy dominated under all conditions.
+    中文注释: 四种策略的相对排序依赖于所设定的遗传结构(加性/显性方差比例、纯种-杂种相关)，没有任何单一策略
+    在所有条件下都最优；正确答案应是"随遗传结构而变的条件性策略选择 + 备选方案"。
+
+[4] Engine / naming caveat (中文注释, 供审核者)
+----------------------------------------------------------------
+本研究使用作者自建的森林树木育种模拟器，其配套方法学论文(x03-181)称之为 "XSIM"。注意：这与 2015 年 Cheng
+等人提出的动物育种模拟器 "XSim" 完全不同，仅名称巧合。队列(queue)最初登记的 DOI 是 x03-181(方法/软件论文)，
+本案例已改指向 x03-180(结果/决策论文)，因为后者才包含四策略比较的决策内容。

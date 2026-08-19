@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "MoBPS_Pook2026_ebv_strategy",
+  "engine_group": "MoBPS",
+  "simulation_engine": "MoBPS",
+  "doi": "10.1186/s12711-026-01034-z",
+  "source_url": "",
+  "candidate_count": 9,
+  "decision_variable": "Which selection and mating strategy, or combination of strategies with tuned weights, to apply instead of (or on top of) truncation selection on estimated breeding values.",
+  "model_input_answer_withheld": true
+}

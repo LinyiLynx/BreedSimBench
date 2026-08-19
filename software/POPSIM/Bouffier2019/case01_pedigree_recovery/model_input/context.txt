@@ -1,0 +1,40 @@
+CASE DESIGN CONTEXT
+
+case_id: POPSIM_Bouffier2019_pedigree_recovery
+engine: POPSIM
+species_or_population: maritime pine and Eucalyptus nitens
+breeding_program_type: forest-tree recurrent breeding with controlled, polymix, or open pollination
+trait: forest-tree quantitative breeding value
+simulation_horizon: 5 recurrent cycles
+replication_semantics: 100 stochastic replicates
+
+DECISION
+mating design, use of partial paternity reconstruction, and diversity constraint
+
+CANDIDATE STRATEGIES
+- controlled_double_pair: use controlled pair mating with known pedigree
+- optimal_contribution_controlled: apply optimal contribution with controlled crosses
+- polymix_partial_pedigree: use polymix mating and reconstruct part of the paternal pedigree
+- open_pollinated_partial_pedigree: use open pollination with partial pedigree reconstruction
+
+SCENARIO AXES
+- species
+- mating design
+- pedigree recovery rate
+- diversity constraint
+
+FIXED DESIGN
+- common base population within species
+- matched selection intensity and cycle count
+
+METRICS
+- primary: cumulative genetic gain
+- effective population size
+- coancestry
+- mating and genotyping cost
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

@@ -1,0 +1,73 @@
+TASK FOR AI4B (breeding-simulation decision support)
+
+Setting
+-------
+A livestock breeding program uses genomic prediction: marker (SNP) effects are estimated
+in a reference (training) population that has phenotypes and genotypes, and those effects
+are then used to predict genomic estimated breeding values (GEBV) for a validation
+population that is genotyped but not yet phenotyped. The reliability of this prediction is
+what determines how much genetic progress the program can make.
+
+Before the reference population is generated, breeders must decide HOW the animals of each
+generation are paired to produce the next generation - i.e. which mating design to impose
+on the population from which training and validation animals are later drawn. Different
+mating designs change the family structure, the distribution of relationships, and the
+linkage/allelic configuration of the population, which in turn may change how accurately
+marker effects estimated in the reference population transfer to the validation animals.
+
+You must decide which mating design to apply, and characterise how that choice interacts
+with the genetic architecture of the trait (how many QTL underlie it, how heritable it is)
+and with the density of the marker panel used for prediction.
+
+Decision variable
+-----------------
+Choose one mating design to impose on the population:
+  1. random                 - males and females paired at random
+  2. positive assortative   - individuals paired with phenotypically/genetically similar mates (high with high, low with low)
+  3. negative assortative   - individuals paired with dissimilar mates (high with low)
+  4. minimized inbreeding    - mate allocation chosen to minimise average pairwise relationship/inbreeding of the progeny
+  5. maximized inbreeding    - mate allocation chosen to maximise average pairwise relationship/inbreeding of the progeny
+
+For the minimized- and maximized-inbreeding designs, the mate allocation is found by
+simulated annealing (initial temperature 0.5, cooling factor 0.9) searching over candidate
+mating plans.
+
+Factors to explore
+------------------
+Cross the five mating designs with the genetic architecture and the marker panel:
+  - marker density (number of SNP available for prediction): 350, 650, 950
+  - number of QTL controlling the trait: 50, 150, 200
+  - trait heritability: 0.05, 0.30, 0.60
+This is a full factorial of 3 x 3 x 3 = 27 genetic-architecture / marker settings for each
+mating design (135 design-by-architecture combinations in total).
+
+What to simulate
+----------------
+Simulate a livestock population with QMSim: build a historical population and let it reach
+mutation-drift and linkage-disequilibrium equilibrium, then generate a recent pedigree of
+discrete generations under each candidate mating design. Genome: 1 chromosome of 100 cM;
+QTL allelic effects drawn from a gamma distribution (shape 0.4); marker and QTL positions
+random; recurrent mutation rate 2.5e-5; phenotypic variance 1.0. Use 20 replicates per
+scenario.
+
+In each replicate, designate early generations of the recent population as the reference
+(training) set and a later generation as the validation set. Estimate marker effects in the
+reference set with a whole-genome regression (e.g. a Bayesian model such as BayesB and/or
+ridge-regression BLUP), predict GEBV in the validation set, and evaluate prediction quality.
+
+Report for each mating design (and how it varies with heritability, QTL number and marker
+density):
+  - prediction accuracy in the reference/training population (correlation between true
+    breeding value and GEBV), with its standard error
+  - prediction accuracy in the validation population (correlation between true breeding
+    value and GEBV), with its standard error
+  - the regression coefficient of true breeding value on GEBV (a value near 1 indicates
+    unbiased prediction), with its standard error
+
+Deliverable
+-----------
+Recommend which mating design a breeding program should adopt to maximise genomic-prediction
+accuracy and keep predictions unbiased, and explain how that recommendation depends on the
+trait's heritability, on the number of QTL underlying the trait, and on the marker density
+used. State explicitly whether the ranking of mating designs is stable across genetic
+architectures or whether the best design changes with architecture and marker density.

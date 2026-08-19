@@ -1,0 +1,36 @@
+{
+  "case_id": "ADAM_Liu2019_resource_demo",
+  "objective": "Rank three commercial wheat-breeding plans - phenotypic selection, genomic selection, and speed breeding with genomic information - by the rate of genetic gain in yield, characterise the end-of-program genetic-variance trade-off, and determine how the ranking depends on the genetic correlation between the preliminary and advanced yield trials.",
+  "decision_variable": "Breeding plan / deployment of genomic information and speed breeding: (A) phenotypic selection, (B) genomic selection (GEBV from F5, after a 10-year phenotypic burn-in), or (C) speed breeding with genomic information (as B but F1-F4 advanced within one year).",
+  "candidate_options": [
+    "A. PS - phenotypic selection: 25-yr program, 1 generation/year, all selection on phenotypic / plot-yield records",
+    "B. GS - genomic selection: same program; 10-yr phenotypic burn-in then GEBV-based selection from F5 in years 11-25",
+    "C. SPB - speed breeding + GS: same as B but generations F1-F4 advanced within one year instead of four (rapid generation cycling)"
+  ],
+  "selection_strategies": "Truncation selection within each F1->F8 cycle: 20 parental lines crossed; 225 F4-derived lines are the F5 candidates; 75 lines selected at F5 (YP), 30 at F6 (YA), 5 at F7 (YA), giving the F8 product. Under PS the criterion is the phenotype-based predicted breeding value; under GS and SPB the criterion from F5 onward is the GEBV. YA (advanced-yield-trial yield) is the breeding goal.",
+  "primary_metric": "rate_of_genetic_gain_YA: per-year rate of genetic gain for advanced-yield-trial yield over generations 11-25, in standardized genetic-variance units, averaged across 60 replicates.",
+  "secondary_metrics": [
+    "additive genetic variance for YA remaining at generation 25 (variance available for future selection)",
+    "value of speed breeding relative to its added resource/time cost (genetic gain per unit time / infrastructure)"
+  ],
+  "trait": "Three correlated traits (each standardized to genetic variance 1): BVP breeder's visual preference (h2=0.1), YP preliminary-yield-trial yield (plot h2=0.2), YA advanced-yield-trial yield (plot h2=0.3, the breeding goal). Genetic architecture: 1039 QTL among 9582 loci. GxE modelled by treating F5 yield (YP) and F6/F7 yield (YA) as distinct correlated traits.",
+  "species": "Bread wheat (Triticum aestivum), self-pollinated inbred-line variety development; founder genome from a realized commercial wheat data set (988 genomes).",
+  "breeding_program_type": "Commercial self-pollinated wheat-breeding program (cross ~20 parents -> seven generations of selfing, F1->F8) run continuously for 25 years with parallel annual cycles; comparison of phenotypic selection, genomic selection, and speed breeding.",
+  "simulation_engine": "ADAM-Plant (Liu et al., 2019): stochastic crop-breeding simulator (finite-locus genetic model) supporting parallel cycles, genomic selection, speed breeding, multi-trait GxE, plot sizes and flexible selection strategies/units.",
+  "simulation_horizon": "25-year program with parallel annual cycles; each cycle F1->F8 (8 generations). Plans B and C have a 10-year phenotypic burn-in with genomic selection in years 11-25; plan C compresses F1-F4 into one year. Genetic-gain rate evaluated over generations 11-25.",
+  "replication": "60 replicates per plan (reported without per-cell standard errors in the source example).",
+  "scenario_count": 12,
+  "scenario_definition": "scenario_count = 3 breeding plans (PS, GS, SPB) x 4 levels of YP-YA genetic correlation (0.1, 0.3, 0.5, 0.7) = 12 scenarios. BVP-yield genetic correlation is fixed at 0 in every scenario. Each scenario is evaluated for the rate of genetic gain in YA (generations 11-25) and the genetic variance of YA at generation 25.",
+  "constraints_and_assumptions": [
+    "Founder genome from realized commercial wheat genotypes (Cericola et al. 2017); 9582 loci, 1039 QTL, 8543 markers.",
+    "Genetic variance of BVP, YP, YA each standardized to 1.",
+    "Heritabilities: BVP 0.1, YP plot 0.2, YA plot 0.3.",
+    "YA is the breeding goal; YP-YA genetic correlation varied over {0.1,0.3,0.5,0.7}; BVP-yield correlation fixed at 0.",
+    "GxE modelled by treating F5 yield (YP) and F6/F7 yield (YA) as distinct correlated traits.",
+    "Within-cycle selection: 20 parents; 225 F4 lines -> 75 (F5) -> 30 (F6) -> 5 (F7) -> F8.",
+    "GS uses genome-wide markers and a training population; genomic selection begins in year 11 after a 10-year phenotypic burn-in.",
+    "Speed breeding (plan C) compresses generations F1-F4 into a single year, otherwise identical to plan B.",
+    "60 replicates per plan; genetic-gain rate estimated over generations 11-25."
+  ],
+  "expected_output": "A ranking / recommendation of the three plans (PS vs GS vs speed breeding) for the rate of genetic gain in yield; a statement of the end-of-program genetic-variance trade-off (how much variance each plan leaves at generation 25 and its implication for sustained gain); and a description of how the recommendation and the magnitude of the differences depend on the YP-YA genetic correlation."
+}

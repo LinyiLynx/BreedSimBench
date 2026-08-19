@@ -1,0 +1,67 @@
+{
+  "case_id": "crossword_Korani2019_selfing_family",
+  "objective": "Choose family size and selfing duration that provide useful phenotype or genomic-selection accuracy.",
+  "decision_variable": "number of selfing generations and individuals per family",
+  "candidate_options": [
+    {
+      "name": "large_early_family",
+      "description": "phenotype a larger family after few selfing generations"
+    },
+    {
+      "name": "small_advanced_family",
+      "description": "advance more selfing generations before phenotyping a smaller family"
+    },
+    {
+      "name": "balanced_family_design",
+      "description": "balance family size and homozygosity under a fixed plant budget"
+    }
+  ],
+  "selection_strategies": [
+    "large_early_family: phenotype a larger family after few selfing generations",
+    "small_advanced_family: advance more selfing generations before phenotyping a smaller family",
+    "balanced_family_design: balance family size and homozygosity under a fixed plant budget"
+  ],
+  "primary_metric": "accuracy of the breeding or mapping inference",
+  "secondary_metrics": [
+    "within-family segregation",
+    "homozygosity",
+    "plant and generation requirement"
+  ],
+  "trait": "quantitative trait mapped onto empirical founder genomes",
+  "species": "self-pollinating crop model using empirical genomic inputs",
+  "breeding_program_type": "selfing-family design for phenotyping or genomic selection",
+  "simulation_engine": "crossword",
+  "simulation_horizon": "specified number of selfing generations",
+  "replication": "stochastic simulation runs reported in the article",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "large_early_family",
+      "small_advanced_family",
+      "balanced_family_design"
+    ],
+    "auxiliary_axes": [
+      "family size",
+      "selfing generations",
+      "phenotyping accuracy"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "empirical genomic founders",
+      "fixed total-resource comparisons where specified"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "accuracy of the breeding or mapping inference for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

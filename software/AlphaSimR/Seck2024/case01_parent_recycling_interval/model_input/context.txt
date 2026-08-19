@@ -1,0 +1,24 @@
+Case context for AlphaSimR_Seck2024
+
+Publication: Stochastic simulation to optimize rice breeding at IRRI
+Engine: AlphaSimR
+Species or population: rice (Oryza sativa L.)
+
+Program and simulation details:
+- Figure 1 defines the 5-year, 3-year and two-year recycling schedules across annual breeding stages.
+- The 2-Year-WP design predicts and selects within the same cohort.
+- Table 2 reports gain per year and its standard error separately for GEI variances 0, 4 and 8.
+- The GEI scenarios are evaluation conditions, not additional decision variables.
+
+Atomicity boundary:
+- The only candidate-varying field is `parent_recycling_interval`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 3 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the phenotypic baseline and 5-year, 3-year, 2-Year-BP and 2-Year-WP breeding schedules.

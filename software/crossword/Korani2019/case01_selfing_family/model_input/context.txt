@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: crossword_Korani2019_selfing_family
+engine: crossword
+species_or_population: self-pollinating crop model using empirical genomic inputs
+breeding_program_type: selfing-family design for phenotyping or genomic selection
+trait: quantitative trait mapped onto empirical founder genomes
+simulation_horizon: specified number of selfing generations
+replication_semantics: stochastic simulation runs reported in the article
+
+DECISION
+number of selfing generations and individuals per family
+
+CANDIDATE STRATEGIES
+- large_early_family: phenotype a larger family after few selfing generations
+- small_advanced_family: advance more selfing generations before phenotyping a smaller family
+- balanced_family_design: balance family size and homozygosity under a fixed plant budget
+
+SCENARIO AXES
+- family size
+- selfing generations
+- phenotyping accuracy
+
+FIXED DESIGN
+- empirical genomic founders
+- fixed total-resource comparisons where specified
+
+METRICS
+- primary: accuracy of the breeding or mapping inference
+- within-family segregation
+- homozygosity
+- plant and generation requirement
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

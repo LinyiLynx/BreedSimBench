@@ -1,0 +1,119 @@
+========================================================================
+IMPORTANT DISCUSSION — VERBATIM EXCERPTS (REVIEWER-ONLY)
+Hassanpour et al. 2025, bioRxiv 10.1101/2025.05.01.651521
+"Optimizing breeding program design through stochastic simulation and
+ evolutionary algorithms in wheat"
+------------------------------------------------------------------------
+REVIEWER-ONLY. Verbatim English excerpts from the preprint, each followed
+by a short 中文 note. These carry the paper's results / recommendations and
+MUST NOT be copied into model_input/. Page numbers refer to the PDF.
+LICENSING: all-rights-reserved bioRxiv preprint (NON-OA exception);
+verbatim text retained here for reviewer verification only.
+========================================================================
+
+
+[1] LINE PROGRAM — GAIN-ONLY RESULT (p28–29, Results; Fig. 6)
+------------------------------------------------------------------------
+"The EA gain strategy resulted in a 32.6% increase in genetic gain
+(Figure 6A), with a 73% reduction in genetic variance, compared to a 43%
+reduction in the baseline (Figure 6B), both relative to year 1."
+
+中文注: 线品系育种在“仅增益”目标下，进化算法(EA)方案相比基线在第20年获得
+32.6% 的遗传增益提升，但遗传方差下降 73%（基线仅下降 43%），说明更高增益是以
+更快的多样性消耗为代价。（此为结果，勿入 model_input。）
+
+
+[2] LINE PROGRAM — GAIN+DIVERSITY RESULT (p30, Results; Fig. 6)
+------------------------------------------------------------------------
+"...indicate improvements in both genetic gain (4.5%) (Figure 6A) and
+remaining genetic diversity (9%) (Figure 6B). Therefore, the breeding
+scheme is superior in both of these contrasting dimensions, indicating
+higher efficiency of the breeding [program]."
+
+中文注: 采用“增益+多样性”复合目标(80% 增益 + 20% 多样性)时，EA 方案在增益
+(+4.5%)和剩余遗传多样性(+9%)两个相互冲突的维度上同时优于基线——这是权衡取舍
+的另一端。（结果，勿入 model_input。）
+
+
+[3] HYBRID PROGRAM — GAIN RESULT (p32, Results; Fig. 10)
+------------------------------------------------------------------------
+"On the female side, the EA scheme results in 8.8% additional genetic
+gain, and on the male side, the gain is 4.5% higher in year 20 compared to
+the baseline. For the female side, high additional gain is observed in
+year 1, due to a reduction in the generation [interval]..."
+
+中文注: 杂交小麦程序中，EA 方案在第20年使母本端遗传增益增加 8.8%、父本端增加
+4.5%；母本端第1年即出现较大增益，与世代间隔缩短有关。（结果，勿入 model_input。）
+
+
+[4] HYBRID PROGRAM — DIVERSITY RESULT (p33, Results; Fig. 12)
+------------------------------------------------------------------------
+"By Year 20, the baseline scheme retained slightly more diversity, with a
+share of heterozygosity of 29.8%, compared to 28.4% in the EA scheme,
+compared to 30.5% in year 0. This indicated a much stronger decline in
+genetic diversity, although overall levels are still high, and gains
+across the 20 years do not decrease over time."
+
+中文注: 第20年基线的杂合度为 29.8%，EA 方案为 28.4%（两者起点均为 30.5%）。EA
+方案多样性下降更明显，但整体水平仍高，且增益在20年内不随时间衰减。（结果，勿入
+model_input。）
+
+
+[5] HYBRID PROGRAM — OBJECTIVE / DIVERSITY CAVEAT (p33, Results)
+------------------------------------------------------------------------
+"As the EA aimed at optimizing an objective solely focused on increasing
+genetic gain, no emphasis was put on the maintenance of genetic diversity.
+However, this could be simply added by modification of the objective
+function."
+
+中文注: 杂交程序的目标只聚焦遗传增益，未对多样性维持施加约束；作者指出只需修改
+目标函数即可纳入多样性。这是方法层面的重要说明（对 AI4B 的 trade-off 推理有意义），
+但因其点明了“未优化多样性”这一结果特征，仍属 reviewer-only。
+
+
+[6] TESTCROSS-STAGE DECISION (p32, Results; Figs. S4–S5)
+------------------------------------------------------------------------
+"...the EA quickly identified the exclusion of the second testcross yield
+trial (rep_TC2_YTf) on the female side as optimal, with the suggested
+optimum from iteration 14 onwards being unchanged (Figure S4A). The share
+of selected parameter settings (parents) that include the second testcross
+quickly drops from 50% in iteration 1 to 10% in iteration 4, and no
+selection of any of these settings occurs after iteration 24."
+
+中文注: EA 很快判定“取消母本端第二次测交产量试验(rep_TC2_YTf)”为最优，从第14次
+迭代起该决策不再变化。这是杂交程序设计的一个具体离散决策结果。（结果，勿入
+model_input——model_input 只把 rep_TC2_YTf 作为待决策的二元变量列出。）
+
+
+[7] AUTHOR CONCLUSION / RECOMMENDATION (p39, Conclusion)
+------------------------------------------------------------------------
+"This study demonstrates the successful application of a combination of
+stochastic simulation and an evolutionary algorithm for optimization as a
+powerful tool to support breeders in designing more effective breeding
+programs. ... Importantly, the EA framework is not intended to replace
+breeder expertise but serves as a valuable decision-support tool that
+identifies opportunities for optimization within a breeding program. ... By
+refining existing strategies through efficient resource reallocation,
+breeding programs can better navigate inherent trade-offs, such as
+investing in phenotyping versus genotyping or choosing between evaluating
+more candidate lines or focusing on fewer in greater detail."
+
+中文注: 作者结论——“随机模拟 + 进化算法”是支持育种家设计更高效育种方案的有力工具，
+但并非取代育种家经验，而是识别优化机会、帮助在“表型 vs 基因型投入”“更多候选系 vs
+少而精”等权衡间做出更明智决策。对 AI4B 而言，正确答案是“按目标重新分配的育种方案 +
+增益/多样性权衡说明”，而非单一标量。（推荐/结论，勿入 model_input。）
+
+
+[8] COMPUTE / IMPLEMENTATION (p28, Methods 2.3)
+------------------------------------------------------------------------
+"Simulations for the wheat line breeding program, conducted using
+AlphaSimR simulator Version 1.5.3, required approximately 1 minute and
+0.5 GB of peak memory usage per simulation on a single core. Simulations
+for the hybrid wheat breeding program, using MoBPS Version 1.11.64,
+required about 40 minutes and 8 GB of peak RAM usage per simulation using
+2 cores."
+
+中文注: 方法信息（可入 context，但此处保留原文供核对）：线品系用 AlphaSimR v1.5.3
+(约1分钟/0.5 GB/单核)；杂交用 MoBPS v1.11.64 (约40分钟/8 GB/双核)；由 Snakemake
+v7.21.0 在 SLURM 集群上编排。这是方法/引擎信息，非结果。
+========================================================================

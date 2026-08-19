@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: QuLinePlus_Lin2023_drybean_gain
+engine: QuLinePlus
+species_or_population: dry bean
+breeding_program_type: self-pollinated line-development program with conventional, speed-breeding, or genomic-selection pathways
+trait: three dry-bean quantitative breeding targets
+simulation_horizon: 10 recurrent cycles
+replication_semantics: 50 simulation runs
+
+DECISION
+technology pathway, generation-advance method, and parent number
+
+CANDIDATE STRATEGIES
+- conventional_breeding: standard seasonal generation advance and phenotypic selection
+- speed_breeding: rapid generation advance with phenotypic selection
+- genomic_selection: use genomic prediction to recycle or advance candidates
+
+SCENARIO AXES
+- technology pathway
+- mass/bulk/SSD/pedigree advancement
+- number of parents
+- trait
+
+FIXED DESIGN
+- same founder population within trait comparisons
+- matched selection capacity where the study specifies it
+
+METRICS
+- primary: rate of genetic gain per year
+- gain per cycle
+- cycle duration
+- genetic variance
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

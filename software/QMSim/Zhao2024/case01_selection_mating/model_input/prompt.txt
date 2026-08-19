@@ -1,0 +1,40 @@
+TASK — Choose a selection + mating strategy for a small pig conservation population
+
+You are advising the manager of a small-scale local (indigenous) pig conservation
+population. The breeding goal is long-term conservation: maintain genetic diversity
+and limit inbreeding while still allowing genetic gain in a single quantitative
+trait. The population is small (a fixed number of breeding sires and dams per
+generation) and must be sustained over many discrete generations.
+
+Using the simulated population and genome described in context.txt and the formal
+task in optimization_task.json, do the following:
+
+1. Recommend a COMBINATION of (a) a selection method and (b) a mating strategy for
+   this conservation population. The candidate selection methods and mating
+   strategies are defined fully in optimization_task.json:
+     - Selection methods (11): random selection; truncation selection; six
+       "conventional" within-family methods (SIREhalf-DAMfull, SIREhalf-DAMfullRandom,
+       SIREhalf-DAMhalf, SIREhalf-DAMhalfRandom, SIREhalf-DAMtrunc, SIREhalf-DAMRandom);
+       three optimal-contribution-selection methods (POCS, GOCS-0cM, GOCS-1cM).
+     - Mating strategies (3): random mating; minimum-coancestry mating on pedigree
+       (MCPed); minimum-coancestry mating on genomic information (MCmarker).
+
+2. Because conservation has multiple, partly competing objectives, give your
+   recommendation SEPARATELY for each of these objectives and then an overall
+   recommendation:
+     (a) maximising long-term rate of genetic gain (delta G);
+     (b) minimising the rate of inbreeding (delta F);
+     (c) maintaining genetic diversity (expected/observed heterozygosity, effective
+         allele number, additive genetic variance, number of common ancestors).
+
+3. Explain the trade-off between genetic gain and inbreeding/diversity, and how the
+   choice of mating strategy interacts with the choice of selection method (i.e. when
+   the mating strategy matters a lot vs when it barely matters).
+
+4. State, with reasoning, which single combination best BALANCES high genetic gain
+   with high genetic diversity for a sustainable long-term conservation programme.
+
+Deliverable: a reasoned, objective-by-objective recommendation plus one overall
+"best-balance" choice, with the decision logic. Quantitative simulation outcomes
+(rates of gain/inbreeding, diversity values) are deliberately NOT provided in this
+package; reason from breeding-theory principles and the described design.

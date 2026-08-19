@@ -1,0 +1,9 @@
+Reviewer-only discussion - AlphaSimR_Werner2023.case02_breeding_program_structure
+
+Source-supported winner: two_part_1_cycle
+
+[conventional_gs] Lowest of the three at this dominance degree; the two-part reorganizations are reported as multiples of conventional gain.
+[two_part_1_cycle] Highest at mean dominance degree 0.9, where the source reports roughly a sevenfold gain over conventional.
+[two_part_3_cycle] Intermediate at 0.9, roughly fivefold; the source reports this variant leading instead at low dominance.
+
+This file is reviewer evidence and is never model input.

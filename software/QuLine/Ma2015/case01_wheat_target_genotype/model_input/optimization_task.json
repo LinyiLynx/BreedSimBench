@@ -1,0 +1,73 @@
+{
+  "case_id": "QuLine_Ma2015_wheat_target_genotype",
+  "objective": "Choose a line-development strategy that recovers target elite genotypes efficiently.",
+  "decision_variable": "line-development method and early marker enrichment",
+  "candidate_options": [
+    {
+      "name": "F2_doubled_haploid",
+      "description": "derive doubled haploids from F2 plants"
+    },
+    {
+      "name": "recombinant_inbred_lines",
+      "description": "advance recombinant inbred lines through repeated selfing"
+    },
+    {
+      "name": "single_seed_descent",
+      "description": "advance lines by single-seed descent"
+    },
+    {
+      "name": "marker_enriched_SSD",
+      "description": "apply F2 marker enrichment before single-seed descent"
+    }
+  ],
+  "selection_strategies": [
+    "F2_doubled_haploid: derive doubled haploids from F2 plants",
+    "recombinant_inbred_lines: advance recombinant inbred lines through repeated selfing",
+    "single_seed_descent: advance lines by single-seed descent",
+    "marker_enriched_SSD: apply F2 marker enrichment before single-seed descent"
+  ],
+  "primary_metric": "probability of recovering the defined target genotype",
+  "secondary_metrics": [
+    "population size",
+    "generations",
+    "number of marker assays"
+  ],
+  "trait": "elite bread-wheat target genotype combining known loci and quantitative background",
+  "species": "bread wheat",
+  "breeding_program_type": "line development from the Avalon by Cadenza reference cross",
+  "simulation_engine": "QuLine",
+  "simulation_horizon": "one complete line-development cycle",
+  "replication": "1000 simulation runs per design",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "F2_doubled_haploid",
+      "recombinant_inbred_lines",
+      "single_seed_descent",
+      "marker_enriched_SSD"
+    ],
+    "auxiliary_axes": [
+      "line-development method",
+      "F2 marker enrichment",
+      "population size"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "Avalon by Cadenza reference population",
+      "common target genotype"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "probability of recovering the defined target genotype for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

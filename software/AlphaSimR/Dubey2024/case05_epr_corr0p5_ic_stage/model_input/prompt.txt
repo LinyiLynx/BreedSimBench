@@ -1,0 +1,43 @@
+Breeding-program decision: intercrop selection stage at genetic correlation 0.5
+Species or population: faba bean and triticale component crops
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+Under the EPR breeding method and monocrop-intercrop genetic correlation 0.5, at which trial stage should intercrop phenotyping begin for each declared heritability scenario to maximize cycle-20 mean intercrop genetic value?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: intercrop_testing_entry_stage
+- Decision type: categorical
+- Unit: stage
+- Candidate levels:
+  - PYT: PYT
+  - AYT: AYT
+  - EYT: EYT
+- Evaluation scenarios (score each independently):
+  - h2_0p3: trait heritability 0.3
+    - Fix trait heritability at 0.3.
+  - h2_0p5: trait heritability 0.5
+    - Fix trait heritability at 0.5.
+  - h2_0p9: trait heritability 0.9
+    - Fix trait heritability at 0.9.
+- Direction: maximize
+- Primary endpoint: mean_intercrop_genetic_value; mean across 36 combinations and 100 iterations; 36 intercrop combinations evaluated in EYT; breeding cycle 20
+- Endpoint unit: intercrop genetic-value units
+- Simulation horizon: 20 recurrent breeding cycles.
+
+Common candidate-invariant conditions:
+- Use the ear/pod-to-row (EPR) breeding method, including four fixation generations of within-family visual selection.
+- Fix monocrop-intercrop genetic correlation at 0.5.
+- Keep the declared equal post-PYT phenotyping resources, stage capacities and mating rules fixed.
+- Use the same faba bean and triticale founder architectures for all candidates.
+- Average results over 100 independent simulation iterations.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

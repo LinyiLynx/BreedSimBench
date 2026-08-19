@@ -1,0 +1,55 @@
+Breeding-program decision: optimum-cross penalty by cost with four recurrent cycles
+Species or population: bread wheat
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+At four recurrent OCS cycles per year, which evaluated penalty degree maximizes the year-20 genetic mean of doubled-haploid lines under each cost regime?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: ocs_penalty_degree
+- Decision type: categorical
+- Unit: degrees
+- Candidate levels:
+  - 1: 1 degree.
+  - 5: 5 degrees.
+  - 10: 10 degrees.
+  - 15: 15 degrees.
+  - 20: 20 degrees.
+  - 25: 25 degrees.
+  - 30: 30 degrees.
+  - 35: 35 degrees.
+  - 40: 40 degrees.
+  - 45: 45 degrees.
+  - 50: 50 degrees.
+  - 55: 55 degrees.
+  - 60: 60 degrees.
+  - 65: 65 degrees.
+  - 70: 70 degrees.
+  - 75: 75 degrees.
+  - 80: 80 degrees.
+  - 85: 85 degrees.
+- Evaluation scenarios (score each independently):
+  - constrained_4cycles: constrained OCS at four cycles per year
+    - Use 16 crosses and 160 candidates per cycle.
+    - Retain the source contribution bounds and male-by-female crossing constraint.
+  - unconstrained_4cycles: unconstrained OCS at four cycles per year
+    - Use 64 crosses and 640 candidates per cycle.
+    - Retain the source contribution bounds and male-by-female crossing constraint.
+- Direction: maximize
+- Primary endpoint: year20_dh_genetic_mean; mean across replicates; doubled-haploid lines in product development; year 20
+- Endpoint unit: initial genic standard deviations
+- Simulation horizon: Twenty-year burn-in followed by 20 years with four OCS cycles per year.
+
+Common candidate-invariant conditions:
+- Fix TwoPartOCS and four recurrent cycles per year.
+- Keep founders, trait, burn-in, annual training update and ten replicates identical.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

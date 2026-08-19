@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: SelAction_Okeno2024_indigenous_chicken
+engine: SelAction
+species_or_population: indigenous chickens
+breeding_program_type: two-tier closed nucleus for dual-purpose or specialized chicken breeding
+trait: growth, meat, egg-production, and functional traits
+simulation_horizon: steady-state annual response in a two-tier program
+replication_semantics: deterministic SelAction calculations
+
+DECISION
+breeding goal and traits included in the selection index
+
+CANDIDATE STRATEGIES
+- dual_purpose: select jointly for meat and egg production
+- meat_specialized: specialize the nucleus toward growth and meat performance
+- layer_specialized: specialize the nucleus toward egg production
+
+SCENARIO AXES
+- breeding goal
+- index trait set
+- economic weights
+
+FIXED DESIGN
+- two-tier closed nucleus
+- reported population and genetic parameters
+
+METRICS
+- primary: aggregate annual genetic response
+- trait-specific response
+- economic response
+- accuracy
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

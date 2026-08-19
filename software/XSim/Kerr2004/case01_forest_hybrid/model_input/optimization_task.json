@@ -1,0 +1,55 @@
+{
+  "case_id": "XSim_Kerr2004_forest_hybrid",
+  "objective": "Recommend which hybrid tree-breeding strategy a two-species forest-tree program should adopt to maximize cost-effective genetic gain per unit time, expressed as a function of the genetic structure (pure-species<->hybrid correlations and additive vs. dominance/non-additive variance proportions), and identify the fallback strategy where the top choice is not cost-effective.",
+  "decision_variable": "Hybrid tree-breeding strategy",
+  "candidate_options": [
+    {
+      "id": "RRS",
+      "label": "Conventional reciprocal recurrent selection",
+      "description": "Each species selected on hybrid-progeny performance with the other species; selected pure-species parents recombined each cycle."
+    },
+    {
+      "id": "RRS-SF",
+      "label": "Reciprocal recurrent selection with forward selection",
+      "description": "RRS plus within-family/individual forward selection that roughly halves the generation interval relative to conventional RRS, favouring gain per unit time at some cost to per-cycle accuracy."
+    },
+    {
+      "id": "SYN",
+      "label": "Synthetic-species strategy",
+      "description": "Form and recurrently improve a synthetic/composite population combining the two species instead of maintaining them separately."
+    },
+    {
+      "id": "PSS",
+      "label": "Pure-species selection",
+      "description": "Improve each pure species by within-species recurrent selection and cross the improved species to make the hybrid, without reciprocal recurrent selection."
+    }
+  ],
+  "selection_strategies": {
+    "note": "The four strategies differ in how selection is directed toward hybrid performance and in generation interval. Evaluation is by BLUP using ancestral generations and progeny of both pure species and the hybrid. RRS-SF specifically shortens the generation interval via forward selection.",
+    "evaluation_method": "BLUP across ancestral and progeny generations of both parents and the hybrid"
+  },
+  "primary_metric": "Cost-effective genetic gain per unit time (genetic gain assessed relative to program time and cost)",
+  "secondary_metrics": [
+    "Genetic gain per breeding cycle",
+    "Generation interval / time to achieve gain",
+    "Sensitivity of the strategy ranking to the pure-species<->hybrid genetic correlation",
+    "Sensitivity of the strategy ranking to the proportion of additive vs. dominance (non-additive) variance"
+  ],
+  "trait": "General breeding merit of the interspecific hybrid (quantitative trait; not a single named phenotype in the abstract)",
+  "species": "Two related outcrossing forest-tree species and their interspecific hybrid",
+  "breeding_program_type": "Forest-tree hybrid breeding; comparison of reciprocal recurrent, synthetic, and pure-species selection strategies across genetic architectures",
+  "simulation_engine": "Bespoke stochastic forest-tree breeding simulator 'XSIM' (Kerr, Dieters, Tier et al., 2004); NOT the later 2015 'XSim' animal-breeding tool (name coincidental)",
+  "simulation_horizon": "Multiple discrete breeding cycles; gains compared on a per-unit-time basis (generation interval differs by strategy, e.g. RRS-SF roughly halves it)",
+  "replication": "Stochastic simulation with replication across the genetic-structure grid (exact replicate count not recoverable from the abstract; see Missing information)",
+  "scenario_count": 4,
+  "scenario_definition": "Four breeding strategies (RRS, RRS-SF, SYN, PSS) each evaluated across a grid of genetic structures defined by combinations of the pure-species<->hybrid genetic correlation in each species (spanning zero and positive values) and the proportion of additive vs. dominance/epistatic variance. The metric is cost-effective genetic gain per unit time; the objective is to map the preferred strategy to regions of the genetic-structure space.",
+  "constraints_and_assumptions": [
+    "Two related outcrossing tree species with a settable genetic correlation between pure-species and hybrid performance in each species.",
+    "Total genetic variance partitioned into additive and non-additive (dominance; epistatic in some scenarios) components, varied across scenarios.",
+    "The best strategy is expected to depend on the genetic architecture, so the answer must be conditional on the genetic structure rather than a single global winner.",
+    "Generation interval differs by strategy (RRS-SF shortens it via forward selection), so gains must be compared per unit time, not only per cycle.",
+    "Cost-effectiveness (gain relative to time and cost) is the decision criterion, not raw per-cycle gain.",
+    "Built from the abstract of a 2004 non-open-access publication; some fine-grained numeric design parameters (exact correlation levels, variance proportions, replicate counts, population sizes) are not recoverable and are flagged as missing."
+  ],
+  "expected_output": "A recommended hybrid breeding strategy (or ranked ordering) expressed as a function of the genetic structure, with: (1) how expected cost-effective gain per unit time of each strategy varies with the pure-species<->hybrid correlation and with the additive/dominance variance split; (2) an explicit statement of the genetic conditions under which each strategy is preferred; (3) the fallback strategy where the top choice is not cost-effective; and (4) the key trade-offs (shorter generation interval vs. per-cycle accuracy; exploiting non-additive variance vs. program simplicity/cost)."
+}

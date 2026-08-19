@@ -1,0 +1,64 @@
+TASK: Choose a selection strategy for a conventional inbred-line wheat-breeding program
+
+You are advising a wheat-breeding program that develops inbred varieties by crossing parental
+lines and selfing the offspring for several generations (F1 -> F8; about 8 years per variety).
+The program has run on PHENOTYPIC SELECTION for years and wants to know whether, and by how much,
+switching to GENOMIC SELECTION would improve genetic gain.
+
+Use stochastic simulation of the breeding program (see engine and structure below) to compare the
+two selection strategies and to quantify the effect of the genetic correlation between the two
+yield-recording stages.
+
+------------------------------------------------------------------------------------------------
+DECISION VARIABLE (primary)
+------------------------------------------------------------------------------------------------
+Which selection strategy should the program use?
+
+  1. PS - Phenotypic selection: selection decisions at every stage use phenotypic (and, from the
+          appropriate stage, plot-yield) records only.
+
+  2. GS - Genomic selection: from stage F5 onward, selection decisions use genomic estimated
+          breeding values (GEBV) obtained from a genomic-prediction model trained on a reference
+          population of previously genotyped and phenotyped lines. The first 8 years act as a
+          phenotypic burn-in; genomic information is introduced in year 9 of the program to mimic
+          adding GS on top of an ongoing PS program.
+
+------------------------------------------------------------------------------------------------
+SECONDARY FACTOR (study both strategies across all levels)
+------------------------------------------------------------------------------------------------
+Genetic correlation between the preliminary yield trial (PYT) and the advanced yield trial (AYT):
+five levels -> 0.1, 0.3, 0.5, 0.7, 0.9.
+(The correlation of the breeder's-visual-preference trait BVP with each yield trait is fixed at
+0.1 in every scenario.)
+
+Report results for BOTH selection strategies at EACH of the five correlation levels.
+
+------------------------------------------------------------------------------------------------
+WHAT TO EVALUATE
+------------------------------------------------------------------------------------------------
+Primary metric:
+  - Annual genetic gain (Delta G) for the breeding goal (yield at AYT of the final F8 product),
+    obtained by regressing the mean true breeding value on year over the evaluation window
+    (years 9-25), averaged across replicates.
+
+Also quantify / report:
+  - Selection accuracy (correlation between predicted breeding value and true breeding value) under
+    each strategy.
+  - Development of additive genetic variance, both within a single breeding cycle (F1 -> F8) and
+    across the 25-year program, under each strategy.
+  - The uncertainty (standard deviation across replicates) of the genetic-gain estimates.
+
+------------------------------------------------------------------------------------------------
+EXPECTED OUTPUT
+------------------------------------------------------------------------------------------------
+  1. A recommendation of whether the program should adopt genomic selection, with the expected
+     magnitude of change in annual genetic gain relative to phenotypic selection.
+  2. A statement of how the genetic correlation between PYT and AYT affects genetic gain under each
+     strategy, and for which trait the correlation matters most.
+  3. A description of the trade-off in genetic variance (i.e. any faster erosion of genetic variance
+     under one strategy) and what it implies for the long-term sustainability of the program.
+
+Design structure, trait definitions, population sizes, and the simulation engine are given in
+context.txt. Two schematic figures of the program structure and of the PS/GS breeding scheme are
+provided in input_images/. No results, rankings, or numeric outcomes from any prior study are
+provided; derive them from your own simulation.

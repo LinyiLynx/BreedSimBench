@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "QMSim_Zhao2023_pig_mating",
+  "engine_group": "QMSim",
+  "simulation_engine": "QMSim",
+  "doi": "10.1186/s40104-023-00872-x",
+  "source_url": "",
+  "candidate_count": 7,
+  "decision_variable": "mating_scheme applied to the genomically selected parents",
+  "model_input_answer_withheld": true
+}

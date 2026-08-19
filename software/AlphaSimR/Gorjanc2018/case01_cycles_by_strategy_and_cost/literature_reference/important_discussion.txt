@@ -1,0 +1,31 @@
+Rapid cycling trades a shorter generation interval against smaller populations and faster diversity exhaustion; OCS shifts the balance toward more cycles.
+
+[ts_constrained] TwoPartTS under constrained annual genotyping cost
+Status: REPORTED_EXACT
+Two cycles per year is optimal; the reported mean rises from 11.5 at one cycle to 12.8 at two and declines thereafter.
+Caveat: Exact means for cycles 3-6 are not reported in text.
+
+[tsplus_constrained] TwoPartTS+ under constrained annual genotyping cost
+Status: REPORTED_EXACT
+Three cycles per year is optimal, with a reported year-20 mean of 14.1.
+Caveat: Exact means for the other five cycle levels are unavailable.
+
+[ocs_constrained] TwoPartOCS under constrained annual genotyping cost
+Status: REPORTED_EXACT
+Six cycles per year is optimal, with a reported year-20 mean of 16.1.
+Caveat: Penalty optimization is a fixed nested source policy, not a second exposed decision variable.
+
+[ts_unconstrained] TwoPartTS under unconstrained genotyping cost
+Status: QUALITATIVE_CONCLUSION
+Two cycles per year is optimal; gain decreases gradually with further cycles.
+Caveat: The exact winner mean and all candidate endpoint values are unavailable without digitizing Figure 2.
+
+[tsplus_unconstrained] TwoPartTS+ under unconstrained genotyping cost
+Status: REPORTED_EXACT
+Six cycles per year is optimal, with a reported year-20 mean of 19.6.
+Caveat: Exact means at three and five cycles are unavailable.
+
+[ocs_unconstrained] TwoPartOCS under unconstrained genotyping cost
+Status: REPORTED_EXACT
+Six cycles per year is optimal, with a reported year-20 mean of 19.6.
+Caveat: Exact means at three and five cycles are unavailable.

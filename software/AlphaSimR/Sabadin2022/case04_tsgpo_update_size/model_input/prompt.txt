@@ -1,0 +1,34 @@
+Breeding-program decision: training-set update size in a rice program
+Species or population: rice
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+For GSF2SF4 with 48 parents and TSGPO updating, how many newly sampled training individuals per cycle best maintain prediction accuracy over 20 cycles?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: training_update_sample_size
+- Decision type: integer
+- Unit: individuals/cycle
+- Candidate levels:
+  - 0: No new training individuals.
+  - 384: Add 384 individuals per cycle.
+  - 768: Add 768 individuals per cycle.
+  - 1152: Add 1,152 individuals per cycle.
+- Direction: maximize
+- Primary endpoint: prediction_accuracy_trajectory; mean true-value/GEBV Pearson correlation across replicates; selection candidates; recurrent cycles 1-20
+- Endpoint unit: correlation
+- Simulation horizon: Twenty-year burn-in followed by 20 recurrent GSF2SF4 cycles.
+
+Common candidate-invariant conditions:
+- Fix GSF2SF4, 48 parents and the TSGPO last-three-generation window.
+- Keep genome, marker panel, RR-BLUP, crossing design and 100 replicates fixed.
+- Change only the number of new training records admitted per cycle.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

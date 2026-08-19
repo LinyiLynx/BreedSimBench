@@ -1,0 +1,42 @@
+TASK FOR AI4B (breeding-simulation decision-support agent)
+
+You are advising a forest-tree breeding program that works with two related, outcrossing tree species and
+is interested in producing improved HYBRID material between them. The program must decide which breeding
+strategy to use to maximize genetic gain per unit time in a cost-effective way, given uncertainty about the
+underlying genetic architecture (how strongly performance in the pure species predicts hybrid performance,
+and how much of the genetic variation is additive vs. non-additive).
+
+Using a stochastic simulation of the two species and their hybrid (genetic model, correlation structure
+between pure-species and hybrid performance, and the breeding operations defined in the accompanying
+context), evaluate the four candidate hybrid breeding strategies and determine which strategy the program
+should adopt.
+
+DECISION TO MAKE
+Recommend one hybrid tree breeding strategy (or a defensible ordering of the strategies) for this program,
+and state under WHICH genetic conditions your recommendation holds. Because the best strategy may depend on
+the genetic architecture, your answer should map the recommended strategy to the range of genetic structures
+(pure-species <-> hybrid correlations; proportion of additive vs. dominance/non-additive variance) over
+which it is preferred, and identify the fallback strategy where the first choice is not cost-effective.
+
+CANDIDATE STRATEGIES TO EVALUATE
+  - RRS    : conventional reciprocal recurrent selection between the two species.
+  - RRS-SF : reciprocal recurrent selection WITH forward selection (uses within-family/individual selection
+             to roughly halve the generation interval relative to conventional RRS).
+  - SYN    : synthetic-species strategy (form and improve a composite/synthetic population combining the two
+             species rather than maintaining them separately).
+  - PSS    : pure-species selection (improve each pure species by recurrent selection and cross them for the
+             hybrid, without reciprocal recurrent selection).
+
+WHAT TO PRODUCE
+  1. The recommended breeding strategy (or ranked ordering), expressed as a function of the genetic structure.
+  2. The reasoning: expected genetic gain per unit time (and per unit cost / cost-effectiveness) of each
+     strategy, and how it changes with (a) the genetic correlation between pure-species and hybrid
+     performance in each species, and (b) the proportion of additive vs. dominance (and any epistatic)
+     variance.
+  3. A clear statement of the genetic conditions under which each strategy is preferred, and the fallback
+     strategy where the top choice loses its advantage.
+  4. Key trade-offs (e.g., shorter generation interval vs. lower per-cycle accuracy; exploiting non-additive
+     effects vs. simplicity/cost of the program).
+
+Do NOT assume a particular strategy is best in advance. Derive the recommendation and its genetic-condition
+boundaries from the simulated gains and costs.

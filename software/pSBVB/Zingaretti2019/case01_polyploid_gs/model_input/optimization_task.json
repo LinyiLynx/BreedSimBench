@@ -1,0 +1,74 @@
+{
+  "case_id": "pSBVB_Zingaretti2019_polyploid_gs",
+  "objective": "Choose genomic training and marker settings that provide reliable prediction in polyploid breeding.",
+  "decision_variable": "training-population size, marker density, and genotype-effect model",
+  "candidate_options": [
+    {
+      "name": "low_density_small_training",
+      "description": "use a sparse marker panel and small training set"
+    },
+    {
+      "name": "high_density_small_training",
+      "description": "increase marker density while retaining a small training set"
+    },
+    {
+      "name": "low_density_large_training",
+      "description": "prioritize additional training individuals"
+    },
+    {
+      "name": "high_density_large_training",
+      "description": "combine a dense marker panel with an expanded training set"
+    }
+  ],
+  "selection_strategies": [
+    "low_density_small_training: use a sparse marker panel and small training set",
+    "high_density_small_training: increase marker density while retaining a small training set",
+    "low_density_large_training: prioritize additional training individuals",
+    "high_density_large_training: combine a dense marker panel with an expanded training set"
+  ],
+  "primary_metric": "genomic prediction accuracy",
+  "secondary_metrics": [
+    "prediction bias",
+    "computational demand",
+    "accuracy by ploidy"
+  ],
+  "trait": "quantitative polyploid traits under alternative genetic architectures",
+  "species": "tetraploid potato and octoploid strawberry",
+  "breeding_program_type": "polyploid genomic-selection evaluation",
+  "simulation_engine": "pSBVB",
+  "simulation_horizon": "training and validation generations in the package case studies",
+  "replication": "stochastic replicates reported in the article",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "low_density_small_training",
+      "high_density_small_training",
+      "low_density_large_training",
+      "high_density_large_training"
+    ],
+    "auxiliary_axes": [
+      "species and ploidy",
+      "marker density",
+      "training size",
+      "genetic architecture"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "dosage-aware polyploid inheritance",
+      "same validation population within each factorial comparison"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "genomic prediction accuracy for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

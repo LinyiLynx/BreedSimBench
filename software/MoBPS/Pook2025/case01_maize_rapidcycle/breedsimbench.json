@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "MoBPS.Pook2025.case01_maize_rapidcycle",
+  "software": "MoBPS",
+  "study_id": "Pook2025",
+  "case_dir": "case01_maize_rapidcycle",
+  "source_collection": "more_real_v1",
+  "original_case_id": "MoBPS_Pook2025_maize_rapidcycle",
+  "doi": "10.1093/g3journal/jkaf100",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "MoBPS",
+  "granularity": "paper_level"
+}

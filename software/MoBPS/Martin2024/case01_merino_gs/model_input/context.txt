@@ -1,0 +1,86 @@
+CONTEXT — Simulated German Merino sheep breeding programme (Part A, model input)
+
+SIMULATION ENGINE
+- MoBPS (Modular Breeding Program Simulator; Pook, Schlather & Simianer 2020), R
+  package, version 1.11.06. Breeding-value estimation performed with mixBLUP
+  (Vandenplas et al. 2022), multi-trait animal models.
+- Economic aspects were NOT modelled.
+
+POPULATION AND GENOME
+- Real genotype data from 785 German Merino sheep, genotyped on a 50K SNP chip
+  (Illumina), were used to give the starting population a realistic linkage-
+  disequilibrium structure.
+- Individuals were randomly mated for 5 generations to build initial relatedness and a
+  pedigree. The resulting founder population = 469 breeding rams + 7,185 breeding ewes
+  (the number of registered herdbook Merino sheep in Baden-Wuerttemberg and Bavaria,
+  Jan 2022 — a representative sample of the German herdbook).
+- No population stratification was detected in the founders (PCA), so no correction was
+  applied.
+
+BURN-IN AND TIMELINE (see image_01)
+- After the founders, 10 breeding cycles under pedigree-BLUP selection were simulated as
+  burn-in to establish a realistic age structure (ages culled with age-dependent
+  probability based on Bavarian ram-licensing data 2000-2021).
+- This point is "breeding cycle 0", the common starting population for all scenarios.
+- Each scenario is then simulated for a further 10 breeding cycles (cycles 0-10 are the
+  evaluated period).
+
+BREEDING CYCLE STRUCTURE (see image_02)
+- Only the herdbook (nucleus) population is simulated; all lambs produced are eligible
+  selection candidates.
+- Average 1.8 lambs born per ewe; lamb loss rate 0.1 before selection.
+- Cohort sizes (image_02): male lambs 6,466; female lambs 6,466; new breeding rams 129;
+  new breeding ewes 1,293; old breeding rams 340; old breeding ewes 5,892; active
+  breeding rams 469; active breeding ewes 7,185.
+- Selection: the best 2% of male lambs become new breeding rams; the best 20% of female
+  lambs become new breeding ewes. Active breeding cohorts = old (retained) + new
+  animals, all selected on EBV.
+- Phenotyping happens in the new breeding ram / ewe cohorts (own performance), AFTER the
+  main selection step — so a candidate's own phenotype is NOT available at the time it is
+  selected. Selection therefore relies on pedigree (Ped) or pedigree+genomic (ssGBLUP)
+  information from relatives.
+
+TRAITS
+- Two traits, each controlled by 1,000 purely additive QTL randomly drawn from the SNP
+  data; standardized to population mean 100, genetic variance 10.
+- Trait 1 = a HEALTH trait, heritability h2 = 0.1.
+- Trait 2 = a PRODUCTION trait, heritability h2 = 0.3.
+- Genetic correlation between the two traits = -0.1 (high-yield individuals slightly
+  more disease-susceptible); residual effects uncorrelated. Parameters taken from the
+  literature.
+- Selection is on a total merit index (TMI) with EQUAL weight on both traits.
+
+SCENARIOS (the decision — see optimization_task.json / Table 1)
+- Ped (reference): pedigree-based BLUP in every selection step; no genotyping.
+- ssGBLUP scenarios: single-step GBLUP in every selection step. A reference population is
+  seeded by genotyping all 469 active breeding rams at cycle 0; it then grows every cycle
+  by the newly selected+phenotyped animals (constant +129 males, and +1,293 females when
+  females are genotyped). No sliding base — the reference set only grows.
+  - GSTop25 / GSTop50: two-step selection — preselect the top 25% / 50% of male lambs by
+    their (parentally informed) ssGBLUP EBV, genotype only those, then reselect the top
+    2% as new rams.
+  - GS100: genotype all male lambs (no preselection step).
+  - GS100+Top25 / GS100+Top50 / GS100+100: as GS100, plus genotype the top 25% / 50% /
+    100% of female lambs.
+
+REPLICATION AND EVALUATION
+- 100 independent simulation runs per scenario for genetic gain and EBV accuracy.
+- 20 independent runs per scenario for inbreeding and heterozygosity.
+- Metrics: genetic gain (mean true breeding value per cohort, in genetic-SD units, scaled
+  to 0 at cycle 0), EBV accuracy (correlation between true breeding value and EBV),
+  inbreeding (average kinship of the breeding ram cohort), and average heterozygosity.
+- Significance between scenarios: paired two-sample Student's t-tests, p < 0.05.
+
+WHAT THE PROGRAMME IS OPTIMISING
+- Whether to move from pedigree-BLUP to ssGBLUP, and if so, how many / which lambs to
+  genotype, balancing genetic gain and accuracy against genotyping effort/cost, in a
+  low-input system where genotyping every animal is often unrealistic.
+
+NOTE ON THIS PACKAGE
+- This context describes the STRUCTURE of the programme and the DESIGN SPACE only.
+- image_01 = the simulation timeline (a flowchart: real genotypes -> 5-cycle founder
+  build-up -> 10-cycle pedigree-BLUP burn-in -> cycle 0 -> two scenario branches ->
+  cycle 10). image_02 = the cohort/selection scheme with cohort SIZES. Both are schematic
+  design illustrations; neither contains any genetic-gain, accuracy, inbreeding, or
+  ranking outcome. Those results are withheld here and kept only in the separate
+  literature-reference (reviewer) package.

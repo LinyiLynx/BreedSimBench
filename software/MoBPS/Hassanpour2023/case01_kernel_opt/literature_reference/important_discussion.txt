@@ -1,0 +1,113 @@
+IMPORTANT DISCUSSION — MoBPS_Hassanpour2023_kernel_opt (REVIEWER-ONLY, Part B)
+================================================================================
+Verbatim excerpts (English, exactly as printed in the paper) with short Chinese
+reviewer notes (中文备注). Hyphenation artifacts from the PDF (e.g. "con-
+sideration") are joined for readability; wording is otherwise unchanged.
+
+Source: Hassanpour A., Geibel J., Simianer H., Pook T. (2023). Optimization of
+breeding program design through stochastic simulation with kernel regression.
+G3 13(12):jkad217. DOI 10.1093/g3journal/jkad217. PMC10700053. CC BY.
+
+--------------------------------------------------------------------------------
+[1] TARGET-FUNCTION WEIGHT IS PROGRAM-SPECIFIC (Discussion, p8)
+VERBATIM:
+"In the example provided, the weighting between g and f was chosen arbitrarily,
+but in practice, this process requires more thoughtful consideration due to the
+limited options available. For example, a company focused on economic production
+may prioritize traits such as yield over f and may choose a lower weighting factor
+for f compared to a conservation breeding program, where the goal is to preserve
+genetic diversity, and thus the weighting factor for f can be higher."
+中文备注：目标函数 m = g - 50f 中的权重 50 是人为选定的。以生产为导向的公司会给
+近交惩罚 f 更小的权重（最优解偏向"增益角点"）；以保种为目标的项目会给 f 更大的权重
+（最优解偏向"低近交角点"）。这是理解"权重如何改变推荐方案"的关键。
+
+--------------------------------------------------------------------------------
+[2] CORNER SOLUTIONS AND SEARCH-SPACE BOUNDS (Methods/Discussion, p4)
+VERBATIM:
+"We chose to limit our consideration to this range as other designs are expected
+to be less efficient, and we excluded them to save computing time. If the optimal
+solution is found in a corner solution, these constraints may need to be adjusted
+and softened to ensure that the best solution will not be missed. Similarly, one
+could imagine practical limitations like a maximum housing capacity in the stable."
+中文备注：搜索区间 (100<=x2<=700, 3<=x3<=30) 是为省算力人为设定的。若最优解落在
+边界（角点），需要放宽约束以免错过更优方案。评审时要注意：单目标角点解正是落在
+x3 的上/下界（3 或 30）。
+
+--------------------------------------------------------------------------------
+[3] NUMBER OF SIMULATIONS VS RELIABILITY OF THE OPTIMUM (Results, p7)
+VERBATIM:
+"Identifying the global maxima and, or the target area for further iterations
+based on the simulation of the first iteration has a significant amount of variance,
+due to the inherent randomness of the stochastic simulation process. When just
+conducting 1,000 simulations, the estimated global maximum for m is estimated to be
+in a corner solution in 21% of all runs with 100 <= x2 <= 150 (Fig. 4a). Only 18% of
+all estimated global maxima fall within the range (130 <= x2 <= 210 and 15 <= x3 <= 21)
+that we chose for final investigation."
+中文备注：模拟次数越少，估计的最优点方差越大——1,000 次时只有 18% 落在最终目标窗口，
+且 21% 被误判到角点；随模拟数增加（10,000/20,000/60,000 → 33%/41%/56%）估计越可靠。
+这是"更多模拟 = 更可靠最优估计"的量化证据。
+
+--------------------------------------------------------------------------------
+[4] LINEAR INTERPOLATION IS INSUFFICIENT; KERNEL REGRESSION SMOOTHS THE SURFACE
+(Results "Optimization via visual inspection", p5-6)
+VERBATIM:
+"Despite conducting as many as 60,000 simulations, the approximated target function
+derived from linear interpolation did not exhibit the desired behavior. Thus, this
+makes the application of the standard optimization techniques very challenging
+(Fig. 2c). By applying kernel regression to the target function, we significantly
+improved its smoothness, and we observed the highest value for the target function
+at (2377,163,18), yielding the optimal value of 107.1139 (Fig. 2d)."
+中文备注：即使 60,000 次模拟，线性插值得到的曲面仍太"毛糙"，不适合标准优化算法；
+Nadaraya-Watson 核回归平滑后才能稳定定位最优点。这句同时给出了初始全空间最优
+(2377,163,18)、m=107.1139。【含答案，勿入 model_input】
+
+--------------------------------------------------------------------------------
+[5] THE TWO SINGLE-OBJECTIVE CORNER OPTIMA (Results, p6)
+VERBATIM:
+"When looking into the individual components of the target function, we observe that
+genetic gain is maximized by using as many test daughters as possible to ensure high
+prediction accuracy and minimizing the number of used selected sires for a high
+selection intensity (2425, 100, 3) with a genetic gain of 12.2 (Fig. 2a). On the
+contrary, minimizing average kinship involves selecting as many selected sires as
+possible from a smaller pool of test bulls (2425, 100, 30), resulting in an
+inbreeding coefficient of 0.022 (Fig. 2b)."
+中文备注：增益单目标角点 (2425,100,3) → 遗传增益 g=12.2；近交单目标角点 (2425,100,30)
+→ 近交系数 f=0.022。复合最优解的 x3≈19 正好位于这两个极端 (3 与 30) 之间。
+【含答案，勿入 model_input】
+
+--------------------------------------------------------------------------------
+[6] REALISM-VS-EFFICIENCY TRADE-OFF IN SIMULATION DESIGN (Discussion, p7-8)
+VERBATIM:
+"Simulation plays a vital role in understanding the complexities of breeding schemes,
+but creating an accurate and efficient simulation can be challenging. A realistic
+simulation must consider various factors such as genetics, environmental and
+management conditions, and other relevant considerations. However, including too much
+detail can make the simulation slow and difficult to run. It is crucial to consider
+the purpose of the simulation and the level of detail necessary to achieve that
+purpose."
+中文备注：模拟必须在真实度与计算效率间权衡；本文刻意用了简化的"玩具"奶牛例子来展示
+方法框架，而非追求生物学上的完整真实。评审时理解案例定位很重要。
+
+--------------------------------------------------------------------------------
+[7] BRUTE FORCE VS OPTIMIZATION ALGORITHMS / SCALABILITY (Results, p7)
+VERBATIM:
+"All reported optima were computed by brute-force calculation of all potential values
+of the target function. However, for large-scale optimization problems with numerous
+parameters, this approach becomes impractical. To address this, we employed various
+mathematical optimization techniques on both the plain target function obtained from
+linear interpolation and our suggested kernel regression."
+中文备注：本文所有最优解都是在平滑后的曲面上"暴力枚举"求得。参数更多时暴力不可行，
+故测试了 GA、DEoptim、GenSA、optimr 等算法（核回归曲面上均接近暴力解；GA/DEoptim 最好）。
+这为后续的 Hassanpour2025（进化算法）埋下伏笔。
+
+--------------------------------------------------------------------------------
+[8] COMPUTE FOOTPRINT (Methods, p4)
+VERBATIM:
+"Simulations were performed on the single core and required ~19 min and 5GB RAM peak
+memory usage per simulation (MoBPS Version: 1.10.40)."
+中文备注：每次模拟单核约 19 分钟、峰值内存 5GB（MoBPS v1.10.40，Intel Xeon 2.3 GHz）。
+用于评估复现成本；60,000 次模拟即为可观算力。
+
+================================================================================
+NOTE: All bracketed numeric coordinates and gain/inbreeding values above are the
+published ANSWERS. Reviewer-only. Do NOT copy into model_input/.

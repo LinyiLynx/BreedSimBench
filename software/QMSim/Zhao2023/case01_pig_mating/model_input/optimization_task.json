@@ -1,0 +1,40 @@
+{
+  "case_id": "QMSim_Zhao2023_pig_mating",
+  "objective": "After genomic selection of parents, choose the mating scheme that best balances continued genetic gain against the accumulation of inbreeding in a pig breeding program over five generations. Compare traditional mating schemes against genomic mating (optimal mate allocation) under several trait heritabilities.",
+  "decision_variable": "mating_scheme applied to the genomically selected parents",
+  "candidate_options": [
+    "RAND: random mating of the selected 30 sires and 900 dams (no sib restriction)",
+    "P_ASSORT: positive assortative mating (best sire x best dams by GEBV rank, and so on)",
+    "N_ASSORT: negative assortative mating (best sire x worst dams by GEBV rank, and so on)",
+    "GM_G_Gain: genomic mating using a VanRaden SNP-based genomic relationship matrix (G), objective focused on maximizing genetic gain",
+    "GM_G_Inb: genomic mating using a VanRaden SNP-based G, objective focused on minimizing inbreeding",
+    "GM_GROH_Gain: genomic mating using an ROH (run-of-homozygosity) segment-based relationship matrix (G_ROH), objective focused on maximizing genetic gain",
+    "GM_GROH_Inb: genomic mating using an ROH segment-based G_ROH, objective focused on minimizing inbreeding"
+  ],
+  "selection_strategies": "Parents are pre-selected by truncation on GEBV (top 30 sires and 900 dams). GEBV are re-estimated each generation with a BayesB model, using the previous two generations as the training/reference population. Genomic mating (GM) then solves an optimal mate-allocation problem with the R package TrainSel (sires=30, dams=900, mating combinations=900; genetic-algorithm population size 200; 800 iterations). The GM objective jointly considers a Gain(P) term and an Inbreeding(P) term; each GM variant is run twice, once emphasizing maximum gain and once emphasizing minimum inbreeding, and under two relationship matrices (SNP-based G and ROH-based G_ROH).",
+  "primary_metric": "rate_of_genetic_gain_dG (average per-generation increase in mean GEBV over generations 1-5) AND rate_of_inbreeding_dF (dF = 1 - exp(beta), beta = slope of ln(1-F) on generation)",
+  "secondary_metrics": [
+    "mean GEBV per generation",
+    "mean pedigree inbreeding coefficient F_ped per generation",
+    "genomic (SNP-based) inbreeding coefficient F_GRM"
+  ],
+  "trait": "Three unlinked additive traits simulated per individual, each with phenotypic variance 1000; heritability varied as a factor (0.1, 0.3, 0.5). QTL additive effects sampled from a gamma distribution (shape alpha = 0.4); QTL explain 100% of the genetic variance.",
+  "species": "Pig (Sus scrofa); simulated population plus an empirical purebred Large White validation population",
+  "breeding_program_type": "Nucleus genomic-selection breeding scheme with discrete non-overlapping generations; genomic mating (optimal mate allocation) applied after genomic selection of parents",
+  "simulation_engine": "QMSim (foundation and initial reference population simulation of pedigree + genome, LD and mutation-drift equilibrium); downstream selection, mate allocation, and evaluation scripted in R (rrBLUP, optiSel, TrainSel, BayesB)",
+  "simulation_horizon": "5 discrete generations of selection + mating per scenario",
+  "replication": "5 replicates per scenario (simulation study)",
+  "scenario_count": 21,
+  "scenario_definition": "scenario_count = 7 mating schemes x 3 heritabilities (0.1, 0.3, 0.5) = 21 simulated scenarios, each evaluated for both dG and dF. In addition, the 7 mating schemes are re-run on one empirical Large White pig dataset (litter size 16, ~8.07 dams per sire) as an external validation.",
+  "constraints_and_assumptions": [
+    "No overlap between generations",
+    "Homogeneous environmental variance across generations",
+    "Every individual has a phenotypic value for all 3 traits",
+    "Litter size = 10 in the simulation study (16 in the empirical validation)",
+    "30 sires and 900 dams selected as parents each generation",
+    "Reference/training population for genomic prediction = the previous two generations only",
+    "Genome: 18 chromosomes of 100 cM each; 1,700 SNP markers/chr (30,600 SNP total) and 17 QTL/chr (306 QTL total), biallelic, evenly distributed",
+    "Marker and QTL mutation rate 2.5e-5 in the historical population"
+  ],
+  "expected_output": "A recommendation of which mating scheme to apply after genomic selection, and how the ranking of schemes on genetic gain versus inbreeding control depends on trait heritability and on the choice of relationship matrix (SNP-based vs ROH-based). The recommendation should state the gain-vs-inbreeding trade-off each scheme achieves and whether genomic mating outperforms the three traditional schemes."
+}

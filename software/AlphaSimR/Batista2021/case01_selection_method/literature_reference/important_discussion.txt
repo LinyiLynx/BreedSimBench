@@ -1,0 +1,8 @@
+Reviewer-only discussion - AlphaSimR_Batista2021.case01_selection_method
+
+Source-supported winner: index
+
+[index] Higher terminal index-trait genetic value under 0.99 accuracy; the source reports roughly a 4 percent advantage.
+[independent_culling_optimal] Lower under 0.99 accuracy, but the source states the two lead to comparable gains once culling levels are optimal.
+
+This file is reviewer evidence and is never model input.

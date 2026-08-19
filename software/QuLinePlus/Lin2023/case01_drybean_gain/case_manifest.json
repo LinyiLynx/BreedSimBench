@@ -1,0 +1,14 @@
+{
+  "schema_version": "AI4B-more-real-cases-v2.0",
+  "case_id": "QuLinePlus_Lin2023_drybean_gain",
+  "engine_group": "QuLinePlus",
+  "simulation_engine": "QuLinePlus",
+  "source_kind": "peer-reviewed publication or primary scientific proceedings record",
+  "source_url": "https://doi.org/10.1007/s00122-023-04244-x",
+  "doi": "10.1007/s00122-023-04244-x",
+  "curation_date": "2026-07-27",
+  "model_input_answer_withheld": true,
+  "source_bundle_status": "LINK_ONLY_VERIFIED",
+  "result_extraction_status": "NOT_TRANSCRIBED",
+  "candidate_count": 3
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "ADAM_Liu2019_resource_demo",
+  "engine_group": "ADAM",
+  "simulation_engine": "ADAM",
+  "doi": "10.3389/fpls.2018.01926",
+  "source_url": "",
+  "candidate_count": 3,
+  "decision_variable": "Breeding plan / deployment of genomic information and speed breeding: (A) phenotypic selection, (B) genomic selection (GEBV from F5, after a 10-year phenotypic burn-in), or (C) speed breeding with genomic information (as B but F1-F4 advanced within one year).",
+  "model_input_answer_withheld": true
+}

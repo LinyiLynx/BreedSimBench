@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "DeltaGen.Jahufer2018.case01_ryegrass_strategy",
+  "software": "DeltaGen",
+  "study_id": "Jahufer2018",
+  "case_dir": "case01_ryegrass_strategy",
+  "source_collection": "more_real_v2",
+  "original_case_id": "DeltaGen_Jahufer2018_ryegrass_strategy",
+  "doi": "10.2135/cropsci2017.07.0456",
+  "source_url": "https://doi.org/10.2135/cropsci2017.07.0456",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "DeltaGen",
+  "granularity": "paper_level"
+}

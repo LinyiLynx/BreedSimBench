@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR-MoBPS.Hassanpour2025.case01_ea_wheat",
+  "software": "AlphaSimR-MoBPS",
+  "study_id": "Hassanpour2025",
+  "case_dir": "case01_ea_wheat",
+  "source_collection": "more_real_v1",
+  "original_case_id": "AlphaSimR-MoBPS_Hassanpour2025_ea_wheat",
+  "doi": "10.1101/2025.05.01.651521**",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR-MoBPS",
+  "granularity": "paper_level"
+}

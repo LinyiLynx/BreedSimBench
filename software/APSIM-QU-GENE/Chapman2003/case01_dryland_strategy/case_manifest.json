@@ -1,0 +1,14 @@
+{
+  "schema_version": "AI4B-more-real-cases-v2.0",
+  "case_id": "APSIM-QUGENE_Chapman2003_dryland_strategy",
+  "engine_group": "APSIM-QU-GENE",
+  "simulation_engine": "APSIM-Sorg + QU-GENE",
+  "source_kind": "peer-reviewed publication or primary scientific proceedings record",
+  "source_url": "https://doi.org/10.2134/agronj2003.9900",
+  "doi": "10.2134/agronj2003.9900",
+  "curation_date": "2026-07-27",
+  "model_input_answer_withheld": true,
+  "source_bundle_status": "LINK_ONLY_VERIFIED",
+  "result_extraction_status": "NOT_TRANSCRIBED",
+  "candidate_count": 3
+}

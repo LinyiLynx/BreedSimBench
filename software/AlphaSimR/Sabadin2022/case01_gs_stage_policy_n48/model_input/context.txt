@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Sabadin2022
+
+Publication: Long-term genetic gain and genetic diversity in simulated rice breeding schemes using genomic selection
+Engine: AlphaSimR
+Species or population: rice
+
+Program and simulation details:
+- Figure 1 defines Trad, GSF2, GSF2SF4 and GSF4 and shows the selection stages.
+- Drift is a negative random-selection control rather than a breeder decision candidate.
+- Use the Methods definition of one calendar year per GSF2 cycle and compare every candidate at the common ten-year horizon.
+
+Atomicity boundary:
+- The only candidate-varying field is `gs_stage_policy`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining all recurrent breeding schemes and their selection stages.

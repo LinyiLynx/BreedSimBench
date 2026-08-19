@@ -1,0 +1,77 @@
+SIMULATION CONTEXT - Commercial wheat program: PS vs GS vs speed breeding (ADAM-Plant)
+
+================================================================================
+SIMULATION ENGINE
+================================================================================
+ADAM-Plant (Liu et al., 2019) - stochastic simulation software for self- and cross-pollinated
+crop breeding programs. Models a population of plants from molecular (QTL/marker) to phenotypic
+level; supports parallel/overlapping breeding cycles, genomic selection, speed breeding, multiple
+correlated traits, genotype-by-environment interaction (via a multi-trait approach), plot sizes,
+and different selection strategies and units. Finite-locus genetic model.
+
+================================================================================
+FOUNDER GENOME
+================================================================================
+- Founder population built from a stored real commercial wheat data set (Cericola et al., 2017):
+  988 individual genomes from three breeding cycles (330 F6 lines/cycle; ~60 parents crossed per
+  cycle then five generations of selfing).
+- 9582 markers across the genome; as no QTL information was available, 1039 of the 9582 loci were
+  randomly assigned as QTL and the remaining 8543 loci used as markers for breeding-value
+  prediction.
+- The real data set fixes a realistic population structure and linkage-disequilibrium structure.
+
+================================================================================
+TRAITS (three correlated traits, recorded at different stages)
+================================================================================
+- BVP = breeder's visual preference : heritability h2 = 0.1 (recorded early in the cycle).
+- YP  = yield at preliminary yield trial : plot heritability h2_plot = 0.2 (recorded at F5;
+  one replicate, sparse plots, reduced phenotyping - its main role is seed increase).
+- YA  = yield at advanced yield trial : plot heritability h2_plot = 0.3 (recorded at F6 and F7;
+  multi-location dense yield plots). YA is the BREEDING GOAL.
+- Genetic variance of each trait standardised to 1.
+- Genotype-by-environment interaction handled by treating F5 yield (YP) and F6/F7 yield (YA) as
+  distinct correlated traits.
+- The YP-YA genetic correlation is the factor varied (0.1, 0.3, 0.5, 0.7); BVP-yield genetic
+  correlation fixed at 0 in every scenario.
+
+================================================================================
+BREEDING PROGRAM STRUCTURE (one cycle = F1 -> F8; see input_images/)
+================================================================================
+- 25-year commercial program; a new breeding cycle is initiated every year (parallel overlapping
+  cycles), so information can flow between cycles.
+- Each cycle: select 20 parental lines and cross; then seven generations of selfing to F8.
+  In the first seven cycles the 20 parents are sampled (without replacement) from the 988 stored
+  genomes; thereafter parents come from previous cycles.
+- Within-cycle selection (conventional PS cycle, Figure in input_images):
+    F4 -> F5 : 225 F4-derived lines are the selection candidates in F5 (single-seed descent).
+    F5 -> F6 : 75 of the 225 lines selected (preliminary yield trial, YP).
+    F6 -> F7 : 30 lines selected (advanced yield trial, YA).
+    F7 -> F8 : 5 best lines selected; F8 is the final product.
+
+================================================================================
+THE THREE BREEDING PLANS TO COMPARE
+================================================================================
+- Plan A (PS): 25-year program, one generation/year, phenotypic selection throughout.
+- Plan B (GS): identical program; first 10 years a phenotypic burn-in (as plan A), then from year
+  11 selection from F5 onward uses genomic estimated breeding values (GEBV) predicted from
+  genome-wide markers and a training population of previously genotyped+phenotyped lines.
+- Plan C (SPB, speed breeding + GS): identical to plan B except generations F1-F4 are advanced
+  within one year instead of four (rapid generation cycling), shortening the cycle.
+
+================================================================================
+EVALUATION PROTOCOL
+================================================================================
+- Each plan replicated 60 times.
+- Primary metric: rate of genetic gain for YA over generations 11-25 (per-year genetic gain in
+  standardized genetic-variance units).
+- Also record additive genetic variance for YA at generation 25 (variance remaining for future
+  selection).
+- Consider the compute/resource cost of each plan (speed breeding requires additional
+  generation-advancement infrastructure).
+
+================================================================================
+DECISION TO SUPPORT
+================================================================================
+Rank PS vs GS vs speed breeding for rate of genetic gain in YA; characterise the end-of-program
+genetic-variance trade-off; and describe how the recommendation and the size of the differences
+depend on the YP-YA genetic correlation.

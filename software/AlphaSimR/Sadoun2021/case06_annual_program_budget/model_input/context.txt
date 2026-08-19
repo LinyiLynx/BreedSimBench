@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Sadoun2021
+
+Publication: Integrating genomic selection and mating optimisation in a winter wheat breeding scheme under a fixed budget
+Engine: AlphaSimR-family custom R pipeline
+Species or population: winter bread wheat (Triticum aestivum L.)
+
+Program and simulation details:
+- The annual budget determines feasible cross, DH, genotyping, seed-multiplication and field-trial counts.
+- Table 2 reports the marginal budget effect over 18,000 source records per budget level.
+- The budget factor is evaluated with the same balanced marginal-comparison design as the other economic factors; reviewer-side statistics are withheld from model input.
+
+Atomicity boundary:
+- The only candidate-varying field is `average_annual_program_budget`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the breeding stages to which the annual operating budget is allocated.

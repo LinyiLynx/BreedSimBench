@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "SelAction.Gunia2013.case01_creole_goat_parasites",
+  "software": "SelAction",
+  "study_id": "Gunia2013",
+  "case_dir": "case01_creole_goat_parasites",
+  "source_collection": "more_real_v2",
+  "original_case_id": "SelAction_Gunia2013_creole_goat_parasites",
+  "doi": "10.2527/jas.2011-5071",
+  "source_url": "https://doi.org/10.2527/jas.2011-5071",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "SelAction",
+  "granularity": "paper_level"
+}

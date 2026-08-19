@@ -1,0 +1,60 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Taagen2022.case03_relationship_matrix",
+  "objective": "Under 20x recombination, polygenic high-heritability traits and strong repulsion, should genomic prediction calculate relationships from genome-wide marker genotypes or causal-variant genotypes to maximize marginal cycle-10 genetic gain?",
+  "decision_variable": "genomic_relationship_matrix_source",
+  "decision_variable_definition": {
+    "id": "genomic_relationship_matrix_source",
+    "type": "categorical",
+    "unit": "relationship-matrix basis",
+    "description": "Observed genome-wide marker scores or causal-QTL genotypes used to calculate relationships for genomic prediction."
+  },
+  "primary_metric": "marginal_cycle10_genetic_gain; marginal mean across the source's matched map-type and QTL-definition blocks; wheat doubled-haploid genomic-selection population; genomic-selection cycle 10",
+  "primary_metric_definition": {
+    "id": "marginal_cycle10_genetic_gain",
+    "statistic": "marginal mean across the source's matched map-type and QTL-definition blocks",
+    "population": "wheat doubled-haploid genomic-selection population",
+    "measurement_time": "genomic-selection cycle 10",
+    "direction": "maximize",
+    "unit": "source genetic-gain units"
+  },
+  "secondary_metrics": [
+    "prediction accuracy",
+    "linkage disequilibrium decay",
+    "additive genetic variance"
+  ],
+  "trait": "additive polygenic wheat trait",
+  "species": "bread wheat (Triticum aestivum L.)",
+  "breeding_program_type": "doubled-haploid wheat recurrent genomic-selection program with controlled recombination",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Source-defined phenotypic burn-in followed by 10 cycles of genomic selection.",
+  "replication": "100 stochastic simulation replicates per parameter setting",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the full 26-founder population, 200 QTL per chromosome, heritability 0.8, high-repulsion scenario 4 and 20x recombination.",
+      "Retain the source's matched genetic-map-type and random/deleterious-QTL blocks in the marginal comparison.",
+      "Use the same rolling training-population update and genomic-selection intensity.",
+      "Keep all genome, burn-in and 100 replicate draws matched.",
+      "Vary only the genotype source used to calculate the relationship matrix."
+    ],
+    "candidate_effect_boundary": "Only genomic_relationship_matrix_source may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "GW_markers",
+      "description": "Relationship matrix calculated from the genome-wide SNP marker panel."
+    },
+    {
+      "id": "CV_causal_variants",
+      "description": "Relationship matrix calculated directly from causal-variant genotypes."
+    }
+  ],
+  "candidate_count": 2
+}

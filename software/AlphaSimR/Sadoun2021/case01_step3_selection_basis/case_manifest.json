@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Sadoun2021.case01_step3_selection_basis",
+  "publication_id": "AlphaSimR_Sadoun2021",
+  "atomic_case_number": 1,
+  "atomic_question_slug": "step3_selection_basis",
+  "grade": "C",
+  "grade_reason": "Faithful execution requires explicit doubled-haploid production, the paper's multi-stage wheat trial topology, and candidate-dependent cost-balanced population resizing. Those biological transitions and economic coupling are not representable by the current production architecture.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR-family custom R pipeline",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.20900/cbgg20210008",
+  "doi": "10.20900/cbgg20210008",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 1,
+  "literature_answer_status": "STATISTICALLY_NONSEPARATED_TIE",
+  "literature_scenario_statuses": []
+}

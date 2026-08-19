@@ -1,0 +1,36 @@
+Breeding-program decision: genomic-selection stage policy in a rice program with 48 selections
+Species or population: rice
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+With 48 recycled parents and no extra F2 sib recross, which declared GS-stage policy maximizes ten-year response to selection?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: gs_stage_policy
+- Decision type: categorical
+- Unit: program
+- Candidate levels:
+  - Trad: Traditional phenotypic selection after SSD to F6.
+  - GSF2: Genomic selection at F2 and immediate parent recycling.
+  - GSF2SF4: Within-family genomic selection at F2 followed by phenotypic selection at F4.
+  - GSF4: Genomic selection at F4 after rapid generation advance.
+- Direction: maximize
+- Primary endpoint: ten_year_response_to_selection; mean response across replicates; recycled parental group; common ten-year breeding horizon
+- Endpoint unit: genetic-gain units per ten-year horizon
+- Simulation horizon: Five traditional burn-in cycles totaling 20 years, followed by declared recurrent cycles sufficient to evaluate a common ten-year horizon; long-term diagnostics continue for 20 cycles.
+
+Common candidate-invariant conditions:
+- Use 48 recycled parental lines and 30 crosses per cycle.
+- Produce 230 F2 plants per cross and use the declared SSD or rapid-generation-advance schedule.
+- Use the fixed initial 1,536-line training set, RR-BLUP, 360 QTN and the 994-marker panel.
+- Do not add the extra sib-recross event studied separately in case02.
+- Use 100 stochastic replicates.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

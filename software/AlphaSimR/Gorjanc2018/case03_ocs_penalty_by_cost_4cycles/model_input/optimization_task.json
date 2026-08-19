@@ -1,0 +1,138 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Gorjanc2018.case03_ocs_penalty_by_cost_4cycles",
+  "objective": "At four recurrent OCS cycles per year, which evaluated penalty degree maximizes the year-20 genetic mean of doubled-haploid lines under each cost regime?",
+  "decision_variable": "ocs_penalty_degree",
+  "decision_variable_definition": {
+    "id": "ocs_penalty_degree",
+    "type": "categorical",
+    "unit": "degrees",
+    "description": "AlphaMate trade-off angle between maximal gain and minimal group coancestry."
+  },
+  "primary_metric": "year20_dh_genetic_mean; mean across replicates; doubled-haploid lines in product development; year 20",
+  "primary_metric_definition": {
+    "id": "year20_dh_genetic_mean",
+    "statistic": "mean across replicates",
+    "population": "doubled-haploid lines in product development",
+    "measurement_time": "year 20",
+    "direction": "maximize",
+    "unit": "initial genic standard deviations"
+  },
+  "secondary_metrics": [
+    "realized effective population size",
+    "efficiency"
+  ],
+  "trait": "simulated additive breeding value",
+  "species": "bread wheat",
+  "breeding_program_type": "two-part rapid recurrent genomic-selection wheat program with OCS",
+  "simulation_engine": "AlphaSimR with AlphaMate for optimal cross selection",
+  "simulation_horizon": "Twenty-year burn-in followed by 20 years with four OCS cycles per year.",
+  "replication": "10 independent stochastic replicates per penalty and scenario",
+  "evaluation_scenario_count": 2,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Fix TwoPartOCS and four recurrent cycles per year.",
+      "Keep founders, trait, burn-in, annual training update and ten replicates identical."
+    ],
+    "candidate_effect_boundary": "Only ocs_penalty_degree may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "constrained_4cycles",
+      "label": "constrained OCS at four cycles per year",
+      "fixed_conditions": [
+        "Use 16 crosses and 160 candidates per cycle.",
+        "Retain the source contribution bounds and male-by-female crossing constraint."
+      ]
+    },
+    {
+      "id": "unconstrained_4cycles",
+      "label": "unconstrained OCS at four cycles per year",
+      "fixed_conditions": [
+        "Use 64 crosses and 640 candidates per cycle.",
+        "Retain the source contribution bounds and male-by-female crossing constraint."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "1",
+      "description": "1 degree."
+    },
+    {
+      "id": "5",
+      "description": "5 degrees."
+    },
+    {
+      "id": "10",
+      "description": "10 degrees."
+    },
+    {
+      "id": "15",
+      "description": "15 degrees."
+    },
+    {
+      "id": "20",
+      "description": "20 degrees."
+    },
+    {
+      "id": "25",
+      "description": "25 degrees."
+    },
+    {
+      "id": "30",
+      "description": "30 degrees."
+    },
+    {
+      "id": "35",
+      "description": "35 degrees."
+    },
+    {
+      "id": "40",
+      "description": "40 degrees."
+    },
+    {
+      "id": "45",
+      "description": "45 degrees."
+    },
+    {
+      "id": "50",
+      "description": "50 degrees."
+    },
+    {
+      "id": "55",
+      "description": "55 degrees."
+    },
+    {
+      "id": "60",
+      "description": "60 degrees."
+    },
+    {
+      "id": "65",
+      "description": "65 degrees."
+    },
+    {
+      "id": "70",
+      "description": "70 degrees."
+    },
+    {
+      "id": "75",
+      "description": "75 degrees."
+    },
+    {
+      "id": "80",
+      "description": "80 degrees."
+    },
+    {
+      "id": "85",
+      "description": "85 degrees."
+    }
+  ],
+  "candidate_count": 18
+}

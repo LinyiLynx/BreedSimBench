@@ -1,0 +1,25 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_Dubey2024.case05_epr_corr0p5_ic_stage",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "fig1.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 1 methods schematic defining the PYT, AYT and EYT intercrop-testing entry-stage alternatives.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values"
+    }
+  ],
+  "joint_interpretation": {
+    "required": false,
+    "instruction": "Interpret the active design image with prompt.txt and context.txt."
+  }
+}

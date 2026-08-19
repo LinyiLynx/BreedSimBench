@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Muleta2019.case01_sorghum_gs",
+  "software": "AlphaSimR",
+  "study_id": "Muleta2019",
+  "case_dir": "case01_sorghum_gs",
+  "source_collection": "more_real_v2",
+  "original_case_id": "AlphaSimR_Muleta2019_sorghum_gs",
+  "doi": "10.1534/g3.118.200932",
+  "source_url": "https://doi.org/10.1534/g3.118.200932",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "bad_figure",
+  "original_engine": "AlphaSimR",
+  "granularity": "paper_level"
+}

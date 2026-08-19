@@ -1,0 +1,34 @@
+Breeding-program decision: genomic versus pedigree-based long-term selection in a layer line
+Species or population: laying hens
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+After a shared 10-year pedigree-selection burn-in, does genomic truncation selection using ssGBLUP or continued pedigree truncation selection using BLUP maximize genetic gain at the end of the 20-year evaluation when 120 sires, random mating and equal contributions are fixed?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: selection_information_system
+- Decision type: categorical
+- Unit: selection system
+- Candidate levels:
+  - PTS_BLUP: Conventional pedigree truncation selection using BLUP.
+  - GTS_ssGBLUP: Genomic truncation selection using single-step GBLUP.
+- Direction: maximize
+- Primary endpoint: terminal_genetic_gain; mean across biological simulation replicates; 14,040 male and female selection candidates in the last evaluation generation; year 30, after 20 evaluation years following the 10-year burn-in
+- Endpoint unit: burn-in terminal genetic standard deviations
+- Simulation horizon: 10-year shared burn-in followed by 20 years of strategy evaluation (30 years total).
+
+Common candidate-invariant conditions:
+- Branch both candidates from the same 10-year PTS burn-in state, normalized to mean 0 and genetic standard deviation 1.
+- Use 1,080 dams and 120 sires per generation.
+- Mate selected parents at random with equal contributions.
+- Keep the three-trait layer breeding objective, genome, phenotyping, candidate numbers and random seeds matched.
+- Evaluate ten biological simulation replicates.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

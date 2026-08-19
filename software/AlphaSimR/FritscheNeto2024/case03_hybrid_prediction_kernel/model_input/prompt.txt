@@ -1,0 +1,50 @@
+Breeding-program decision: additive versus additive-plus-dominance hybrid prediction
+Species or population: hybrid rice (Oryza sativa L.)
+
+Required design image input: `fig3.jpg`.
+Use the image as the methods diagram for genomic single-cross prediction and recurrent parent feedback; it contains no decision answer.
+
+Decision question:
+Within a fixed size-III genomic two-pool program, does including marker-derived dominance effects in the hybrid-prediction model improve the mean true total genetic value of all 1,152 obtained hybrids after recurrent cycle 20 relative to an additive-only model?
+
+Program design held fixed for every candidate:
+- The candidate-invariant initial population contains 3,000 unique diploid inbred founders with 12 chromosome pairs, 360 QTN and 996 non-overlapping SNP markers. The fixed true simulated trait-generation mechanism is additive plus dominance for both candidates: sample signed additive-effect magnitudes from a gamma distribution with shape 1; sample one dominance degree per QTN from a normal distribution with mean 0.22 and variance 0.26; set each dominance effect to the absolute additive effect at that QTN multiplied by its dominance degree; and scale additive and dominance effects jointly to initial total genetic variance 1. Set the initial residual variance so broad-sense heritability is 0.53 and narrow-sense heritability is 0.50; do not add epistasis. This true trait mechanism is fixed and is distinct from the candidate-varying fitted prediction kernel.
+- From the historical founders, select the shared `base_candidate_line_count` declared in every candidate configuration on observed phenotype, evaluate once the declared `base_full_diallel_hybrid_count` unordered hybrids covering every distinct pair of those lines, rank those hybrids directly on their observed phenotype, and recover the declared `initial_parents_per_pool` unique female and male parents from the leading hybrids as the initial female/CMS and male/restorer pools. Establish the declared `initial_testers_per_pool` tester identities in each pool from parent identities in the leading base hybrids; do not estimate GCA or SCA for this base construction.
+- Run three shared traditional reciprocal-recurrent-selection burn-in cycles at size I: develop 64 current lines per pool, cross them to three reciprocal-pool testers to obtain and phenotype 384 hybrids once, rank those same observed hybrid records directly, and recover ten recurrent parents per pool. Clone both candidates from the same complete checkpoint within each replicate.
+- Each genomic cycle develops the `current_lines_per_pool` quantity declared in the candidate configuration as fully inbred current lines in each pool and, before observing any current-cycle hybrid, fits the candidate-declared hybrid GBLUP from the training window completed through the preceding cycle. Enumerate and predict the declared `enumerated_crosses` complete inter-pool single crosses with that fitted model, select the declared `obtained_hybrids` subset by prediction, phenotype that already-materialized subset exactly once, rank those same observed hybrid records directly, and recover the declared `retained_parents_per_pool` unique recurrent parent identities in each pool. Do not estimate GCA or SCA.
+- Preserve the predicted selected-cross set, its female/male parent identities, the resulting 1,152 field-observed hybrids and their phenotype records as one lineage-bound observation. Reuse those exact records for direct hybrid ranking, parent recovery, the later training update and the terminal metric; do not phenotype an unreproduced selected set a second time or replace it with an unrelated generic multi-environment population.
+- Initialize both candidates from the same 384 once-observed HO testcross hybrids produced in the final shared size-I burn-in cycle. Fit the current model only from records completed before current selection. Only after the current cycle's prediction, selection and one field observation may the new 1,152 records enter training; then remove the oldest cohort, retain the latest three breeding-cycle cohorts, and use that completed window for the next cycle's refit. Current-cycle observations may never train the model used to select that same cycle.
+- Keep training observations, marker panel, line development, selection intensity, cycle length, genomic update timing and CMS/restorer roles identical. The complete obtained-hybrid population is the cycle output scored here; no downstream product-stage funnel is part of this decision. True total genetic value is available only for the terminal metric and monitoring.
+
+Candidate realization:
+- gblup: fit and use an additive-only hybrid GBLUP, with marker-derived additive features and no fitted dominance features.
+- additive_dominance_hybrid_prediction: fit and use an additive-plus-dominance hybrid GBLUP, with both marker-derived additive and dominance features.
+Only the fitted prediction kernel may differ; the simulated true architecture remains identical.
+
+Candidate configuration columns: {"prediction_model":{"value_type":"categorical","unit":"category"},"current_lines_per_pool":{"value_type":"integer","unit":"count"},"enumerated_crosses":{"value_type":"integer","unit":"count"},"obtained_hybrids":{"value_type":"integer","unit":"count"},"retained_parents_per_pool":{"value_type":"integer","unit":"count"},"base_candidate_line_count":{"value_type":"integer","unit":"count"},"base_full_diallel_hybrid_count":{"value_type":"integer","unit":"count"},"initial_parents_per_pool":{"value_type":"integer","unit":"count"},"initial_testers_per_pool":{"value_type":"integer","unit":"count"},"training_window_cycles":{"value_type":"integer","unit":"count"},"obtained_hybrid_observation_policy":{"value_type":"categorical","unit":"category"},"hybrid_selection_policy":{"value_type":"categorical","unit":"category"},"recurrent_parent_recovery_policy":{"value_type":"categorical","unit":"category"},"training_update_timing":{"value_type":"categorical","unit":"category"}}
+Candidate configuration row "gblup": {"prediction_model":"additive_hybrid_gblup","current_lines_per_pool":192,"enumerated_crosses":36864,"obtained_hybrids":1152,"retained_parents_per_pool":30,"base_candidate_line_count":384,"base_full_diallel_hybrid_count":73536,"initial_parents_per_pool":10,"initial_testers_per_pool":3,"training_window_cycles":3,"obtained_hybrid_observation_policy":"phenotype_once_and_reuse_same_records","hybrid_selection_policy":"predict_all_before_current_observation_then_rank_same_observed_selected_hybrids_directly_no_gca_or_sca","recurrent_parent_recovery_policy":"recover_30_unique_parent_ids_per_pool_from_ranked_observed_hybrids","training_update_timing":"append_current_records_only_after_current_selection_for_next_cycle"}
+Candidate configuration row "additive_dominance_hybrid_prediction": {"prediction_model":"additive_plus_dominance_hybrid_gblup","current_lines_per_pool":192,"enumerated_crosses":36864,"obtained_hybrids":1152,"retained_parents_per_pool":30,"base_candidate_line_count":384,"base_full_diallel_hybrid_count":73536,"initial_parents_per_pool":10,"initial_testers_per_pool":3,"training_window_cycles":3,"obtained_hybrid_observation_policy":"phenotype_once_and_reuse_same_records","hybrid_selection_policy":"predict_all_before_current_observation_then_rank_same_observed_selected_hybrids_directly_no_gca_or_sca","recurrent_parent_recovery_policy":"recover_30_unique_parent_ids_per_pool_from_ranked_observed_hybrids","training_update_timing":"append_current_records_only_after_current_selection_for_next_cycle"}
+
+Metric and replication:
+- Score the arithmetic mean true total genetic value of the complete 1,152 obtained-hybrid population after recurrent cycle 20.
+- Run 100 paired stochastic replicates with candidate-independent common replicate seeds. Report a statistically unresolved comparison as non-separated rather than forcing a biological winner.
+
+Authoritative optimization request:
+Decision mode: benchmark_ranking
+Parameter ID: hybrid_prediction_kernel
+Value type: categorical
+Parameter unit: category
+Causal scope: fixed effects represented in the genomic hybrid-prediction kernel
+Candidate levels: gblup; additive_dominance_hybrid_prediction
+Direction: maximize
+Metric ID: all_ho_hybrid_true_total_genetic_value
+Metric statistic: absolute_final_mean
+Metric population ID: obtained_hybrid_population
+Metric measurement time: after_recurrent_cycle_20
+Metric trait: true_total_genetic_value
+Metric baseline mode: none
+Metric unit: genetic_value_units
+Minimum practical difference: 0 genetic_value_units
+
+Required response:
+Realize only the prediction kernel, keep all shared conditions identical, compare candidates using the primary metric with paired uncertainty, and report secondary diagnostics separately.

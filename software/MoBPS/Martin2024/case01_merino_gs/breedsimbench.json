@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "MoBPS.Martin2024.case01_merino_gs",
+  "software": "MoBPS",
+  "study_id": "Martin2024",
+  "case_dir": "case01_merino_gs",
+  "source_collection": "more_real_v1",
+  "original_case_id": "MoBPS_Martin2024_merino_gs",
+  "doi": "10.1111/jbg.12897",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "MoBPS",
+  "granularity": "paper_level"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "breedSimulatR_Diot2023_bayesian_budget",
+  "engine_group": "breedSimulatR",
+  "simulation_engine": "breedSimulatR",
+  "doi": "10.3389/fpls.2022.1050198",
+  "source_url": "",
+  "candidate_count": 2,
+  "decision_variable": "PRIMARY: which black-box optimiser (Bayesian vs random) chooses the free recurrent-genomic-selection scheme parameters; SECONDARY: the four continuous scheme parameters (iinit, i, Brep, phenop) each optimiser sets, under a fixed budget/cost model.",
+  "model_input_answer_withheld": true
+}

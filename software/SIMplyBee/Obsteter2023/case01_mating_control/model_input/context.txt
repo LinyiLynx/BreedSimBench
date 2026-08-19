@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: SIMplyBee_Obsteter2023_mating_control
+engine: SIMplyBee
+species_or_population: honeybees
+breeding_program_type: queen selection with polyandry, mating stations, and colony-level phenotypes
+trait: colony-level quantitative breeding objective
+simulation_horizon: multiple honeybee breeding cycles
+replication_semantics: stochastic replicates in package case studies
+
+DECISION
+mating-station drone-source design and timing of queen selection
+
+CANDIDATE STRATEGIES
+- uncontrolled_mating: allow queens to mate from the background population
+- single_source_mating_station: stock a mating station from one selected drone-producing source
+- multi_source_mating_station: use multiple selected drone-producing colonies at the station
+
+SCENARIO AXES
+- mating control
+- drone-source number
+- queen-selection timing
+
+FIXED DESIGN
+- haplodiploid inheritance and polyandry
+- colony and caste identities retained
+
+METRICS
+- primary: colony breeding-value response
+- genetic diversity
+- inbreeding
+- complementary sex determiner allele diversity
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

@@ -1,0 +1,42 @@
+Breeding-program decision: evaluation method across genotype-by-environment levels
+Species or population: Pacific white shrimp (Litopenaeus vannamei)
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+For each declared initial NE-CE genetic correlation, does PBLUP or the declared ssGBLUP configuration with T&B TG genotyping and 50 SG genotypes maximize cumulative CE body-weight genetic gain from G0 to G30 in the biosecurity program?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: breeding_value_evaluation_method
+- Decision type: categorical
+- Unit: method
+- Candidate levels:
+  - PBLUP: Pedigree BLUP without genotyping.
+  - ssGBLUP: Single-step genomic BLUP with T&B genotyping of 50 TG and 50 SG animals per candidate family.
+- Evaluation scenarios (score each independently):
+  - corr_0p2: initial NE-CE genetic correlation 0.2
+    - Fix the initial NE-CE genetic correlation at 0.2.
+  - corr_0p5: initial NE-CE genetic correlation 0.5
+    - Fix the initial NE-CE genetic correlation at 0.5.
+  - corr_0p8: initial NE-CE genetic correlation 0.8
+    - Fix the initial NE-CE genetic correlation at 0.8.
+- Direction: maximize
+- Primary endpoint: cumulative_genetic_gain_bodyweight_CE; mean across 10 replicates; nucleus population evaluated for commercial-environment breeding value; generation G30 relative to G0
+- Endpoint unit: genetic-value units
+- Simulation horizon: 31 generations, G0 through G30.
+
+Common candidate-invariant conditions:
+- Use the biosecurity-based TG/SG design.
+- For ssGBLUP use T&B genotyping of 50 TG animals and genotype 50 SG animals per candidate family; PBLUP has no genotyping by definition.
+- Keep the same top-50-family preselection, parent candidate pool and AlphaMate optimum-contribution mating objective.
+- Keep the declared genome, body-weight variance components, family sizes and mating design fixed.
+- Use 10 independent simulation replicates per method and correlation scenario.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

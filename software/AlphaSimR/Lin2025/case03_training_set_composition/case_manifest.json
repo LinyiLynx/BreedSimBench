@@ -1,0 +1,30 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Lin2025.case03_training_set_composition",
+  "publication_id": "AlphaSimR_Lin2025",
+  "atomic_case_number": 3,
+  "atomic_question_slug": "training_set_composition",
+  "grade": "B",
+  "grade_reason": "The recurrent biological population is representable, but the production compiler and runtime do not yet expose a reusable training-population composition policy that selects F2 records, F5 records, or their mixture and updates it at named stages. Both conditioning scenarios require the same generic capability.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1002/tpg2.70142",
+  "doi": "10.1002/tpg2.70142",
+  "model_input_answer_withheld": true,
+  "candidate_count": 3,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 2,
+  "input_image_count": 1,
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "literature_scenario_statuses": [
+    {
+      "scenario_id": "early_parent_selection_f2",
+      "status": "RAW_MEAN_WINNER_PAIRWISE_SIGNIFICANCE_UNREPORTED"
+    },
+    {
+      "scenario_id": "late_parent_selection_f5",
+      "status": "REPORTED_EXACT_SINGLE_WINNER"
+    }
+  ]
+}

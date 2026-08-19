@@ -1,0 +1,48 @@
+Breeding-program decision: cross-versus-progeny allocation under a 4,000-individual budget
+Species or population: rice (Oryza sativa L.)
+
+Required design image input: `fig1.jpg`, `fig2.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+Under a strict budget of 4,000 F2 individuals per cycle, which feasible coupled allocation of cross count and progeny size gives the best long-term response at each epistasis level?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: cross_progeny_allocation
+- Decision type: finite_structured_tuple
+- Unit: crosses × F2 individuals per cross
+- Candidate levels:
+  - crosses160_progeny25: 160 crosses with 25 F2 individuals per cross.
+  - crosses80_progeny50: 80 crosses with 50 F2 individuals per cross.
+  - crosses40_progeny100: 40 crosses with 100 F2 individuals per cross.
+  - crosses20_progeny200: 20 crosses with 200 F2 individuals per cross.
+- Evaluation scenarios (score each independently):
+  - no_epistasis: No additive-by-additive epistasis
+    - Set additive-by-additive epistatic effects to zero.
+    - Enforce 4,000 F2 individuals for every allocation tuple.
+  - moderate_epistasis: Moderate additive-by-additive epistasis
+    - Use the declared moderate epistasis level.
+    - Enforce 4,000 F2 individuals for every allocation tuple.
+  - high_epistasis: High additive-by-additive epistasis
+    - Use the declared high epistasis level.
+    - Enforce 4,000 F2 individuals for every allocation tuple.
+- Direction: maximize
+- Primary endpoint: cumulative_response_to_selection; mean across stochastic simulation replicates; whole genomic-selection rice breeding population; after 50 years, genomic-selection cycle 10
+- Endpoint unit: genetic-value units
+- Simulation horizon: 15-year traditional burn-in followed by 10 five-year genomic-selection cycles (50 future breeding years).
+
+Common candidate-invariant conditions:
+- Enforce exactly 4,000 total F2 individuals per genomic-selection cycle for every candidate.
+- Treat each cross-count/progeny-size pair as one indivisible feasible allocation tuple.
+- Use the same rice founder genome, 360-QTN trait, parent pool, random crossing rule and initial broad-sense heritability.
+- Use the source's F2 20% test/80% shelf genomic-selection design and additive-plus-epistatic GBLUP.
+- Evaluate no, moderate and high epistasis as separate preregistered scenarios with 100 replicates each.
+- Keep all non-allocation conditions and replicate seeds matched.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

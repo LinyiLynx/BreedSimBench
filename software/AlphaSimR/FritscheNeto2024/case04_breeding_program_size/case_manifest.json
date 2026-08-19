@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_FritscheNeto2024.case04_breeding_program_size",
+  "publication_id": "AlphaSimR_FritscheNeto2024",
+  "atomic_case_number": 4,
+  "atomic_question_slug": "breeding_program_size",
+  "grade": "B",
+  "grade_reason": "The generic operations needed for genomic hybrid selection exist, but production lacks a first-class resource-bundle decision that jointly and invariantly scales both heterotic pools, the full cross set, evaluated hybrids and retained parents across cycles.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1007/s00122-023-04508-6",
+  "doi": "10.1007/s00122-023-04508-6",
+  "model_input_answer_withheld": true,
+  "candidate_count": 3,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 1,
+  "literature_answer_status": "QUALITATIVE_CONCLUSION",
+  "literature_scenario_statuses": []
+}

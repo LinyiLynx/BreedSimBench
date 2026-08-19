@@ -1,0 +1,21 @@
+Case context for AlphaSimR_Lin2016
+
+Publication: Genetic Gain and Inbreeding from Genomic Selection in a Simulated Commercial Breeding Program for Perennial Ryegrass
+Engine: AlphaSim
+Species or population: perennial ryegrass (Lolium perenne L.)
+
+Program and simulation details:
+- The publication simulates a commercial perennial ryegrass breeding program before comparing a conventional phenotypic branch with a proposed genomic-selection branch.
+- Figure 1 defines the conventional breeding-program stages and Figure 2 defines the genomic-selection program; both are required to reconstruct the alternatives.
+- The two alternatives share the same realized history through Cycle 4, so the post-checkpoint comparison is paired by replicate.
+- Yield is evaluated as one endpoint of the fixed multi-trait selection program; persistency is a separate atomic sibling case.
+
+Atomicity boundary:
+- The only candidate-varying field is `breeding_program_strategy`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the conventional perennial ryegrass breeding program.
+- `fig2.jpg`: Figure 2 methods diagram defining the proposed genomic-selection breeding program.
+- All listed images are jointly required for this single scientific decision.

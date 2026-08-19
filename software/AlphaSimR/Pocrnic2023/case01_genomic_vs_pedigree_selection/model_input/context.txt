@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Pocrnic2023
+
+Publication: Assessment of long-term trends in genetic mean and variance after the introduction of genomic selection in layers: a simulation study
+Engine: AlphaSimR
+Species or population: laying hens
+
+Program and simulation details:
+- Figure 1 defines one year of the conventional and genomic layer breeding programs.
+- The genomic branch enables earlier selection and overlapping generations while females are still mated after one generation.
+- All metrics are normalized to the final burn-in year before the 20-year comparison.
+
+Atomicity boundary:
+- The only candidate-varying field is `selection_information_system`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods schematic defining annual conventional and genomic layer-program cohorts, information timing and parent selection.

@@ -1,0 +1,65 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Werner2023.case02_breeding_program_structure",
+  "objective": "With predicted cross performance fixed as the parent selection criterion and mean dominance degree 0.9, which program structure maximizes the mean total genetic value of clonal stage 1 after 20 future years: conventional with genomic selection, two-part with one crossing cycle per year, or two-part with three?",
+  "decision_variable": "breeding_program_structure",
+  "decision_variable_definition": {
+    "id": "breeding_program_structure",
+    "type": "categorical",
+    "unit": "category",
+    "description": "Where parents are recycled from and how many population-improvement crossing cycles run per year."
+  },
+  "primary_metric": "clonal_stage_1_mean_total_genetic_value; arithmetic mean true total genetic value (additive plus dominance); the clonal stage 1 cohort; after clonal stage 1 is formed in scored year 20",
+  "primary_metric_definition": {
+    "id": "clonal_stage_1_mean_total_genetic_value",
+    "statistic": "arithmetic mean true total genetic value (additive plus dominance)",
+    "population": "the clonal stage 1 cohort",
+    "measurement_time": "after clonal stage 1 is formed in scored year 20",
+    "direction": "maximize",
+    "unit": "source genetic-value units"
+  },
+  "secondary_metrics": [
+    "genetic variance retained",
+    "inbreeding",
+    "prediction accuracy"
+  ],
+  "trait": "total genetic value, additive plus dominance",
+  "species": "clonally propagated diploid crop (strawberry-like)",
+  "breeding_program_type": "clonal breeding program compared as a conventional funnel with genomic selection versus a two-part reorganization",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "20-year conventional phenotypic burn-in followed by 20 scored years.",
+  "replication": "20 paired stochastic replicates branching from a shared post-burn-in checkpoint",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Hold the crossing block at 60 parents in every candidate.",
+      "Hold the product-development funnel identical across candidates: seedling 15,000 (h2 0.10), clonal stage 1 1,000 (0.30), stage 2 100 (0.46), stage 3 20 (0.63), stages 4 and 5 5 each (0.72).",
+      "Fix predicted cross performance as the parent selection criterion for every candidate.",
+      "Fix the mean degree of dominance at 0.9.",
+      "Keep clonal stage 1 as the training population and refit once per year under the same rolling rule.",
+      "Never select on the oracle true value."
+    ],
+    "candidate_effect_boundary": "Only breeding_program_structure may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "conventional_gs",
+      "description": "Single conventional funnel recycling parents from clonal stage 1, one crossing cycle per year, two-year generation interval."
+    },
+    {
+      "id": "two_part_1_cycle",
+      "description": "Population-improvement component recycling parents from the seedling stage with one crossing cycle per year."
+    },
+    {
+      "id": "two_part_3_cycle",
+      "description": "As two_part_1_cycle but with three crossing-and-selection cycles per year; only the last advances seedlings into product development."
+    }
+  ],
+  "candidate_count": 3
+}

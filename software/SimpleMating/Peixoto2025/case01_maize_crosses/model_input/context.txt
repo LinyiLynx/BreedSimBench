@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: SimpleMating_Peixoto2025_maize_crosses
+engine: SimpleMating
+species_or_population: maize
+breeding_program_type: genomic parent and cross selection with long-term recurrent simulation
+trait: quantitative maize breeding value
+simulation_horizon: multi-cycle recurrent crossing simulation
+replication_semantics: stochastic replicates reported in the article
+
+DECISION
+cross ranking criterion and selected mating set
+
+CANDIDATE STRATEGIES
+- mean_parent_value: rank crosses by midparent genomic value
+- usefulness_criterion: rank crosses by predicted mean plus within-family variation
+- superior_progeny_probability: rank by probability or count of progeny exceeding a target
+- constrained_cross_optimization: optimize cross values under coancestry and per-parent bounds
+
+SCENARIO AXES
+- cross criterion
+- coancestry constraint
+- parent-use bound
+
+FIXED DESIGN
+- common founder and genomic prediction inputs
+- same total number of crosses per matched strategy
+
+METRICS
+- primary: long-term genetic gain
+- genetic diversity
+- coancestry
+- superior progeny frequency
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

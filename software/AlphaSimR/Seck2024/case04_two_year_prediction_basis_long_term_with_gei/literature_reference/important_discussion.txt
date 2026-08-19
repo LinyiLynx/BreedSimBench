@@ -1,0 +1,9 @@
+within_cohort_WP wins at both nonzero GEI levels, with separate values retained for each condition.
+
+[gei_variance_4] Intermediate GEI variance
+Status: REPORTED_MEAN_SINGLE_WINNER
+Within-cohort prediction has the larger long-term mean.
+
+[gei_variance_8] High GEI variance
+Status: REPORTED_MEAN_SINGLE_WINNER
+Within-cohort prediction has the larger long-term mean.

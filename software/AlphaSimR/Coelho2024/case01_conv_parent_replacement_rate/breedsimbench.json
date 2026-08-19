@@ -1,0 +1,16 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Coelho2024.case01_conv_parent_replacement_rate",
+  "software": "AlphaSimR",
+  "study_id": "Coelho2024",
+  "case_dir": "case01_conv_parent_replacement_rate",
+  "source_collection": "alphasim_atomic",
+  "original_case_id": "AlphaSimR_Coelho2024.case01_conv_parent_replacement_rate",
+  "doi": "10.1093/g3journal/jkae128",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304600/",
+  "ai4b_v4_grade": "A",
+  "table1_study_id": "",
+  "literature_answer_status": "QUALITATIVE_CONCLUSION",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR"
+}

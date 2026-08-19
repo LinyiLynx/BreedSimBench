@@ -1,0 +1,23 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Coelho2024.case01_conv_parent_replacement_rate",
+  "publication_id": "AlphaSimR_Coelho2024",
+  "atomic_case_number": 1,
+  "atomic_question_slug": "conv_parent_replacement_rate",
+  "grade": "A",
+  "grade_reason": "This is the existing real8 case_001 production benchmark: one numeric decision axis is causally connected to exact integer public-parent replacement, all candidates branch from a shared checkpoint, and the registered terminal parent-pool metric is already produced and gated.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304600/",
+  "doi": "10.1093/g3journal/jkae128",
+  "model_input_answer_withheld": true,
+  "candidate_count": 4,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 1,
+  "literature_answer_status": "QUALITATIVE_CONCLUSION",
+  "literature_scenario_statuses": [],
+  "benchmark_case_id": "case_001",
+  "benchmark_scope": "parental_substitution_rate"
+}

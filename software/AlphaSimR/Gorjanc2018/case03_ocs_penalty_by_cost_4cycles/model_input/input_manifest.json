@@ -1,0 +1,25 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_Gorjanc2018.case03_ocs_penalty_by_cost_4cycles",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "fig1.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 1 methods topology for the common two-part breeding program.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values"
+    }
+  ],
+  "joint_interpretation": {
+    "required": false,
+    "instruction": "Interpret the active design image with prompt.txt and context.txt."
+  }
+}

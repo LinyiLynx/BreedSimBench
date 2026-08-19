@@ -1,0 +1,14 @@
+{
+  "schema_version": "AI4B-more-real-cases-v2.0",
+  "case_id": "POPSIM_Weng2011_white_spruce_testing",
+  "engine_group": "POPSIM",
+  "simulation_engine": "POPSIM",
+  "source_kind": "peer-reviewed publication or primary scientific proceedings record",
+  "source_url": "https://doi.org/10.1007/s13595-011-0014-1",
+  "doi": "10.1007/s13595-011-0014-1",
+  "curation_date": "2026-07-27",
+  "model_input_answer_withheld": true,
+  "source_bundle_status": "LINK_ONLY_VERIFIED",
+  "result_extraction_status": "NOT_TRANSCRIBED",
+  "candidate_count": 4
+}

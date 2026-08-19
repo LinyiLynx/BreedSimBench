@@ -1,0 +1,46 @@
+Breeding-program decision: parent-recycling interval in a rice program
+Species or population: rice (Oryza sativa L.)
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+Over the first 15 future breeding years, which parent-recycling interval—5 years, 3 years, or 2 years with within-cohort prediction—maximizes gain per year at each preregistered GEI variance level?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: parent_recycling_interval
+- Decision type: categorical
+- Unit: years
+- Candidate levels:
+  - 5_year: Five-year parent recycling with genomic selection.
+  - 3_year: Three-year parent recycling with genomic selection.
+  - 2_year_WP: Two-year recycling using within-cohort genomic prediction.
+- Evaluation scenarios (score each independently):
+  - gei_variance_0: No genotype-by-environment interaction variance
+    - GEI variance is 0.
+    - The primary horizon is the first 15 future breeding years.
+  - gei_variance_4: Intermediate genotype-by-environment interaction variance
+    - GEI variance is 4.
+    - The primary horizon is the first 15 future breeding years.
+  - gei_variance_8: High genotype-by-environment interaction variance
+    - GEI variance is 8.
+    - The primary horizon is the first 15 future breeding years.
+- Direction: maximize
+- Primary endpoint: genetic_gain_per_year; mean slope over the first 15 future breeding years; recycled rice breeding parents; medium-term years 1 through 15
+- Endpoint unit: genetic-value units per year
+- Simulation horizon: 30 future breeding years, with the primary comparison calculated over the first 15 years.
+
+Common candidate-invariant conditions:
+- Use the same post-burn-in founder population, rice genome, 3,000-QTL trait architecture and RR-BLUP setup.
+- Use genomic selection in all three candidates.
+- For the two-year candidate, use the declared within-cohort prediction route.
+- Keep stage capacities, phenotyping, crossing and seed assumptions matched wherever the interval does not structurally require a timing change.
+- Evaluate each GEI variance level as a separate preregistered scenario over 100 stochastic replicates.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

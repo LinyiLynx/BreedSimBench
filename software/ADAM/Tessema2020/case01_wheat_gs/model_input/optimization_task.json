@@ -1,0 +1,36 @@
+{
+  "case_id": "ADAM_Tessema2020_wheat_gs",
+  "objective": "Quantify whether replacing phenotypic selection with genomic selection increases genetic gain in a conventional inbred-line wheat-breeding program, and characterise how the genetic correlation between the preliminary and advanced yield trials modulates the outcome and the genetic-variance trade-off.",
+  "decision_variable": "Selection strategy for the breeding program: phenotypic selection (PS) versus genomic selection (GS, GEBV-based from stage F5 onward).",
+  "candidate_options": [
+    "PS: phenotypic selection - selection at every stage uses phenotypic / plot-yield records only",
+    "GS: genomic selection - from F5 onward selection uses genomic estimated breeding values (GEBV) from a marker-based prediction model trained on a growing reference population; first 8 years are a phenotypic burn-in with genomic information introduced in year 9"
+  ],
+  "selection_strategies": "Truncation selection is applied at each stage of the F1->F8 cycle (F2: 8 best plants/family on BVP; F3: top 75/100 families; F4: 750 lines via single-seed descent on BVP; F5/PYT: 150 lines on yield; F6/AYT: replicated yield trial; F7: 30 then 5 best lines on yield, selfed to F8). Under PS the selection criterion is the phenotype-based predicted breeding value; under GS the criterion from F5 onward is the GEBV. AYT yield is the breeding goal (economic weight on AYT).",
+  "primary_metric": "annual_genetic_gain_deltaG: slope of mean true breeding value of AYT yield regressed on year over the evaluation window (years 9-25), averaged across 10 replicates, expressed in genetic standard deviation units per year.",
+  "secondary_metrics": [
+    "selection accuracy (correlation between predicted breeding value and true breeding value per cycle)",
+    "additive genetic variance within a single breeding cycle (F1->F8)",
+    "change in additive genetic variance across the 25-year program (measured at F5)",
+    "standard deviation of the annual genetic-gain estimate across replicates (program uncertainty)"
+  ],
+  "trait": "Three correlated traits recorded at different stages: BVP breeder's visual preference (h2=0.1), PYT preliminary-yield-trial yield (plot h2=0.2), AYT advanced-yield-trial yield (plot h2=0.3, the breeding goal). Genetic architecture: 1039 QTL among 9582 loci across 21 chromosomes.",
+  "species": "Bread wheat (Triticum aestivum), inbred-line variety development; founder genome from a realized commercial wheat data set (988 F6 lines).",
+  "breeding_program_type": "Conventional self-pollinated inbred-line wheat-breeding program (cross -> several generations of selfing/SSD, F1->F8, ~8 years per variety) running continuously with overlapping annual cycles over 25 years; comparison of phenotypic vs genomic selection.",
+  "simulation_engine": "ADAM (Liu et al., 2019): stochastic breeding-program simulator handling overlapping cycles, QTL/marker genotypes, phenotypes, true and (genomic) estimated breeding values, and stage-wise selection. Post-processing/plotting in R.",
+  "simulation_horizon": "25 years of continuous breeding with overlapping cycles; each cycle spans F1 to F8 (~8 years). Evaluation window for genetic gain is years 9-25. GS reference population begins at year 16 with 750 genotypes and grows by 750/year.",
+  "replication": "10 replicates per scenario; genetic gain reported as mean with standard deviation across replicates.",
+  "scenario_count": 10,
+  "scenario_definition": "scenario_count = 2 selection strategies (PS, GS) x 5 levels of PYT-AYT genetic correlation (0.1, 0.3, 0.5, 0.7, 0.9) = 10 scenarios. BVP-with-yield genetic correlation is fixed at 0.1 in every scenario. Each scenario is evaluated for genetic gain, accuracy and genetic-variance dynamics for the AYT breeding goal (and PYT).",
+  "constraints_and_assumptions": [
+    "Founder genome from realized commercial wheat genotypes (Cericola et al. 2017), 21 chromosomes, 9582 loci, 1039 QTL.",
+    "Heritabilities: BVP 0.1, PYT plot 0.2, AYT plot 0.3.",
+    "AYT is the breeding goal; economic weight placed on AYT only.",
+    "PYT-AYT genetic correlation varied over {0.1,0.3,0.5,0.7,0.9}; BVP-yield correlation fixed at 0.1.",
+    "GS uses genome-wide markers and a reference population that starts at year 16 (750 genotypes) and grows 750/year; genomic information introduced in year 9 after an 8-year phenotypic burn-in.",
+    "No genotype-by-environment interaction assumed in yield trials.",
+    "Fixed program architecture and stage-wise selected numbers (100 F1 families -> ... -> 5 F8 lines) identical for PS and GS; only the selection criterion differs.",
+    "10 replicates per scenario; genetic gain estimated by linear regression of AYT true breeding value on year over years 9-25."
+  ],
+  "expected_output": "A recommendation on whether to adopt genomic selection and the expected magnitude of change in annual genetic gain relative to phenotypic selection; a statement of how the PYT-AYT genetic correlation affects genetic gain under each strategy and for which trait it matters most; and a characterisation of the genetic-variance trade-off (relative rate of genetic-variance erosion) and its implication for the program's long-term response."
+}

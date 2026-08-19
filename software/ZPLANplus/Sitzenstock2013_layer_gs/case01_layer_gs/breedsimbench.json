@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "ZPLANplus.Sitzenstock2013_layer_gs.case01_layer_gs",
+  "software": "ZPLANplus",
+  "study_id": "Sitzenstock2013_layer_gs",
+  "case_dir": "case01_layer_gs",
+  "source_collection": "more_real_v2",
+  "original_case_id": "ZPLANplus_Sitzenstock2013_layer_gs",
+  "doi": "10.1186/1297-9686-45-29",
+  "source_url": "https://doi.org/10.1186/1297-9686-45-29",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "ZPLANplus",
+  "granularity": "paper_level"
+}

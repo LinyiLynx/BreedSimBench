@@ -1,0 +1,37 @@
+{
+  "case_id": "QMSim_Ansari2024_mating_architecture",
+  "objective": "Determine which mating design, imposed on a livestock population, yields the most accurate and least biased genomic predictions (GEBV) in a genotyped-only validation population, and characterise how that choice interacts with trait heritability, number of QTL, and marker density.",
+  "decision_variable": "mating_design imposed on the population from which the genomic-prediction reference and validation sets are drawn",
+  "candidate_options": [
+    "random: males and females paired at random",
+    "positive assortative: individuals paired with phenotypically/genetically similar mates (high with high, low with low)",
+    "negative assortative: individuals paired with dissimilar mates (high with low)",
+    "minimized inbreeding: mate allocation chosen (by simulated annealing, T0=0.5, cooling 0.9) to minimise average progeny relationship/inbreeding",
+    "maximized inbreeding: mate allocation chosen (by simulated annealing, T0=0.5, cooling 0.9) to maximise average progeny relationship/inbreeding"
+  ],
+  "selection_strategies": "No truncation selection on breeding value is applied when forming the generations; parents of each recent generation are allocated to matings according to the chosen mating design only. Genomic prediction is performed by estimating marker effects in the reference set (generations 3-9, genotyped + phenotyped) with whole-genome regression (Bayesian BayesB-type model and RR-BLUP) and predicting GEBV in the validation set (generation 10, genotyped only).",
+  "primary_metric": "gebv_accuracy_validation (AV): correlation between true breeding value and GEBV in the validation population",
+  "secondary_metrics": [
+    "gebv_accuracy_reference (AT): correlation between true breeding value and GEBV in the reference/training population",
+    "regression_coefficient_b: regression of true breeding value on GEBV (unbiasedness diagnostic; value near 1 indicates unbiased prediction)"
+  ],
+  "trait": "Single additive quantitative trait; phenotypic variance fixed at 1.0; heritability varied as a factor (0.05, 0.30, 0.60); number of QTL underlying the trait varied as a factor (50, 150, 200); QTL effects drawn from a gamma distribution with shape 0.4.",
+  "species": "Generic/unspecified livestock species (simulation study); population and genome simulated de novo.",
+  "breeding_program_type": "Genomic-prediction / genomic-selection reference design study; discrete non-overlapping generations produced under alternative mating designs; single chromosome; forward-in-time simulation.",
+  "simulation_engine": "QMSim (Sargolzaei & Schenkel 2009) for forward-in-time population and genome simulation (historical population to mutation-drift and LD equilibrium, then recent generations under each mating design); marker-effect estimation and GEBV computed externally with a Bayesian whole-genome regression (BayesB-type) and ridge-regression BLUP (RR-BLUP); Mersenne-Twister RNG.",
+  "simulation_horizon": "Historical population evolved to equilibrium, expanded to 10,000 then declined to 4,000 to build LD, followed by ten recent generations; reference = generations 3-9, validation = generation 10.",
+  "replication": "20 replicates per scenario; results reported as mean +/- standard error across replicates.",
+  "scenario_count": 135,
+  "scenario_definition": "scenario_count = 5 mating designs x 3 marker densities (350, 650, 950) x 3 QTL numbers (50, 150, 200) x 3 heritabilities (0.05, 0.30, 0.60) = 135 design-by-architecture combinations. Each combination is evaluated for accuracy in the reference population (AT), accuracy in the validation population (AV), and the regression coefficient b.",
+  "constraints_and_assumptions": [
+    "Single chromosome of 100 cM; markers and QTL positioned at random along it.",
+    "QTL allelic effects drawn from a gamma distribution with shape parameter 0.4.",
+    "Recurrent mutation rate 2.5e-5 per locus per generation.",
+    "Phenotypic variance fixed at 1.0; only heritability, QTL number and marker density are varied.",
+    "Discrete, non-overlapping generations; no truncation selection on breeding value when forming generations.",
+    "Reference set = generations 3-9 (genotyped + phenotyped); validation set = generation 10 (genotyped only).",
+    "Minimized- and maximized-inbreeding mate allocations obtained by simulated annealing (initial temperature 0.5, cooling factor 0.9).",
+    "20 replicates per scenario."
+  ],
+  "expected_output": "A recommendation of which mating design a breeding program should adopt to maximise genomic-prediction accuracy while keeping predictions unbiased, together with a characterisation of how the ranking of the five mating designs on validation accuracy (AV), reference accuracy (AT), and bias (b) changes - or remains stable - as heritability, QTL number and marker density vary."
+}

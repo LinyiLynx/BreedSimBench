@@ -1,0 +1,2 @@
+The candidate boundary changes tester identity maintenance only; tester count remains three.
+The benefit reflects better alignment of testers with current breeding material over recurrent cycles.

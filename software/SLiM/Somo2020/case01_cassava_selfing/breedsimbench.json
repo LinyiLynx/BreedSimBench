@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "SLiM.Somo2020.case01_cassava_selfing",
+  "software": "SLiM",
+  "study_id": "Somo2020",
+  "case_dir": "case01_cassava_selfing",
+  "source_collection": "more_real_v1",
+  "original_case_id": "SLiM_Somo2020_cassava_selfing",
+  "doi": "10.1101/2020.04.04.025841",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "SLiM",
+  "granularity": "paper_level"
+}

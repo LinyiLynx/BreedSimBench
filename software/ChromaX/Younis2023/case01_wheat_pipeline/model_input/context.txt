@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: ChromaX_Younis2023_wheat_pipeline
+engine: ChromaX
+species_or_population: wheat
+breeding_program_type: multistage doubled-haploid wheat testing pipeline
+trait: quantitative wheat performance
+simulation_horizon: repeated DH pipeline cycles
+replication_semantics: stochastic replicates in the ChromaX wheat example
+
+DECISION
+selection information and retention intensity at headrow and yield-trial stages
+
+CANDIDATE STRATEGIES
+- phenotypic_pipeline: use phenotype-led selection through headrow and yield trials
+- early_genomic_screen: apply genomic screening before preliminary yield trials
+- stagewise_hybrid_pipeline: combine early genomic screening with later phenotypic trials
+
+SCENARIO AXES
+- selection information
+- stage retention intensity
+- pipeline scale
+
+FIXED DESIGN
+- DH creation followed by headrow, PYT, AYT, and EYT stages
+- same founder genome per matched design
+
+METRICS
+- primary: genetic gain of advanced lines
+- genetic variance
+- stage throughput
+- computational runtime
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

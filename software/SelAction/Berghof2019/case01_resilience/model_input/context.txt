@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: SelAction_Berghof2019_resilience
+engine: SelAction
+species_or_population: pigs and dairy cattle
+breeding_program_type: selection-index breeding with optional resilience indicators
+trait: production traits and longitudinal resilience indicators
+simulation_horizon: steady-state annual response
+replication_semantics: deterministic SelAction calculations
+
+DECISION
+inclusion and economic weighting of a resilience indicator
+
+CANDIDATE STRATEGIES
+- production_index: retain the existing production-oriented selection index
+- production_plus_resilience: add a resilience indicator to the selection index
+- resilience_emphasis: increase the relative economic emphasis on resilience
+
+SCENARIO AXES
+- species program
+- indicator heritability
+- economic weight
+
+FIXED DESIGN
+- reported pig and dairy index structures
+- matched recording assumptions within species
+
+METRICS
+- primary: aggregate response to selection
+- response in resilience
+- production response
+- selection accuracy
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

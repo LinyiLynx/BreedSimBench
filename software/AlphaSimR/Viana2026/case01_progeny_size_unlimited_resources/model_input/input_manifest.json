@@ -1,0 +1,39 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_Viana2026.case01_progeny_size_unlimited_resources",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "fig1.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 1 methods diagram defining the traditional 15-year burn-in breeding scheme.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "viana_burnin_and_gs_scheme"
+    },
+    {
+      "path": "fig2.jpg",
+      "media_type": "image/jpeg",
+      "role": "Figure 2 methods diagram defining the 50-year genomic-selection test-and-shelf scheme and family sizes.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values",
+      "joint_interpretation_group": "viana_burnin_and_gs_scheme"
+    }
+  ],
+  "joint_interpretation": {
+    "required": true,
+    "instruction": "Interpret all active images jointly as one atomic methods definition."
+  }
+}

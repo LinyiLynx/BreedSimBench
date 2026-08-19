@@ -1,0 +1,67 @@
+{
+  "case_id": "AlphaSimR_Muleta2019_sorghum_gs",
+  "objective": "Select a genomic-selection implementation pathway that improves genetic gain per unit time for the target sorghum program.",
+  "decision_variable": "training-population design, genomic-selection insertion point, and cycle configuration",
+  "candidate_options": [
+    {
+      "name": "phenotypic_recurrent_selection",
+      "description": "continue the phenotype-led recurrent-selection pathway"
+    },
+    {
+      "name": "genomic_parent_selection",
+      "description": "use genomic predictions to select parents within the existing program"
+    },
+    {
+      "name": "rapid_genomic_recycling",
+      "description": "recycle parents through a shortened genomic-selection cycle"
+    }
+  ],
+  "selection_strategies": [
+    "phenotypic_recurrent_selection: continue the phenotype-led recurrent-selection pathway",
+    "genomic_parent_selection: use genomic predictions to select parents within the existing program",
+    "rapid_genomic_recycling: recycle parents through a shortened genomic-selection cycle"
+  ],
+  "primary_metric": "rate of genetic gain",
+  "secondary_metrics": [
+    "prediction accuracy",
+    "cycle time",
+    "genetic variance retained"
+  ],
+  "trait": "program-relevant quantitative sorghum performance",
+  "species": "sorghum",
+  "breeding_program_type": "recurrent population improvement embedded in the Chibas sorghum breeding program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "multi-cycle breeding horizon used in the publication",
+  "replication": "100 stochastic replicates",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "phenotypic_recurrent_selection",
+      "genomic_parent_selection",
+      "rapid_genomic_recycling"
+    ],
+    "auxiliary_axes": [
+      "selection pathway",
+      "training population configuration",
+      "cycle duration"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "program-specific Chibas breeding structure",
+      "common founder and trait assumptions within each comparison"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "rate of genetic gain for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

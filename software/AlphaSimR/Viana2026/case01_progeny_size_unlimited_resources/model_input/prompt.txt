@@ -1,0 +1,48 @@
+Breeding-program decision: progeny size under unconstrained genomic-selection resources
+Species or population: rice (Oryza sativa L.)
+
+Required design image input: `fig1.jpg`, `fig2.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+With 40 crosses fixed and no cap on total F2 individuals, which progeny size per cross—25, 50, 100 or 200—maximizes cumulative response after 50 years at each epistasis level?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: f2_progeny_size_per_cross
+- Decision type: categorical
+- Unit: F2 individuals per cross
+- Candidate levels:
+  - 25: Generate 25 F2 individuals per cross (1,000 F2 individuals total).
+  - 50: Generate 50 F2 individuals per cross (2,000 F2 individuals total).
+  - 100: Generate 100 F2 individuals per cross (4,000 F2 individuals total).
+  - 200: Generate 200 F2 individuals per cross (8,000 F2 individuals total).
+- Evaluation scenarios (score each independently):
+  - no_epistasis: No additive-by-additive epistasis
+    - Set additive-by-additive epistatic effects to zero.
+    - Keep 40 crosses and unlimited total F2 resources.
+  - moderate_epistasis: Moderate additive-by-additive epistasis
+    - Use the declared moderate epistasis level.
+    - Keep 40 crosses and unlimited total F2 resources.
+  - high_epistasis: High additive-by-additive epistasis
+    - Use the declared high epistasis level.
+    - Keep 40 crosses and unlimited total F2 resources.
+- Direction: maximize
+- Primary endpoint: cumulative_response_to_selection; mean across stochastic simulation replicates; whole genomic-selection rice breeding population; after 50 years, genomic-selection cycle 10
+- Endpoint unit: genetic-value units
+- Simulation horizon: 15-year traditional burn-in followed by 10 five-year genomic-selection cycles (50 future breeding years).
+
+Common candidate-invariant conditions:
+- Use the supplied rice founder genome, 360-QTN trait and initial broad-sense heritability near 0.63.
+- Make exactly 40 random crosses among 40 parents in every genomic-selection cycle.
+- Do not impose a cap on total F2 individuals; total population size therefore increases with progeny size.
+- Use the source's F2 test-and-shelf design: 20% test advanced to F5 and 80% shelf predicted through genomic relationships.
+- Fit additive and, when present, additive-by-additive GBLUP components exactly as defined in the methods.
+- Evaluate absence, moderate and high epistasis as separate preregistered scenarios with 100 replicates each.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

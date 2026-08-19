@@ -1,0 +1,40 @@
+{
+  "case_id": "SeqBreed_RamirezAyala2024_crossing_and_chip",
+  "objective": "Jointly choose the crossing scheme and the 50k SNP-chip design for a tropical beef crossbreeding program (zebu x taurine) that maximise genomic-prediction accuracy (predictive ability, PA), and characterise how the choice varies among traits.",
+  "decision_variable": "Two coupled choices: (A) crossing scheme applied to the zebu x taurine cross, and (B) 50k SNP-chip design used for genotyping.",
+  "candidate_options": [
+    "A. crossing scheme = F1 / terminal: cross pure zebu with taurine (one generation); maximises individual heterosis",
+    "A. crossing scheme = grading up: backcross replacing an initial F1 population by crossing female progeny with taurine bulls (four generations)",
+    "A. crossing scheme = rotational: two-breed criss-cross; replacement females crossed back to sires of the alternate breed each generation (four generations, ~67% of maximum heterosis)",
+    "B. chip = Chip 1: 50k SNP selected at random, evenly distributed across the genome",
+    "B. chip = Chip 2: 50k SNP with maximum Angus-vs-Indicus allele-frequency difference of 0.09",
+    "B. chip = Chip 3: Chip 2 restriction plus Angus minor-allele-frequency window 0.2 < MAF < 0.8"
+  ],
+  "selection_strategies": "No truncation selection on breeding value is imposed; animals are produced according to the chosen crossing scheme. Genomic breeding values are estimated by GBLUP (VanRaden 2008 genomic relationship matrix) and evaluated by cross-validation. In the F1 scheme, 200 animals' phenotypes are withheld and predicted; in grading-up and rotational schemes, predictive ability is evaluated on the last two generations (N=200).",
+  "primary_metric": "predictive_ability_PA: correlation between predicted and actual phenotype under GBLUP cross-validation",
+  "secondary_metrics": [
+    "marginal (global) PA of each SNP-chip design (averaged over crossing schemes and traits)",
+    "marginal (global) PA of each crossing scheme (averaged over chips and traits)",
+    "per-trait PA (shear force, growth/weight, tolerance) for each chip x crossing-scheme combination"
+  ],
+  "trait": "Three beef traits: shear force (meat quality, additive, h2=0.30), growth/body-weight gain (additive, h2=0.24), and general heat & parasite tolerance (complete dominance, h2=0.40); 200 causal SNP per trait drawn from QTL regions, effects gamma(shape=0.2, scale=5) signed by taurine-vs-zebu allele-frequency difference.",
+  "species": "Beef cattle (Bos taurus x Bos indicus); founder base = real WIDDE-database SNP genotypes for Angus (taurine) and a generic Indicus (Brahman+Nelore) population.",
+  "breeding_program_type": "Tropical/subtropical beef crossbreeding program introducing genomic selection; comparison of crossing schemes and SNP-panel designs for genomic-prediction accuracy.",
+  "simulation_engine": "SeqBreed (Perez-Enciso et al., 2020): Python forward-in-time simulator seeded with REAL high-density bovine SNP haplotypes; drops causal variants, simulates crossing schemes across generations, and performs GBLUP genomic prediction internally. Founder genotypes QC'd and imputed with BEAGLE 4.1; allele frequencies/Fst computed in PLINK v1.9.",
+  "simulation_horizon": "Per crossing scheme: F1/terminal = 1 generation; grading-up and rotational = 4 generations of 100 progeny each; 400 animals simulated per scheme.",
+  "replication": "Genomic prediction assessed by cross-validation (predictive ability); the paper reports point PA values without replicate standard errors.",
+  "scenario_count": 9,
+  "scenario_definition": "scenario_count = 3 crossing schemes x 3 SNP-chip designs = 9 design combinations. Each combination is evaluated for the 3 traits (shear force, growth, tolerance), i.e. 27 crossing x chip x trait cells, plus the two sets of marginal (global) effects (chip averaged over schemes/traits; scheme averaged over chips/traits).",
+  "constraints_and_assumptions": [
+    "Founder haplotypes are real bovine SNP genotypes from the WIDDE database (~777K SNP before QC), not simulated genomes.",
+    "Base populations: Angus (taurine) and generic Indicus (Brahman+Nelore, zebu).",
+    "50k chips are subsets of the QC'd HD array; three selection rules compared (random; allele-diff 0.09; allele-diff 0.09 + Angus MAF window).",
+    "200 causal SNP per trait from Animal QTLdb regions (top-10% Fst within <1 Mb of QTL); effects gamma(shape=0.2, scale=5) signed by taurine-vs-zebu allele-frequency difference.",
+    "Additive inheritance for shear force and growth; complete dominance for tolerance.",
+    "Heritabilities: shear force 0.30, growth 0.24, tolerance 0.40.",
+    "400 animals per scheme; F1=1 generation, grading-up/rotational=4 generations (100 progeny/gen).",
+    "Genomic prediction by GBLUP; predictive ability = correlation of predicted vs actual phenotype via cross-validation (F1: 200 withheld; grading-up/rotational: last two generations, N=200).",
+    "Modest per-breed sample sizes are an acknowledged limitation."
+  ],
+  "expected_output": "A recommendation of which crossing scheme and which 50k SNP-chip design maximise genomic-prediction accuracy for a tropical beef program, an explicit statement of whether restricting the SNP panel by between-breed allele-frequency differences helps/hurts/does not matter versus a random panel, and an explanation of how the recommendation and the PA magnitudes depend on the trait (notably the dominance-controlled tolerance trait versus the additive traits)."
+}

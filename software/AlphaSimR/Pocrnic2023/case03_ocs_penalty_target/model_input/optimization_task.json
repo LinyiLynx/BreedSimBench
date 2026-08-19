@@ -1,0 +1,65 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Pocrnic2023.case03_ocs_penalty_target",
+  "objective": "With 120 sires fixed, which gain-versus-coancestry target maximizes long-term conversion efficiency: genomic truncation without an OCS penalty, GOCS at 45 degrees, or GOCS at 65 degrees?",
+  "decision_variable": "gain_coancestry_penalty_target",
+  "decision_variable_definition": {
+    "id": "gain_coancestry_penalty_target",
+    "type": "categorical",
+    "unit": "trigonometric penalty degrees",
+    "description": "Target emphasis between maximum genetic gain and maintenance of coancestry in male optimal-contribution selection."
+  },
+  "primary_metric": "conversion_efficiency; slope of achieved genetic gain regressed on lost genic standard deviation, averaged across replicates; selection candidates over the 20-year evaluation trajectory; regression over evaluation years 11 through 30",
+  "primary_metric_definition": {
+    "id": "conversion_efficiency",
+    "statistic": "slope of achieved genetic gain regressed on lost genic standard deviation, averaged across replicates",
+    "population": "selection candidates over the 20-year evaluation trajectory",
+    "measurement_time": "regression over evaluation years 11 through 30",
+    "direction": "maximize",
+    "unit": "genetic-gain units per unit genic-SD loss"
+  },
+  "secondary_metrics": [
+    "terminal genetic gain",
+    "terminal genic standard deviation",
+    "rate of inbreeding",
+    "selection accuracy"
+  ],
+  "trait": "three-trait commercial layer selection index",
+  "species": "laying hens",
+  "breeding_program_type": "intense closed-nucleus layer breeding with genomic optimal contribution selection",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "10-year shared burn-in followed by 20 evaluation years (30 years total).",
+  "replication": "10 biological simulation replicates",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use ssGBLUP genomic breeding values for all candidates.",
+      "Use 1,080 dams and constrain the male parent set to 120 sires.",
+      "Optimize male contributions only for GOCS candidates and realize them through random pairing.",
+      "Use pedigree-based coancestry in the OCS objective as in the publication.",
+      "Keep all population, trait and stochastic conditions matched across targets."
+    ],
+    "candidate_effect_boundary": "Only gain_coancestry_penalty_target may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "GTS_no_ocs",
+      "description": "Genomic truncation selection with no OCS penalty target."
+    },
+    {
+      "id": "GOCS_45deg",
+      "description": "Genomic optimal contribution selection at a 45-degree trigonometric penalty target."
+    },
+    {
+      "id": "GOCS_65deg",
+      "description": "Genomic optimal contribution selection at a 65-degree trigonometric penalty target."
+    }
+  ],
+  "candidate_count": 3
+}

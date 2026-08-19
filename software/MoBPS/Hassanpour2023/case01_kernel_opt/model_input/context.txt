@@ -1,0 +1,75 @@
+CONTEXT — Dairy cattle genomic breeding program, MoBPS simulation (methods only)
+
+SIMULATION ENGINE
+The breeding program is simulated with MoBPS (Modular Breeding Program Simulator; Pook et al.
+2020, 2022), an R package for stochastic simulation of animal/plant breeding programs. Each
+candidate program design is evaluated by running MoBPS forward for 15 years of breeding and
+reading out the realized genetic gain and the realized inbreeding level of the newly born
+animals. Because the simulator is stochastic, each design must be simulated (and, in a full
+optimization, re-simulated) to estimate its expected performance.
+
+BREEDING PROGRAM (SIMPLIFIED DAIRY CATTLE "TOY" EXAMPLE)
+A single-cohort dairy cattle genomic-selection scheme. Test bulls are genomically/progeny tested
+using phenotypes recorded on their test daughters; a subset of the tested bulls is then selected
+as sires of the next generation. The program is characterized by three interdependent design
+parameters (all non-negative integers):
+  x1 = number of test daughters (phenotyped cows per test bull) — more daughters => higher
+       reliability of the genomic prediction of a bull's breeding value => higher genetic gain.
+  x2 = number of test bulls — the pool of candidate sires evaluated.
+  x3 = number of selected sires — how many tested bulls become parents. Fewer selected sires =>
+       higher selection intensity (=> more gain) but faster accumulation of kinship/inbreeding.
+
+BUDGET AND COST STRUCTURE (the coupling constraint)
+- Fixed annual budget: 10,000,000 € (10M €). Economies of scale are ignored (linear costs).
+- Housing / running cost: 3,000 € per bull and 4,000 € per cow (test daughter).
+- Consequence: the three parameters are NOT free — spending more on test daughters (x1) and/or
+  more test bulls (x2) consumes the budget, so a design is feasible only if its total cost stays
+  within 10M €. In the study, x2 and x3 are chosen within their bounds and x1 is then set to the
+  largest value the remaining budget allows.
+
+DECISION SPACE
+- x = (x1, x2, x3), non-negative integers, subject to the 10M € budget constraint.
+- The feasible region is large: the search grid spans roughly x2 up to several hundred test bulls
+  and x3 up to a few tens of selected sires (the study started from a coarse 27 × 600 grid over
+  (x3, x2) and progressively refined it). x1 is derived from the budget once x2 and x3 are fixed.
+
+TARGET FUNCTION (objective to MAXIMIZE)
+  m(x1, x2, x3) = g(x1, x2, x3) − 50 · f(x1, x2, x3)
+where:
+  g = realized genetic gain after 15 years, from the true underlying genomic values of
+      individuals (get.bv() in MoBPS);
+  f = inbreeding level of newly born animals after 15 years, from empirical kinship
+      (kinship.emp.fast() in MoBPS);
+  50 = a weighting factor placed on the diversity/inbreeding penalty, chosen so the two competing
+      goals (gain vs diversity) carry approximately equal importance given the observed ranges of
+      g and f. (The appropriate weight is program-specific; here it defines the trade-off.)
+The objective therefore rewards genetic gain and penalizes inbreeding: a good design achieves
+high g without an excessive f.
+
+RECOMMENDED SOLUTION STRATEGY (for a noisy, expensive simulator)
+Because m can only be observed through noisy, costly simulations and does not behave smoothly
+enough for gradient-based optimization or naive linear interpolation:
+  1. Sample many candidate parametrizations with broad coverage of the feasible space (the study
+     sampled 60,000).
+  2. Run MoBPS simulations for the sampled designs and record realized g and f.
+  3. Smooth the noisy outputs with a kernel-regression estimator (e.g. a Nadaraya–Watson kernel
+     with an appropriate bandwidth) to approximate the surfaces of ĝ, f̂ and hence m̂ across the
+     search space.
+  4. Iteratively narrow the grid to the most promising region and run more simulations there,
+     increasing the density of evaluations where the optimum appears to lie, until the estimated
+     optimum is stable.
+The number of simulations controls how reliably the estimated optimum reflects the true optimum;
+more simulations sharpen the estimate, especially in the region of interest.
+
+WHAT TO PRODUCE
+A recommended parametrization (x1, x2, x3) maximizing the target function within the budget, with
+reasoning about the gain-vs-diversity trade-off (accuracy from test daughters; selection intensity
+from few selected sires; kinship cost of high intensity), and how the recommendation shifts with
+the diversity weight and the budget.
+
+NOTE ON SCOPE
+This context defines the simulator, the program, the parameters, the budget/costs, the target
+function, and the recommended optimization method only. The optimal parametrization, the realized
+genetic-gain and inbreeding values at the corner and composite optima, and any figures showing the
+target-function surface are deliberately NOT included here; producing the recommended
+parametrization and its justification is the task.

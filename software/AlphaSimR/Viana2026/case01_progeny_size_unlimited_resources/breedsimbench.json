@@ -1,0 +1,16 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Viana2026.case01_progeny_size_unlimited_resources",
+  "software": "AlphaSimR",
+  "study_id": "Viana2026",
+  "case_dir": "case01_progeny_size_unlimited_resources",
+  "source_collection": "alphasim_atomic",
+  "original_case_id": "AlphaSimR_Viana2026.case01_progeny_size_unlimited_resources",
+  "doi": "10.1007/s00122-026-05164-2",
+  "source_url": "https://doi.org/10.1007/s00122-026-05164-2",
+  "ai4b_v4_grade": "C",
+  "table1_study_id": "",
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR"
+}

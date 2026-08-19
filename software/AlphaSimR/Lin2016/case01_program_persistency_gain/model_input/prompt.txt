@@ -1,0 +1,34 @@
+Breeding-program decision: conventional versus genomic-selection persistency gain in perennial ryegrass
+Species or population: perennial ryegrass (Lolium perenne L.)
+
+Required design image input: `fig1.jpg`, `fig2.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+At the common approximately 20-year post-branch endpoint, which complete breeding program produces the greater cumulative genetic gain for persistency: the declared conventional phenotypic program or the declared genomic-selection program?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: breeding_program_strategy
+- Decision type: categorical
+- Unit: program
+- Candidate levels:
+  - conventional_phenotypic: declared conventional phenotypic-selection program with a 10-year cycle.
+  - proposed_genomic_selection: declared genomic-selection program with a 6-year cycle.
+- Direction: maximize
+- Primary endpoint: cumulative_genetic_gain; mean cumulative response relative to the Cycle 4 branch checkpoint; selection candidates produced by the complete breeding program; common approximately 20-year post-branch endpoint
+- Endpoint unit: Cycle 4 genetic standard deviations
+- Simulation horizon: Four shared conventional cycles followed by an approximately 20-calendar-year paired branch comparison; conventional Cycle 6 is the 20-year endpoint and genomic Cycle 7 at 18 years is the nearest declared endpoint.
+
+Common candidate-invariant conditions:
+- Use the same founder genome, genetic architecture, trait parameters and historical reference information for both candidates.
+- Run the same first four conventional cycles and branch both candidates from the identical Cycle 4 checkpoint.
+- Keep the complete multi-trait commercial breeding objective and all candidate-invariant demographic assumptions fixed.
+- Evaluate 50 paired simulation replicates.
+- Use the declared 10-year conventional cycle and 6-year genomic-selection cycle without changing individual stages.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

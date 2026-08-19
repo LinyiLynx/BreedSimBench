@@ -1,0 +1,102 @@
+IMPORTANT DISCUSSION — verbatim excerpts from Pook, Tost & Simianer (2025), G3 15(7):jkaf100
+(DOI 10.1093/g3journal/jkaf100; PMC12239619; CC BY 4.0).
+REVIEWER-ONLY (Part B). Verbatim English quotations are reproduced exactly (line breaks/hyphenation
+normalized for readability); each is followed by a short 中文 note. These passages state the paper's
+conclusions and recommended strategy and must NOT appear in model_input/.
+
+================================================================================
+[1] Overall message — rapid cycling works only with proper design (Discussion, opening)
+--------------------------------------------------------------------------------
+"This study shows via stochastic simulations that rapid cycle breeding as suggested by Polzer et al.
+(2025) has the potential to be a valuable strategy in plant breeding to achieve substantial genetic
+gains in a limited time frame. However, to fully utilize its long-term potential, proper breeding
+program design and management of genetic diversity to ensure high prediction accuracies are of
+central importance."
+
+中文注: 快速循环育种本身有效，但要发挥其长期潜力，关键在于合理的育种方案设计与遗传多样性管理，以维持高预测
+准确性。这是全文的核心结论。
+
+================================================================================
+[2] The failure mode — accuracy and gain collapse after a few cycles (Discussion)
+--------------------------------------------------------------------------------
+"In the considered scenarios, prediction accuracies decrease after only a few breeding cycles and
+thus lead to significantly lower genetic gains. Thus, the generation of additional phenotypic data
+and the updating of the training model are of major importance."
+
+中文注: 若不更新训练群体，预测准确性在数个循环后即下降，导致遗传增益显著降低；因此持续产生表型数据、更新
+基因组预测训练模型至关重要（这是最重要的一个杠杆）。
+
+================================================================================
+[3] Which material to phenotype depends on the target trait (Discussion)
+--------------------------------------------------------------------------------
+"As correlations between DH and cross traits were high (0.6–0.8), phenotyping of either led to
+substantial improvements, with phenotyping of the crosses leading to higher gains for traits
+expressed as crosses and vice versa."
+
+中文注: DH 性状与杂交（测交）性状的相关性较高（0.6-0.8），对任一者表型鉴定都有明显改善；对杂交群体表型鉴定
+更利于杂交性状增益，对 DH 群体表型鉴定则更利于 DH 性状增益——应按目标性状选择表型鉴定对象。
+
+================================================================================
+[4] External diversity: needed for sustained gain, but not always for pure pre-breeding (Discussion)
+--------------------------------------------------------------------------------
+"Depending on the breeding objective and time frame, the introduction of additional genetic
+diversity is of high importance to ensure long-term genetic progress (Holker et al. 2019; Swarup et
+al. 2021). In case a rapid cycle scheme is 'only' used for pre-breeding and to get new potential
+breeding material on an adequate level for introduction into an existing breeding scheme, this might
+not be necessary. For the here-considered maize rapid cycling scheme with genotypes from a European
+maize landrace, we observed higher or at least very similar genetic gains for the first 15 cycles of
+the scheme, without the introduction of new genetic material."
+
+中文注: 引入外部遗传材料对长期遗传进展很重要；但若快速循环仅用作预育种（把材料提升到可进入现有育种体系的
+水平），前约 15 个循环内不引入外部材料的增益相当甚至更高，故是否引入取决于育种目标与时间跨度。
+
+================================================================================
+[5] Selection intensity — long-term cost of over-aggressive selection depends on diversity inflow
+    (Discussion)
+--------------------------------------------------------------------------------
+"When applying weaker selection, genetic gains were slightly lower for 5-10 cycles when no additional
+genetic material is added to the breeding pool (e.g. pre-breeding), while substantial long-term
+improvements were obtained. In breeding schemes for variety development, where new material is
+frequently added, the negative long-term effects of high selection pressure are much lower."
+
+中文注: 较弱的选择强度在前 5-10 个循环增益略低（无外部材料时），但长期可获显著提升；而在经常引入新材料的
+品种选育体系中，高选择压的长期负面影响要小得多。选择强度与是否引入多样性相互作用。
+
+================================================================================
+[6] Optimum-contribution selection via AlphaMate — a "strict improvement" when no external diversity
+    (Discussion)
+--------------------------------------------------------------------------------
+"In particular, when no additional genetic diversity was added to the breeding program, the use of
+optimum contribution selection via AlphaMate (Gorjanc and Hickey 2018) was highly beneficial as it
+led to higher genetic gains and more remaining genetic diversity. Thus, it represents a strict
+improvement of the breeding scheme without any disadvantages (besides minor computing costs)."
+
+中文注: 尤其在不引入外部遗传多样性时，用 AlphaMate 做最优贡献选择（OCS）非常有益——同时提高遗传增益并保留
+更多多样性，是对育种方案的"严格改进"（除少量计算成本外无缺点）。
+
+================================================================================
+[7] Optimal AlphaMate angle ~40; angle shifts short- vs long-term balance (Discussion)
+--------------------------------------------------------------------------------
+"When using AlphaMate with an angle of about 40, we found the best overall performance. Slightly
+lower angles produced a larger short-term gain and slightly higher angles produced a larger long-term
+gain. Effects were smaller in the scenario in which new material was introduced in the breeding
+scheme, which might be caused by limited links between relationships ... and the higher overall
+remaining diversity even without the use of optimum contribution selection."
+
+中文注: AlphaMate 角度约 40 时综合表现最佳；角度略低偏向短期增益，略高偏向长期增益。引入外部材料的情形下
+OCS 效果较小，因为此时整体剩余多样性本已较高。
+
+================================================================================
+[8] Simulations likely over-estimate diversity loss — an honest caveat (Discussion)
+--------------------------------------------------------------------------------
+"Note that simulations tend to overestimate the reduction in genetic diversity (Pook et al. 2025) as
+trait definition and architecture are simulated to stay constant over time and mutations are only
+simulated to occur on included SNPs, while in reality diversity tends [to be replenished by new
+mutation/recombination effects not modeled here]."
+
+中文注: 作者提醒：由于性状定义与遗传结构在模拟中被设为恒定、且突变仅发生在已纳入的 SNP 上，模拟可能高估了
+遗传多样性的下降幅度；真实群体的多样性流失通常没有模拟中那么严重。解读绝对数值时需注意此保守偏差。
+
+================================================================================
+END. Exact numeric outcomes and their in-text/figure locations are in candidate_results.csv and
+result_sources.md. Do not move any of the above into model_input/.

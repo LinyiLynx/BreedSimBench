@@ -1,0 +1,35 @@
+Breeding-program decision: step-3 selection basis in a fixed-budget winter-wheat program
+Species or population: winter bread wheat (Triticum aestivum L.)
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+At relative selection allocation lambda = 0.5 and genotyping cost EUR37, does phenotypic selection or RR-BLUP genomic selection at step 3 produce greater marginal terminal genetic gain under the declared balanced scenario blocks?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: step3_selection_basis
+- Decision type: categorical
+- Unit: selection system
+- Candidate levels:
+  - phenotypic_PS: declared PS program using phenotype-based selection at step 3.
+  - genomic_GPS_n2: declared random-mating GPS.n2 program using RR-BLUP GEBV at step 3 while keeping cross count fixed and expanding progeny per cross under the budget model.
+- Direction: maximize
+- Primary endpoint: terminal_genetic_gain; balanced marginal mean over the source's preregistered budget, heritability and QTL-sampling blocks; 200 best lines selected at the final step of cycle 3; end of cycle 3, year 15
+- Endpoint unit: true-breeding-value units above the reference mean
+- Simulation horizon: Three five-year breeding cycles (15 years).
+
+Common candidate-invariant conditions:
+- Use the declared winter-wheat doubled-haploid breeding stages and five-year cycle.
+- Use random mating rather than optimized cross selection.
+- Fix relative step-3 versus step-4 selection allocation lambda at 0.5.
+- Fix individual genotyping cost at EUR37 for the genomic program.
+- Preserve the declared balanced annual-budget, heritability and 20 QTL-sampling blocks; do not reinterpret the marginal means as one homogeneous simulation cell.
+- Each elemental design cell has 20 independently sampled QTL architectures and 10 Mendelian replicates per architecture.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

@@ -1,0 +1,26 @@
+Case context for AlphaSimR_Viana2026
+
+Publication: Optimizing progeny size and number of crosses under genomic selection to capture the additive and epistatic effects
+Engine: AlphaSimR
+Species or population: rice (Oryza sativa L.)
+
+Program and simulation details:
+- Figure 1 defines the common traditional burn-in state.
+- Figure 2 defines the genomic-selection test-and-shelf scheme to which the coupled allocations apply.
+- The feasible set is finite and every tuple satisfies cross_count × progeny_size = 4,000.
+- All four feasible allocation tuples are evaluated at the same 50-year endpoint; reviewer-side rankings are withheld from model input.
+
+Atomicity boundary:
+- The only candidate-varying field is `cross_progeny_allocation`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 3 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the traditional 15-year burn-in breeding scheme.
+- `fig2.jpg`: Figure 2 methods diagram defining the genomic-selection test-and-shelf scheme and the family structure controlled by each allocation.
+- All listed images are jointly required for this single scientific decision.

@@ -1,0 +1,34 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Kang2025.case01_tg_strategy_by_gxe",
+  "publication_id": "AlphaSimR_Kang2025",
+  "atomic_case_number": 1,
+  "atomic_question_slug": "tg_strategy_by_gxe",
+  "grade": "C",
+  "grade_reason": "Faithful execution requires sexed aquatic animals in full-sib families, a biosecurity-preserving TG/SG split, two genetically correlated environments, selective genotyping feeding ssGBLUP, and optimum-contribution mating. The current architecture cannot represent this joint population and information-flow state.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11752716/",
+  "doi": "10.1186/s12711-025-00949-3",
+  "model_input_answer_withheld": true,
+  "candidate_count": 3,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 3,
+  "input_image_count": 1,
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "literature_scenario_statuses": [
+    {
+      "scenario_id": "corr_0p2",
+      "status": "REPORTED_EXACT"
+    },
+    {
+      "scenario_id": "corr_0p5",
+      "status": "REPORTED_EXACT"
+    },
+    {
+      "scenario_id": "corr_0p8",
+      "status": "REPORTED_EXACT"
+    }
+  ]
+}

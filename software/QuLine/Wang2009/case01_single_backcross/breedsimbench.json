@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "QuLine.Wang2009.case01_single_backcross",
+  "software": "QuLine",
+  "study_id": "Wang2009",
+  "case_dir": "case01_single_backcross",
+  "source_collection": "more_real_v2",
+  "original_case_id": "QuLine_Wang2009_single_backcross",
+  "doi": "10.1007/s00122-008-0929-6",
+  "source_url": "https://doi.org/10.1007/s00122-008-0929-6",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "QuLine",
+  "granularity": "paper_level"
+}

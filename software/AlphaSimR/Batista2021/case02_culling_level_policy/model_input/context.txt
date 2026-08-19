@@ -1,0 +1,18 @@
+Breeding-program context
+
+Engine: AlphaSimR
+Species or population: generic diploid outcrossing crop
+
+Program and simulation details:
+- The source contrasts same-proportion culling against culling at optimized levels.
+- The relative economic weight of the second trait is a conditioning axis; this case pins it to one reported setting.
+- The choice between index and culling is a sibling atomic case and is fixed here to culling.
+- Reviewer-side statistical adjudication is withheld from model input.
+
+Atomicity boundary:
+- The only candidate-varying field is `culling_level_policy`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other decision variables belong to separate atomic tasks.
+
+Image interpretation:
+- `figS1.jpg`: Supplementary S1 selection-scheme schematic; the stage-one node carries the two alternative retention sizes that define this decision.

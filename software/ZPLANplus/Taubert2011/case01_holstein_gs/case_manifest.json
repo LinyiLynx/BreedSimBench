@@ -1,0 +1,14 @@
+{
+  "schema_version": "AI4B-more-real-cases-v2.0",
+  "case_id": "ZPLANplus_Taubert2011_holstein_gs",
+  "engine_group": "ZPLANplus",
+  "simulation_engine": "ZPLAN+",
+  "source_kind": "peer-reviewed publication or primary scientific proceedings record",
+  "source_url": "https://journal.interbull.org/index.php/ib/article/view/1703",
+  "doi": null,
+  "curation_date": "2026-07-27",
+  "model_input_answer_withheld": true,
+  "source_bundle_status": "LINK_ONLY_VERIFIED",
+  "result_extraction_status": "NOT_TRANSCRIBED",
+  "candidate_count": 3
+}

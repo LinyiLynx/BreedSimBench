@@ -1,0 +1,23 @@
+Case context for AlphaSimR_Dubey2024
+
+Publication: Harnessing monocrop breeding strategies for intercrops
+Engine: AlphaSimR
+Species or population: faba bean and triticale component crops
+
+Program and simulation details:
+- Figure 1 defines PYT, AYT and EYT entry-stage alternatives with equal phenotyping resources.
+- The EPR method includes pre-PYT within-family visual selection during fixation.
+- Heritability is an evaluation condition, not a second decision variable.
+
+Atomicity boundary:
+- The only candidate-varying field is `intercrop_testing_entry_stage`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 3 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods schematic defining the PYT, AYT and EYT intercrop-testing entry-stage alternatives.

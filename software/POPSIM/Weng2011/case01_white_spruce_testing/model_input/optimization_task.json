@@ -1,0 +1,73 @@
+{
+  "case_id": "POPSIM_Weng2011_white_spruce_testing",
+  "objective": "Allocate a fixed testing effort across families, varieties, and ramets to maximize gain while meeting diversity requirements.",
+  "decision_variable": "number of families, varieties per family, and ramets per variety",
+  "candidate_options": [
+    {
+      "name": "broad_family_sampling",
+      "description": "test more families with fewer varieties or ramets per family"
+    },
+    {
+      "name": "deep_variety_testing",
+      "description": "test fewer families with more varieties and ramets"
+    },
+    {
+      "name": "balanced_allocation",
+      "description": "balance family breadth, variety depth, and replication"
+    },
+    {
+      "name": "status_number_constrained_optimum",
+      "description": "optimize the allocation under an explicit diversity constraint"
+    }
+  ],
+  "selection_strategies": [
+    "broad_family_sampling: test more families with fewer varieties or ramets per family",
+    "deep_variety_testing: test fewer families with more varieties and ramets",
+    "balanced_allocation: balance family breadth, variety depth, and replication",
+    "status_number_constrained_optimum: optimize the allocation under an explicit diversity constraint"
+  ],
+  "primary_metric": "expected genetic gain of the deployed varietal mixture",
+  "secondary_metrics": [
+    "status number",
+    "testing cost",
+    "selection accuracy"
+  ],
+  "trait": "white-spruce deployment value",
+  "species": "white spruce",
+  "breeding_program_type": "multi-varietal forestry with family and clonal varietal testing",
+  "simulation_engine": "POPSIM",
+  "simulation_horizon": "one testing and deployment decision",
+  "replication": "stochastic POPSIM replicates reported in the article",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "broad_family_sampling",
+      "deep_variety_testing",
+      "balanced_allocation",
+      "status_number_constrained_optimum"
+    ],
+    "auxiliary_axes": [
+      "families",
+      "varieties per family",
+      "ramets per variety"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "fixed total testing effort",
+      "minimum status-number diversity constraint"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "expected genetic gain of the deployed varietal mixture for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

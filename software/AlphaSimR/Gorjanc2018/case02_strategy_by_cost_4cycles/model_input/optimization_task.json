@@ -1,0 +1,78 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Gorjanc2018.case02_strategy_by_cost_4cycles",
+  "objective": "At four recurrent cycles per year, which population-improvement selection strategy maximizes the year-20 genetic mean of doubled-haploid lines under each published cost regime?",
+  "decision_variable": "population_improvement_selection_strategy",
+  "decision_variable_definition": {
+    "id": "population_improvement_selection_strategy",
+    "type": "categorical",
+    "unit": "strategy",
+    "description": "Published truncation-small, truncation-large or optimal-cross-selection strategy."
+  },
+  "primary_metric": "year20_dh_genetic_mean; mean across replicates; doubled-haploid lines in product development; year 20",
+  "primary_metric_definition": {
+    "id": "year20_dh_genetic_mean",
+    "statistic": "mean across replicates",
+    "population": "doubled-haploid lines in product development",
+    "measurement_time": "year 20",
+    "direction": "maximize",
+    "unit": "initial genic standard deviations"
+  },
+  "secondary_metrics": [
+    "efficiency of gain per unit genic standard deviation lost"
+  ],
+  "trait": "simulated additive breeding value",
+  "species": "bread wheat",
+  "breeding_program_type": "two-part rapid recurrent genomic-selection wheat program",
+  "simulation_engine": "AlphaSimR with AlphaMate for optimal cross selection",
+  "simulation_horizon": "Twenty-year burn-in followed by 20 years at four recurrent cycles per year.",
+  "replication": "10 independent stochastic replicates per strategy and scenario",
+  "evaluation_scenario_count": 2,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Fix four recurrent cycles per year.",
+      "Keep the Figure 1 program, founder state, trait, burn-in and annual training update identical.",
+      "Use ten replicates per strategy and cost scenario."
+    ],
+    "candidate_effect_boundary": "Only population_improvement_selection_strategy may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "constrained_4cycles",
+      "label": "four cycles under constrained annual genotyping cost",
+      "fixed_conditions": [
+        "Use 16 crosses and 160 candidates per cycle.",
+        "Use 8 parents for TS, 32 for TS+, and the gain-maximizing 40-degree OCS protocol."
+      ]
+    },
+    {
+      "id": "unconstrained_4cycles",
+      "label": "four cycles under unconstrained genotyping cost",
+      "fixed_conditions": [
+        "Use 64 crosses and 640 candidates per cycle.",
+        "Use 32 parents for TS, 128 for TS+, and the gain-maximizing 25-degree OCS protocol."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "TwoPartTS",
+      "description": "Truncation selection using the smaller parent set."
+    },
+    {
+      "id": "TwoPartTSplus",
+      "description": "Truncation selection using the larger parent set."
+    },
+    {
+      "id": "TwoPartOCS",
+      "description": "Joint optimal selection, diversity control and mate allocation."
+    }
+  ],
+  "candidate_count": 3
+}

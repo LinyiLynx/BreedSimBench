@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "MoBPS_Martin2024_merino_gs",
+  "engine_group": "MoBPS",
+  "simulation_engine": "MoBPS",
+  "doi": "10.1111/jbg.12897",
+  "source_url": "",
+  "candidate_count": 7,
+  "decision_variable": "Choice of breeding-value-estimation method and genotyping strategy: keep pedigree-BLUP with no genotyping, or switch to ssGBLUP and genotype a chosen proportion of male lambs (and optionally female lambs).",
+  "model_input_answer_withheld": true
+}

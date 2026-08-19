@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Batista2021.case02_culling_level_policy",
+  "objective": "With independent culling fixed as the selection method, 0.7 selection accuracy and a second-trait economic weight of 5.0, does a fixed 10 percent stage-one retention or a per-cycle optimized retention count maximize the mean index-trait genetic value of the 50-parent block after 20 recurrent cycles?",
+  "decision_variable": "culling_level_policy",
+  "decision_variable_definition": {
+    "id": "culling_level_policy",
+    "type": "categorical",
+    "unit": "category",
+    "description": "Whether the stage-one culling level is held at a fixed proportion of the F1 population or re-solved each cycle to maximize the economic value of the resulting parents."
+  },
+  "primary_metric": "parent_block_index_trait_genetic_mean; mean true genetic value of the index trait; the 50-parent block; after the scored-cycle-20 parent update",
+  "primary_metric_definition": {
+    "id": "parent_block_index_trait_genetic_mean",
+    "statistic": "mean true genetic value of the index trait",
+    "population": "the 50-parent block",
+    "measurement_time": "after the scored-cycle-20 parent update",
+    "direction": "maximize",
+    "unit": "source genetic-value units"
+  },
+  "secondary_metrics": [
+    "genetic variance retained",
+    "inbreeding",
+    "prediction accuracy"
+  ],
+  "trait": "economically weighted index of two pleiotropic component traits",
+  "species": "generic diploid outcrossing crop",
+  "breeding_program_type": "closed recurrent-selection breeding population using two-stage independent culling",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "20 candidate-invariant burn-in cycles followed by 20 scored recurrent cycles.",
+  "replication": "20 paired stochastic replicates branching from a shared post-burn-in checkpoint",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Independent culling is the selection method for every candidate; index selection is not a candidate here.",
+      "Stage one always ranks on estimated T1 and stage two always ranks on estimated T2.",
+      "Use economic weights 1.0 for T1 and 5.0 for T2.",
+      "Fix the operational observation accuracy at 0.7 for every candidate.",
+      "Produce exactly 5,000 F1 individuals and return exactly 50 parents in every cycle.",
+      "Use the equal-intensity rule during burn-in so the shared checkpoint favours neither candidate."
+    ],
+    "candidate_effect_boundary": "Only culling_level_policy may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "equal_intensity",
+      "description": "Retain a fixed 500 individuals (10 percent of 5,000) at stage one in every cycle."
+    },
+    {
+      "id": "optimized_levels",
+      "description": "Re-solve the stage-one retention count every cycle over the feasible range 50 to 5,000, maximizing the index-trait mean of the resulting 50 parents using estimated merit only."
+    }
+  ],
+  "candidate_count": 2
+}

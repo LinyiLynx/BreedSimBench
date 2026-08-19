@@ -1,0 +1,87 @@
+{
+  "case_id": "MoBPS_Hassanpour2024_resource_allocation",
+  "objective": "m(x) = g(x) - 50 * f(x): expected genetic gain minus 50 times the expected inbreeding level, after 10 generations (5-year burn-in + 10 years of breeding). (direction: maximize).",
+  "decision_variable": "Resource-allocation design of a traditional dairy-cattle breeding program (single trait, milk yield, h2=0.30, pedigree BLUP, no genomic selection): choose the number of test daughters (x1), test bulls (x2), and selected sires (x3) that maximize the objective function under an annual budget. This is a continuous / large-discrete optimization, not selection from a fixed candidate list.",
+  "candidate_options": [
+    {
+      "name": "x1",
+      "description": "Number of test daughters (cows producing performance records)",
+      "type": "continuous_or_large_discrete",
+      "unit": "animals (cows)",
+      "search_seed_bounds": "set by budget scaling; an optimum uses the full budget"
+    },
+    {
+      "name": "x2",
+      "description": "Number of test bulls mated to cows to produce test daughters",
+      "type": "continuous_or_large_discrete",
+      "unit": "animals (bulls)",
+      "search_seed_bounds": "100 <= x2 <= 700 (initialization only, not enforced later)"
+    },
+    {
+      "name": "x3",
+      "description": "Number of bulls selected as sires based on test-daughter performance",
+      "type": "integer",
+      "unit": "animals (sires)",
+      "search_seed_bounds": "3 <= x3 <= 30 (initialization only, not enforced later)"
+    }
+  ],
+  "selection_strategies": [
+    "pedigree-BLUP breeding values; sires selected on test-daughter performance (no genomic selection)",
+    "continuous/large-discrete optimisation of the resource-allocation vector under an annual budget (not selection from a fixed candidate list)"
+  ],
+  "primary_metric": "objective_function_m: m(x) = g(x) - 50 * f(x): expected genetic gain minus 50 times the expected inbreeding level, after 10 generations (5-year burn-in + 10 years of breeding). (population: the breeding population after 10 generations; measurement_time: after 10 generations (10 years of future breeding following a 5-year burn-in); statistic: mean over 100 stochastic-simulation replicates (with variance); unit: objective units (g in additive genetic SD sigma_a; f dimensionless kinship))",
+  "secondary_metrics": [
+    "genetic_gain_g: Expected genetic gain g(x) after 10 generations (measurement_time: after 10 generations; unit: additive genetic standard deviations (sigma_a))",
+    "inbreeding_level_f: Expected inbreeding level f(x) = average kinship (IBD-based) after 10 generations (measurement_time: after 10 generations; unit: average kinship (IBD, 0-1))",
+    "simulations_to_convergence: Number of stochastic simulations required to reach a stable optimum (computational efficiency of the search) (measurement_time: at convergence/stabilization; unit: simulations)"
+  ],
+  "trait": "single quantitative trait (milk yield); h2=0.30 (optionally raised to 0.32 via improved phenotyping)",
+  "species": "dairy cattle (Bos taurus)",
+  "breeding_program_type": "traditional dairy-cattle breeding program (pedigree BLUP, no genomic selection); resource-allocation design under an annual budget",
+  "simulation_engine": "MoBPS",
+  "simulation_horizon": "5-year burn-in followed by 10 generations (10 years) of future breeding",
+  "replication": "mean over 100 stochastic-simulation replicates (with variance)",
+  "scenario_count": 2,
+  "scenario_definition": {
+    "design": "continuous optimisation of (x1 test daughters, x2 test bulls, x3 selected sires) under a budget; PLUS an optional binary improved-phenotyping decision (x4) evaluated at two cost levels",
+    "candidate_levels": "continuous search over (x1, x2, x3) subject to the budget constraint (not a discrete candidate list)",
+    "candidate_unit": "resource-allocation vector (x1 cows, x2 bulls, x3 sires)",
+    "optional_decision_axis": {
+      "parameter_id": "x4_improved_phenotyping",
+      "parameter_description": "OPTIONAL binary class variable: activate an improved-phenotyping strategy that raises h2 from 0.30 to 0.32 at extra cost per cow. Decide whether x4=1 improves the objective at two cost levels.",
+      "candidate_levels": [
+        0,
+        1
+      ],
+      "candidate_unit": "binary (0 = standard phenotyping, 1 = improved phenotyping)",
+      "cost_variants": {
+        "3a": "extra 1,000 Euros per phenotyped cow: x1*(4,000 + 1,000*x4) + 3,000*x2 - 10,000,000 <= 0",
+        "3b": "extra 10 Euros per phenotyped cow: x1*(4,000 + 10*x4) + 3,000*x2 - 10,000,000 <= 0"
+      }
+    }
+  },
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Traditional dairy-cattle scheme (Fig. 2): test bulls x cows -> test daughters; sires selected on offspring performance",
+      "Single quantitative trait (milk yield), h2 = 0.30",
+      "Pedigree-based BLUP breeding values; no genomic selection / no genotyping",
+      "5 years of burn-in followed by 10 generations (10 years) of future breeding",
+      "Each design evaluated by MoBPS stochastic simulation, 100 replicates",
+      "Simulation setup (base population, chromosomes, loci, mating) as in the published scripts and Hassanpour et al. 2023"
+    ],
+    "constraints": [
+      "Annual budget = 10,000,000 Euros",
+      "Housing cost = 3,000 Euros per bull, 4,000 Euros per cow",
+      "Budget constraint: 4,000 * x1 + 3,000 * x2 - 10,000,000 <= 0",
+      "Non-negativity: x1 + x2 + x3 >= 0",
+      "Spending more budget is not penalized, so the optimum uses (essentially) the full budget; scale x1/x2 to meet the budget, rounding down if needed",
+      "Seed bounds (100 <= x2 <= 700; 3 <= x3 <= 30) apply only at initialization"
+    ]
+  },
+  "expected_output": [
+    "optimised resource-allocation vector (x1, x2, x3) that maximises the objective m(x)=g(x)-50*f(x) under the annual budget, with dispersion across replicates",
+    "the attained genetic gain g and inbreeding level f at the optimum",
+    "number of stochastic simulations required to reach a stable optimum (search efficiency)",
+    "whether activating improved phenotyping (x4=1) improves the objective at each of the two cost levels (3a, 3b)"
+  ]
+}

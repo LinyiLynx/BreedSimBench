@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_FritscheNeto2024.case03_hybrid_prediction_kernel",
+  "objective": "Within the fixed size-III genomic reciprocal-recurrent-selection program, does adding dominance to the genomic hybrid-prediction kernel improve mean true total genetic value of all HO hybrids at cycle 20 over the additive-only kernel?",
+  "decision_variable": "hybrid_prediction_kernel",
+  "decision_variable_definition": {
+    "id": "hybrid_prediction_kernel",
+    "type": "categorical",
+    "unit": "statistical model",
+    "description": "The genetic effects included in the genomic model used to predict all possible single crosses."
+  },
+  "primary_metric": "all_ho_hybrid_true_total_genetic_value; mean true total genetic value; all 1,152 HO hybrids in the size-III program; end of post-branch cycle 20",
+  "primary_metric_definition": {
+    "id": "all_ho_hybrid_true_total_genetic_value",
+    "statistic": "mean true total genetic value",
+    "population": "all 1,152 HO hybrids in the size-III program",
+    "measurement_time": "end of post-branch cycle 20",
+    "direction": "maximize",
+    "unit": "source genetic-value units"
+  },
+  "secondary_metrics": [
+    "genomic prediction accuracy",
+    "additive genetic value",
+    "dominance genetic value"
+  ],
+  "trait": "hybrid grain yield represented by true total genetic value",
+  "species": "hybrid rice (Oryza sativa L.)",
+  "breeding_program_type": "two-pool CMS/restorer genomic reciprocal recurrent hybrid-rice breeding program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Three shared traditional RRS burn-in cycles followed by 20 genomic recurrent-selection cycles of equal duration.",
+  "replication": "100 paired stochastic replicates branching from the same post-burn-in state",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the declared 3,000-founder, 12-chromosome, 360-QTN and 996-marker additive-plus-dominance true genetic architecture.",
+      "Fix program size III at 192 lines per pool, 36,864 possible HI testcrosses, 1,152 HO hybrids and 30 retained parents per pool.",
+      "Predict all possible single crosses under both candidates and vary only whether dominance effects enter the prediction model.",
+      "Initialize training from the same 384 observed hybrids and use the same three-cycle rolling training window.",
+      "Keep line development, selection intensity, cycle length and genomic update timing fixed.",
+      "Evaluate 100 paired stochastic replicates from the same post-burn-in checkpoint."
+    ],
+    "candidate_effect_boundary": "Only hybrid_prediction_kernel may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "additive",
+      "description": "Predict hybrid performance using marker-derived additive effects only."
+    },
+    {
+      "id": "additive_plus_dominance",
+      "description": "Predict hybrid performance using marker-derived additive and dominance effects."
+    }
+  ],
+  "candidate_count": 2
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Kang2025.case02_sg_count_by_gxe",
+  "software": "AlphaSimR",
+  "study_id": "Kang2025",
+  "case_dir": "case02_sg_count_by_gxe",
+  "source_collection": "alphasim_atomic",
+  "original_case_id": "AlphaSimR_Kang2025.case02_sg_count_by_gxe",
+  "doi": "10.1186/s12711-025-00949-3",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11752716/",
+  "ai4b_v4_grade": "C",
+  "table1_study_id": "",
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR"
+}

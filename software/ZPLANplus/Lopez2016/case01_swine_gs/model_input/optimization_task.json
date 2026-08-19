@@ -1,0 +1,74 @@
+{
+  "case_id": "ZPLANplus_Lopez2016_swine_gs",
+  "objective": "Choose a genomic-selection architecture that maximizes discounted profit while improving genetic response.",
+  "decision_variable": "genomic-selection architecture and testing allocation",
+  "candidate_options": [
+    {
+      "name": "CS",
+      "description": "conventional selection program"
+    },
+    {
+      "name": "GS1",
+      "description": "first genomic-selection architecture defined in the publication"
+    },
+    {
+      "name": "GS2",
+      "description": "second genomic-selection architecture defined in the publication"
+    },
+    {
+      "name": "GS3",
+      "description": "third genomic-selection architecture defined in the publication"
+    }
+  ],
+  "selection_strategies": [
+    "CS: conventional selection program",
+    "GS1: first genomic-selection architecture defined in the publication",
+    "GS2: second genomic-selection architecture defined in the publication",
+    "GS3: third genomic-selection architecture defined in the publication"
+  ],
+  "primary_metric": "discounted profit",
+  "secondary_metrics": [
+    "genetic gain",
+    "program cost",
+    "returns",
+    "generation interval"
+  ],
+  "trait": "swine aggregate breeding objective",
+  "species": "pigs",
+  "breeding_program_type": "swine nucleus breeding with conventional or genomic-selection architectures",
+  "simulation_engine": "ZPLAN+",
+  "simulation_horizon": "ZPLAN+ investment period",
+  "replication": "deterministic gene-flow calculation",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "CS",
+      "GS1",
+      "GS2",
+      "GS3"
+    ],
+    "auxiliary_axes": [
+      "program architecture",
+      "genotyping allocation",
+      "selection stage"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "common nucleus and multiplier gene flow",
+      "consistent economic assumptions"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "discounted profit for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

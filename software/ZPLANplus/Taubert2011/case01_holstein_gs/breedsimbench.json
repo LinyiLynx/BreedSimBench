@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "ZPLANplus.Taubert2011.case01_holstein_gs",
+  "software": "ZPLANplus",
+  "study_id": "Taubert2011",
+  "case_dir": "case01_holstein_gs",
+  "source_collection": "more_real_v2",
+  "original_case_id": "ZPLANplus_Taubert2011_holstein_gs",
+  "doi": "",
+  "source_url": "https://journal.interbull.org/index.php/ib/article/view/1703",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "ZPLANplus",
+  "granularity": "paper_level"
+}

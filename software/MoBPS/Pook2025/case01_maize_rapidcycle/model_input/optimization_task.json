@@ -1,0 +1,25 @@
+{
+  "case_id": "MoBPS_Pook2025_maize_rapidcycle",
+  "objective": "Recommend a coordinated maize rapid-cycle (pre-breeding) program design that maximizes SUSTAINED long-term genetic gain over 30 breeding cycles for both DH (per-se) and cross (test-cross) traits while preventing collapse of genetic diversity and prediction accuracy.",
+  "decision_variable": "A coordinated choice across four design levers: (1) training-data update strategy {none | phenotype crosses | phenotype DH lines}; (2) external-germplasm introduction and its share of matings; (3) mating allocation via AlphaMate optimum-contribution selection with a tunable gain-vs-diversity angle; (4) selection intensity at two stages (number of founder DH lines used, number of F2 lines selected per cycle).",
+  "candidate_options": {
+    "training_data_update": ["none (phenotype only founder DH lines)", "phenotype crosses (F2, ~2-cycle lag)", "phenotype DH lines (~200 of 1035, ~4-cycle lag)"],
+    "external_material_share_of_matings_pct": [10, 20, 30, 50, 70, 100],
+    "alphamate_angle_TargetDegrees": [10, 20, 30, 40, 50, 60, 70],
+    "num_founder_DH_lines_used": "5 to 50 (baseline 10)",
+    "num_F2_lines_selected_per_cycle": "10 to 200 (baseline 30)"
+  },
+  "selection_strategies": "Genomic selection on a 3-trait selection index (equal weights), with mating allocation either by truncation on estimated breeding value (baseline) or by optimum-contribution selection via AlphaMate (LimitContributionsMax = 1; angle balances gain vs inbreeding). Training set updated by additional phenotyping of crosses or DH lines to sustain prediction accuracy.",
+  "primary_metric": "Long-term genetic gain over 30 cycles (in genetic standard deviations, gSD) for the DH trait and the cross trait, evaluated jointly with the maintenance of genetic diversity.",
+  "secondary_metrics": ["genetic diversity (variance of true genomic values within a cohort)", "share of heterozygous variants in F2s", "share of fixed markers in F2s", "prediction accuracy (correlation of true genomic value with estimated breeding value)", "per-cycle genetic gain trajectory / time to plateau"],
+  "trait": "Three plant-height traits (V4, V6, final plant height) from a European maize landrace, each simulated as a DH (per-se) and a cross (test-cross) variant; polygenic with additive + dominant + qualitative-epistatic + quantitative-epistatic QTL; selected on an equal-weight index.",
+  "species": "Maize (Zea mays), European landrace pre-breeding material",
+  "breeding_program_type": "Recurrent rapid-cycle pre-breeding (genomic recurrent selection): founder DH lines -> half-diallel crosses -> ~1035 F2 lines/cycle -> genomic selection of top F2s -> 15 mating pairs -> next cycle; DH product from top F2s; 30 cycles.",
+  "simulation_engine": "MoBPS v1.9.06 (Modular Breeding Program Simulator; Pook et al. 2020), R package, run via MoBPSweb (Pook et al. 2021a); optimum-contribution mating allocation via AlphaMate v0.2.0 (Gorjanc & Hickey 2018).",
+  "simulation_horizon": "30 breeding cycles per simulated design.",
+  "replication": "Stochastic simulation; all reported outcomes are averages of 250 simulations per scenario.",
+  "scenario_count": 3,
+  "scenario_definition": "Three BASE scenarios define the backbone: (A) baseline (no additional phenotyping); (B) additional phenotyping of crosses; (C) additional phenotyping of crosses PLUS introduction of external genetic material. Against these bases, the design levers are swept: AlphaMate angle {10-70}, number of F2 lines selected per cycle {10-200}, number of founder DH lines used {5-50}, and external-material share {10-100%}. The task is to choose a coordinated design; the 3 base scenarios are the reference points for the lever sweeps.",
+  "constraints_and_assumptions": "Founder pool 409 DH lines; ~1035 F2 lines per cycle; 15 mating pairs per cycle (AlphaMate: each line used at most once); DH product from top 3 F2 lines; at most 10 F2 individuals per origin retained. Phenotyping lags: crosses ~2 cycles, DH lines ~4 cycles; DH phenotypes available for only ~200 of ~1035 lines (cost/technical failure). External material is genetically slightly inferior initially. 30-cycle horizon (long-term focus). Equal-weight 3-trait index. 250 simulations averaged per scenario.",
+  "expected_output": "A recommended coordinated strategy across the four levers (training-data update; external material and its share; AlphaMate use and angle; selection intensity at both stages) that sustains long-term genetic gain over 30 cycles while maintaining diversity and prediction accuracy; a justification of the gain-vs-diversity-vs-accuracy trade-offs each lever controls; and a statement of how the recommendation shifts if short-term gain vs long-term diversity is weighted more heavily."
+}

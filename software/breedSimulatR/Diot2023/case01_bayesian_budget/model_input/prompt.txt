@@ -1,0 +1,74 @@
+TASK: For a genomic-selection breeding scheme run under fixed breeder constraints (budget, number of cycles, cost model, initial population, trait heritability), determine how to set the free scheme parameters — selection intensities and phenotyping schedule / budget split — to maximise the genetic level of the final population, and evaluate whether a model-based (Bayesian) optimiser chooses those free parameters better than a naive random search.
+
+BACKGROUND
+Genomic selection lets a breeder select un-phenotyped candidates from their marker genotypes, but genomic selection alone does not guarantee efficient genetic improvement: many interacting components of a breeding scheme (selection intensities, how much of the budget goes to phenotyping vs. to producing/genotyping new individuals, how often phenotyping is repeated, number of cycles) jointly determine the outcome. Some of these components are fixed by the breeder's situation (constraints); others are free and can be tuned. Finding a good setting of the free components is a black-box optimisation problem: each candidate setting can only be evaluated by running a full (stochastic, multi-year) breeding simulation, which is expensive, so the number of evaluations is limited.
+
+Bayesian optimisation is a sequential, model-based strategy for exactly this situation: it fits a surrogate model (a Gaussian process) to the settings evaluated so far and uses an acquisition function (expected improvement) to choose the next, most-promising settings to evaluate, aiming to find a good setting in few evaluations. The question studied here is whether this model-based search finds better breeding-scheme settings than a naive baseline that samples settings at random, and whether the settings it prefers change with the breeder's constraints.
+
+DECISION TO STUDY
+There are two decision layers:
+
+(1) OPTIMISATION METHOD (the primary comparison). Compare TWO ways of choosing the free scheme parameters:
+    - Bayesian optimisation (Gaussian-process surrogate + expected-improvement acquisition, with a constant-liar strategy so that q candidate points are proposed and evaluated in parallel per iteration).
+    - Random optimisation (the same evaluation budget, but candidate points drawn at random from the parameter space; returns the best-evaluated point).
+    Both optimisers act on the same objective function (below) and are subject to the same evaluation budget, so the comparison isolates the value of the model-based search.
+
+(2) FREE SCHEME PARAMETERS being optimised (the variables each optimiser sets). The breeding scheme is parameterised by nine quantities; FIVE are treated as fixed constraints and FOUR are free (optimised):
+    Fixed constraints (given by the scenario, see below): B = total budget; Cp = cost of phenotyping one plot; Cn = cost of generating + genotyping one new individual; Ngen = number of selection cycles; Popinit = the initial (homozygous) population.
+    Free / optimised parameters (the decision vector z):
+      - iinit : selection intensity applied to the initial (homozygous) generation.
+      - i     : selection intensity applied to all later generations.
+      - Brep  : fraction of the total budget allocated to phenotyping (the remainder produces/genotypes new individuals).
+      - phenop: phenotyping period — individuals are phenotyped every phenop generations.
+
+SCENARIOS (breeder constraints — a full factorial of 3 constraint axes = 8 scenarios)
+  - Trait heritability of the initial population H2_0 in {0.3, 0.7}.
+  - Number of selection cycles Ngen in {5, 10}.
+  - Total budget B in {Ngen x 200 x Cp, Ngen x 600 x Cp}  (with Cp = 1, Cn = 2).
+  Labelled a-h:
+    a: H2=0.3, Ngen=5,  B=5x200        e: H2=0.7, Ngen=5,  B=5x200
+    b: H2=0.3, Ngen=5,  B=5x600        f: H2=0.7, Ngen=5,  B=5x600
+    c: H2=0.3, Ngen=10, B=10x200       g: H2=0.7, Ngen=10, B=10x200
+    d: H2=0.3, Ngen=10, B=10x600       h: H2=0.7, Ngen=10, B=10x600
+  For EACH scenario, run BOTH optimisation methods and compare.
+
+SIMULATION SETTING (see context.txt for verbatim parameters)
+  - Initial population: SNP genotypes derived from a soybean (Glycine max) mini-core collection; a subset of nsnp = 3000 SNPs on 20 chromosomes (each set to 1 Morgan) is used to keep simulations fast.
+  - Trait: single quantitative trait; nqtn = 1000 of the SNPs are QTNs with additive effects a_m ~ Exp(1) x (+/-1), the rest have zero effect. Residual variance set to hit the target initial heritability H2_0.
+  - Genomic prediction: ridge regression (rrBLUP-type) on genome-wide markers, trained on all phenotype+genotype data accumulated from cycle 1 onward.
+  - Selection: choose the nSt individuals with the highest predicted values as parents.
+  - Mating: parents ordered by a Travelling-Salesperson heuristic on genotype distance (weighted by marker effects) so that genetically similar individuals are mated to adjacent partners; a fixed total number of progeny is allocated across crosses.
+  - The scheme parameters (iinit, i, Brep, phenop) are converted deterministically into the per-generation quantities actually simulated: number of phenotyping plots nPt, number selected nSt, and number of new individuals nnewt (conversion rules given in context.txt).
+
+OBJECTIVE FUNCTION (what each optimiser maximises)
+  u = f(x) + noise, where u is the MEAN GENOTYPIC VALUE of the trait over the individuals in the FINAL population after Ngen cycles, under scheme parameters x. Larger u is preferred. Because the simulation is stochastic, the objective is noisy; optimisers see single (or averaged) simulation returns.
+
+WHAT TO RUN
+  - For each scenario a-h and each optimisation method:
+      * Run the optimiser under a fixed evaluation budget (e.g. an initial Latin-hypercube design followed by a fixed number of iterations, proposing q candidate points per iteration and evaluating them in parallel; a smaller budget of iterations x q can also be used to mimic a resource-limited breeder).
+      * Return the parameter setting the optimiser deems best.
+      * Re-evaluate each returned setting by simulating it independently multiple times (n_evaluation repeats) to characterise the distribution of outcomes.
+  - Then compare the two optimisation methods per scenario (see requested outputs).
+
+PRIMARY METRIC
+  - Objective-function value = mean genotypic value of the final population (higher is better). Compare methods by the distribution of this value over the independent re-evaluations of each method's returned setting, and by pairwise comparison of the two methods' re-evaluations (proportion of paired comparisons in which one method's setting yields a higher value).
+
+SECONDARY / DIAGNOSTIC OUTPUTS (report per scenario)
+  - Optimisation trajectory: cumulative best objective value vs. iteration for each method.
+  - Region of the 4-D parameter space explored by each method (e.g. via PCA of the sampled points).
+  - Marginal and joint distributions of the optimised free parameters (iinit, i, Brep, phenop) returned across many optimisation runs, and how these distributions differ between scenarios.
+
+OPTIMIZATION DIRECTION
+  Maximise the mean genotypic value of the final population under each scenario's fixed constraints. Determine (i) whether the model-based Bayesian optimiser finds higher-value scheme settings than random search under the same evaluation budget, and (ii) how the preferred free-parameter settings depend on the breeder's constraints (heritability, number of cycles, budget).
+
+REQUESTED OUTPUTS
+  1. Per scenario: the distribution of final-population genotypic values for the setting returned by each optimisation method (from the independent re-evaluations), and a paired comparison quantifying how often one method's setting beats the other's.
+  2. Per scenario: the optimisation-progress curves (cumulative best value vs. iteration) for both methods.
+  3. The distributions of the four optimised parameters across many runs, per scenario, and a description of how they shift with the constraints.
+  4. A decision-oriented read-out: does model-based optimisation add value over random search for tuning a breeding scheme, and is there a single constraint-independent "rule of thumb" for the free parameters, or must they be re-optimised per breeder situation?
+
+CONSTRAINTS / FIXED CONDITIONS
+  - Same initial germplasm, trait genetic architecture, prediction model, and mating rule across all scenarios.
+  - Within a scenario, the five constraint parameters (B, Cp, Cn, Ngen, Popinit) are fixed; only iinit, i, Brep, phenop are optimised.
+  - Cp = 1, Cn = 2. Effective budget may differ from B by less than Cp due to integer rounding of plot / individual counts.
+  - Report the population and time point at which the objective is measured (final population, after Ngen cycles).

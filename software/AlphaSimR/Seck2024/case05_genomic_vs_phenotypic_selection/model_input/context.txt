@@ -1,0 +1,23 @@
+Case context for AlphaSimR_Seck2024
+
+Publication: Stochastic simulation to optimize rice breeding at IRRI
+Engine: AlphaSimR
+Species or population: rice (Oryza sativa L.)
+
+Program and simulation details:
+- The phenotypic baseline and 5-Year GS scheme share the five-year interval but differ in selection information.
+- Figure 1 defines both schedules.
+- Table 2 reports the medium-term gains and SE values separately for each GEI level.
+
+Atomicity boundary:
+- The only candidate-varying field is `selection_information_system`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 3 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the phenotypic baseline and five-year genomic-selection schedule.

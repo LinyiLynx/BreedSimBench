@@ -1,0 +1,46 @@
+{
+  "case_id": "QMSim_Su2022_goat_gs",
+  "objective": "Configure a cost-effective genomic-selection (GS) programme for Chinese cashmere/meat goats: choose the SNP marker-density panel, reference (training) population size, buck (male:female) ratio in the reference population, the assumed number of QTLs, and the prediction model that keep genomic-breeding-value (GEBV) accuracy high for two traits (fibre diameter, live body weight) while limiting genotyping and data-collection cost.",
+  "decision_variable": "The GS-programme configuration: a combination of (1) marker-density panel, (2) reference population size, (3) buck ratio in the reference population, (4) assumed number of QTLs, and (5) prediction model.",
+  "candidate_options": {
+    "marker_density_panel": ["15K", "30K", "45K", "60K"],
+    "reference_population_size": [500, 1000, 1500, 2000, 3000],
+    "buck_ratio_male_female": ["100M+1400F", "200M+1300F", "400M+1100F", "800M+700F", "1200M+300F", "1500M"],
+    "number_of_qtls": [50, 100, 150]
+  },
+  "selection_strategies": {
+    "prediction_models": {
+      "GBLUP": "Genomic BLUP; genomic relationship matrix; equal variance for all loci.",
+      "ssGBLUP": "Single-step genomic BLUP; combines pedigree (A) and genomic (G) matrices into one H matrix; uses genotyped and non-genotyped animals.",
+      "BayesA": "Normal prior on SNP effects with locus-specific variances (scaled inverse chi-square); no density spike at zero.",
+      "BayesB": "Like BayesA but with high prior probability (pi) of zero effect at a locus (variable selection).",
+      "Bayesian ridge regression (BRR)": "Gaussian prior with a common variance across markers.",
+      "Bayesian LASSO (BL)": "Double-exponential (Laplace) prior on marker effects."
+    },
+    "analysis_note": "Each of the four design factors was varied while the other factors were held at a fixed reference level; factor effects were tested per trait with a general linear model and Duncan's multiple-comparison test."
+  },
+  "primary_metric": "GEBV accuracy = Pearson correlation between predicted and realized (true) phenotype in the validation population, evaluated per trait and per factor-level x model, as a mean over 3 replicates.",
+  "secondary_metrics": [
+    "Whether GEBV accuracy plateaus or declines beyond a given marker density",
+    "Diminishing-returns point for reference population size",
+    "Whether adding more bucks continues to raise accuracy or plateaus",
+    "Sensitivity of accuracy to the assumed number of QTLs",
+    "Difference in achievable accuracy between medium-heritability (FD) and low-heritability (LBW) traits"
+  ],
+  "trait": "Two traits: fibre diameter (FD, medium heritability, h2 = 0.34) and live body weight (LBW, low heritability, h2 = 0.11).",
+  "species": "Goat (Capra hircus) - Chinese cashmere / meat goat.",
+  "breeding_program_type": "Genomic-selection breeding programme for a livestock nucleus with limited genotyping budget; early selection via GEBV.",
+  "simulation_engine": "QMSim (forward-in-time livestock genome simulator); GEBVs predicted with the BGLR and HIBLUP R packages.",
+  "simulation_horizon": "Historical: 5000 generations at size 1000 then 500 generations expanding to 3000; expansion 10 generations; recent 10 generations. Reference sampled from generations 2-7; validation from generations 8-10.",
+  "replication": "3 replicates per configuration; validation population size fixed at 1000.",
+  "scenario_count": 108,
+  "scenario_definition": "Per trait, GEBV accuracy is reported for each factor level crossed with each of the 6 prediction models: marker density (4 levels x 6 models = 24), reference population size (5 x 6 = 30), number of QTLs (3 x 6 = 18), and buck ratio (6 x 6 = 36) = 108 factor-level x model accuracy estimates per trait (216 across the two traits). Each factor is varied while the others are held at a fixed reference level.",
+  "constraints_and_assumptions": [
+    "Two traits only; additive genetic effects; no explicit economic/cost model (cost is the qualitative motivation to prefer cheaper configurations).",
+    "Genome: 29 autosomes matching the real Capra hircus genome, 2922 cM total; QTL effects gamma(shape=0.40); mutation rate 9.4e-6/locus/generation; crossover interference 5.0.",
+    "Recent population mimics production: 1-2 progeny/dam/year, 50% male progeny, selection for high LBW EBV and low FD EBV, culling 80% of sires and 30% of dams, random mating.",
+    "GEBV accuracy measured as correlation between predicted and realized phenotype in a fixed 1000-animal validation set, over 3 replicates.",
+    "Each design factor analysed separately with other factors held at a reference level (not a full factorial optimisation)."
+  ],
+  "expected_output": "For each of the five design choices (marker density, reference size, buck ratio, assumed number of QTLs, prediction model), give a justified recommendation and note whether the answer differs between FD and LBW; describe the accuracy-vs-cost trade-off and the effect of trait heritability; then give one short overall recommended GS setup. Quantitative accuracy values are intentionally excluded from this package."
+}

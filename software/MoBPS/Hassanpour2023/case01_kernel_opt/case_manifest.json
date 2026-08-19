@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "MoBPS_Hassanpour2023_kernel_opt",
+  "engine_group": "MoBPS",
+  "simulation_engine": "MoBPS",
+  "doi": "10.1093/g3journal/jkad217",
+  "source_url": "",
+  "candidate_count": "",
+  "decision_variable": "The three interdependent design parameters x = (x1, x2, x3): x1 = number of test daughters (phenotyped cows per test bull; drives genomic-prediction accuracy), x2 = number of test bulls (candidate sire pool), x3 = number of selected sires (used as parents; controls selection intensity vs kinship). All non-negative integers, coupled by the budget.",
+  "model_input_answer_withheld": true
+}

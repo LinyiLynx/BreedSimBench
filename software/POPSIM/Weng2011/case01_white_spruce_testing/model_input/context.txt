@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: POPSIM_Weng2011_white_spruce_testing
+engine: POPSIM
+species_or_population: white spruce
+breeding_program_type: multi-varietal forestry with family and clonal varietal testing
+trait: white-spruce deployment value
+simulation_horizon: one testing and deployment decision
+replication_semantics: stochastic POPSIM replicates reported in the article
+
+DECISION
+number of families, varieties per family, and ramets per variety
+
+CANDIDATE STRATEGIES
+- broad_family_sampling: test more families with fewer varieties or ramets per family
+- deep_variety_testing: test fewer families with more varieties and ramets
+- balanced_allocation: balance family breadth, variety depth, and replication
+- status_number_constrained_optimum: optimize the allocation under an explicit diversity constraint
+
+SCENARIO AXES
+- families
+- varieties per family
+- ramets per variety
+
+FIXED DESIGN
+- fixed total testing effort
+- minimum status-number diversity constraint
+
+METRICS
+- primary: expected genetic gain of the deployed varietal mixture
+- status number
+- testing cost
+- selection accuracy
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

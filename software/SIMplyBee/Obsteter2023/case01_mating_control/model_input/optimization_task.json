@@ -1,0 +1,67 @@
+{
+  "case_id": "SIMplyBee_Obsteter2023_mating_control",
+  "objective": "Choose a mating-control and queen-selection design that improves colony merit while maintaining diversity and sex-locus viability.",
+  "decision_variable": "mating-station drone-source design and timing of queen selection",
+  "candidate_options": [
+    {
+      "name": "uncontrolled_mating",
+      "description": "allow queens to mate from the background population"
+    },
+    {
+      "name": "single_source_mating_station",
+      "description": "stock a mating station from one selected drone-producing source"
+    },
+    {
+      "name": "multi_source_mating_station",
+      "description": "use multiple selected drone-producing colonies at the station"
+    }
+  ],
+  "selection_strategies": [
+    "uncontrolled_mating: allow queens to mate from the background population",
+    "single_source_mating_station: stock a mating station from one selected drone-producing source",
+    "multi_source_mating_station: use multiple selected drone-producing colonies at the station"
+  ],
+  "primary_metric": "colony breeding-value response",
+  "secondary_metrics": [
+    "genetic diversity",
+    "inbreeding",
+    "complementary sex determiner allele diversity"
+  ],
+  "trait": "colony-level quantitative breeding objective",
+  "species": "honeybees",
+  "breeding_program_type": "queen selection with polyandry, mating stations, and colony-level phenotypes",
+  "simulation_engine": "SIMplyBee",
+  "simulation_horizon": "multiple honeybee breeding cycles",
+  "replication": "stochastic replicates in package case studies",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "uncontrolled_mating",
+      "single_source_mating_station",
+      "multi_source_mating_station"
+    ],
+    "auxiliary_axes": [
+      "mating control",
+      "drone-source number",
+      "queen-selection timing"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "haplodiploid inheritance and polyandry",
+      "colony and caste identities retained"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "colony breeding-value response for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

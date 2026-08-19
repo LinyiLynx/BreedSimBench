@@ -1,0 +1,18 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.FritscheNeto2024.case01_genomic_single_cross_prediction",
+  "software": "AlphaSimR",
+  "study_id": "FritscheNeto2024",
+  "case_dir": "case01_genomic_single_cross_prediction",
+  "source_collection": "alphasim_atomic",
+  "original_case_id": "AlphaSimR_FritscheNeto2024.case01_genomic_single_cross_prediction",
+  "doi": "10.1007/s00122-023-04508-6",
+  "source_url": "https://doi.org/10.1007/s00122-023-04508-6",
+  "ai4b_v4_grade": "B",
+  "table1_study_id": "T1-30",
+  "literature_answer_status": "QUALITATIVE_CONCLUSION",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR",
+  "table1_split": "test",
+  "table1_code_column": "no"
+}

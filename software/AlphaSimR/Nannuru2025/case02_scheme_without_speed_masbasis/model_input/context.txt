@@ -1,0 +1,20 @@
+Case context for AlphaSimR_Nannuru2025
+
+Publication: Evaluating genomic selection and speed breeding for Fusarium head blight resistance in wheat using stochastic simulations
+Engine: AlphaSimR
+Species or population: spring wheat
+
+Program and simulation details:
+- Figures 1-3 jointly define the candidate programs and parent feedback.
+- The exact MASBASIS founder panel is a required non-image scientific input and is currently missing.
+
+Atomicity boundary:
+- The only candidate-varying field is `breeding_scheme_without_speed`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 design schematic for PHENO.
+- `fig2.jpg`: Figure 2 design schematic for the GS programs.
+- `fig3.jpg`: Figure 3 design schematic for crossing-block feedback.
+- All listed images are jointly required for this single scientific decision.

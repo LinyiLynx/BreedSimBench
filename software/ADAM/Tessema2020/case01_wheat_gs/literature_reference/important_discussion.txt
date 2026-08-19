@@ -1,0 +1,49 @@
+IMPORTANT DISCUSSION — ADAM_Tessema2020_wheat_gs  (REVIEWER-ONLY)
+=================================================================
+Verbatim excerpts from Tessema et al. 2020 (Front. Genet. 11:578123, CC BY 4.0).
+The article body is in ENGLISH; excerpts are quoted verbatim (readability-normalized: hyphenated
+line breaks joined). Each excerpt has a short 中文 note. Source typos are preserved as printed and
+marked [sic].
+
+-----------------------------------------------------------------------------------------------
+[1] Abstract — headline result
+"Genetic gain from the wheat-breeding program based on genomic estimated breeding values (GEBVs)
+has tripled compared to phenotypic selection."
+中文注: 摘要给出核心结论——基因组选择使遗传增益比表型选择提高约三倍。（结论，仅审阅者可见）
+
+-----------------------------------------------------------------------------------------------
+[2] Results (Genetic Gain) — effect across correlation levels
+"Compared to PS, GS breeding scheme has tripled genetic gain. This increase in genetic gain when
+using GS was seen across the different levels of genetic correlations between traits."
+中文注: GS 的增益优势在全部五个 PYT-AYT 相关水平上都成立。
+
+-----------------------------------------------------------------------------------------------
+[3] Discussion — magnitude restated
+"...adding genomic information in conventional wheat breeding program was 3-fold."
+中文注: 讨论部分再次将增益提升概括为“约三倍/3 倍”。
+
+-----------------------------------------------------------------------------------------------
+[4] Results (Genetic Gain) — which trait the correlation matters for
+"...the higher the correlation with AYT the higher genetic gain for PYT."
+中文注: 相关水平主要影响 PYT 的增益（相关越高，GS 下 PYT 增益越高）；而育种目标 AYT 的增益在不同
+相关水平间无显著差异。
+
+-----------------------------------------------------------------------------------------------
+[5] Results (Genetic Variance) — the trade-off
+"...the loss in genetic variance is higher for GS than PS."
+中文注: GS 消耗（损失）加性遗传方差的速度快于 PS。
+
+-----------------------------------------------------------------------------------------------
+[6] Results (Genetic Variance) — quantified end-of-program difference
+"...PS has genetic variance about 40% more than GS when the correlation was 0.9."
+中文注: 在相关=0.9 时，程序结束时 PS 保留的遗传方差比 GS 约多 40%。
+
+-----------------------------------------------------------------------------------------------
+[7] Discussion — mechanism
+"The main advantage of using genomic selection was increasing selection accuracy which inturn [sic]
+increased genetic gain..."
+中文注: GS 提高增益的主要机制是提升选择准确性（原文 "inturn" 为拼写误，照录）。
+
+-----------------------------------------------------------------------------------------------
+NOTE: All seven excerpts are results/conclusion statements and are held reviewer-only. None appear
+in any model_input file.

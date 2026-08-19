@@ -1,0 +1,11 @@
+{
+  "schema_version": "breedsimbench.paper_level.v1",
+  "case_id": "QMSim_Seno2018_dairy_gs",
+  "engine_group": "QMSim",
+  "simulation_engine": "QMSim",
+  "doi": "10.1017/S0022029918000304",
+  "source_url": "",
+  "candidate_count": 5,
+  "decision_variable": "Selection strategy used to rank and select animals for milk yield",
+  "model_input_answer_withheld": true
+}

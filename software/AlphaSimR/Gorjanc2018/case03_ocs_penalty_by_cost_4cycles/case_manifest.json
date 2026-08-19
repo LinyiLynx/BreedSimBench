@@ -1,0 +1,30 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Gorjanc2018.case03_ocs_penalty_by_cost_4cycles",
+  "publication_id": "AlphaSimR_Gorjanc2018",
+  "atomic_case_number": 3,
+  "atomic_question_slug": "ocs_penalty_by_cost_4cycles",
+  "grade": "C",
+  "grade_reason": "The decision requires AlphaMate-style joint optimization of parent contributions and mate allocation and is scored on doubled-haploid lines; both the optimization form and DH state are outside current production support.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR with AlphaMate for optimal cross selection",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1007/s00122-018-3125-3",
+  "doi": "10.1007/s00122-018-3125-3",
+  "model_input_answer_withheld": true,
+  "candidate_count": 18,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 2,
+  "input_image_count": 1,
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "literature_scenario_statuses": [
+    {
+      "scenario_id": "constrained_4cycles",
+      "status": "REPORTED_EXACT"
+    },
+    {
+      "scenario_id": "unconstrained_4cycles",
+      "status": "REPORTED_EXACT"
+    }
+  ]
+}

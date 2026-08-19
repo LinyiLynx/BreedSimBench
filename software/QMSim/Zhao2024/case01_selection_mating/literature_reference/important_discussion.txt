@@ -1,0 +1,100 @@
+IMPORTANT DISCUSSION / CONCLUSION EXCERPTS — QMSim_Zhao2024_selection_mating
+(Reviewer-only, Part B. Verbatim quotations from the source article, followed by short
+中文 notes. English source, so excerpts are in English. Quotes verified verbatim against
+source/paper.pdf. En-dashes and original spelling — including the paper's typos such as
+"mainting" — preserved.)
+
+Source: Zhao Q, Liu H, Zhang Q, Qadri QR, Pan Y, Su G, Li P, Huang R. "Optimal
+Combination of Different Selection and Mating Strategies on Exploiting Genetic Diversity
+and Genetic Gain in Small Pig Conservation Populations." Journal of Animal Breeding and
+Genetics, 2025; 142(4): 444-453. DOI 10.1111/jbg.12917. CC BY-NC.
+
+================================================================================
+[1] Overall framing (Conclusion, p.452)
+--------------------------------------------------------------------------------
+"In this study, we explored the long-term effects of different combinations of selection
+and mating strategies on the genetic gain, the rate of inbreeding and genetic diversity
+in the small-scale pig conservation populations. In conclusion, different combination of
+selection methods and mating strategies had different effects on these metrics.
+Furthermore, the effects of different mating strategies were affected by different
+selection methods."
+
+中文注: 结论总述——不同的“选择方法 × 交配策略”组合对遗传增益、近交率和遗传多样性的影响各不相同；
+而且交配策略的效果依赖于所用的选择方法（二者存在交互作用）。
+
+================================================================================
+[2] Best strategy per objective — additive genetic variance (Conclusion, p.452)
+--------------------------------------------------------------------------------
+"For maintaining additive genetic variance, the optimal strategy was random selection
+with random mating, followed by SIREhalf-DAMfullRandom selection and random mating."
+
+中文注: 就“保持加性遗传方差”而言，最优策略是随机选择 + 随机交配，其次是
+SIREhalf-DAMfullRandom（从全同胞家系中随机选留母本）+ 随机交配。
+
+================================================================================
+[3] Best strategy per objective — number of common ancestors (Conclusion, p.452)
+--------------------------------------------------------------------------------
+"For keeping the number of common ancestors, the optimal strategy was SIREhalf-DAMfull
+selection and random mating, followed by SIREhalf-DAMfullRandom selection and random
+mating, OCS (GOCS-0cM, GOCS-1cM and POCS) and MCPed mating."
+
+中文注: 就“保持共同祖先数目（遗传多样性的谱系侧面）”而言，最优策略是 SIREhalf-DAMfull + 随机交配，
+其次是 SIREhalf-DAMfullRandom + 随机交配，以及 OCS（GOCS-0cM、GOCS-1cM、POCS）+ MCPed 交配。
+
+================================================================================
+[4] Best strategy per objective — genetic diversity metrics He/Ho (Discussion/Abstract)
+--------------------------------------------------------------------------------
+"For genetic diversity metrics, taking He and Ho as an example, the optimal strategy was
+GOCS (optimal contribution selection based on genomic information) with MCmarker"
+[mating].
+
+中文注: 就遗传多样性指标（以期望杂合度 He、观测杂合度 Ho 为例）而言，最优策略是
+GOCS（基于基因组信息的最优贡献选择）+ MCmarker（基于基因组的最小共祖交配）。
+
+================================================================================
+[5] Best strategy per objective — genetic gain (Conclusion, p.452)
+--------------------------------------------------------------------------------
+"For genetic gain, the optimal strategy was the combination of truncation selection and
+MCmarker mating, followed by the combination" [of POCS and MCmarker mating, and
+truncation selection and MCPed mating].
+
+中文注: 就遗传增益（ΔG）而言，最优策略是截断选择 + MCmarker 交配，其次是 POCS + MCmarker，
+以及截断选择 + MCPed。
+
+================================================================================
+[6] Overall best-balance recommendation (Discussion, p.452)
+--------------------------------------------------------------------------------
+"...the GOCS method with the MCmarker mating strategy will be the best combination to
+maintain a high genetic diversity level and obtain large genetic gain at the same time."
+
+中文注: 核心推荐——若要同时兼顾“高遗传多样性”与“较大遗传增益”，GOCS + MCmarker 是最佳组合。
+（这正是模型输入包中被刻意隐去、需要 AI4B 推理得出的答案。）
+
+================================================================================
+[7] Effect of mating strategy on inbreeding — magnitude (Results/Abstract)
+--------------------------------------------------------------------------------
+"The rate of inbreeding was reduced by 56% in MCmarker and 55% in MCPed, respectively."
+
+中文注: 相对于随机交配，在（截断选择情形下）最小共祖交配将近交率分别降低了 56%（MCmarker）
+和 55%（MCPed）。
+
+================================================================================
+[8] When mating strategy matters vs when it barely matters (Discussion, p.452)
+--------------------------------------------------------------------------------
+"...mating strategy has a large effect on rate of inbreeding in the situation of
+truncation selection, but small effect when using the selection methods that are
+popularly adopted in the current pig conservation farms where same number of offspring
+of each family were selected for breeding."
+
+中文注: 关键交互——交配策略对近交率的影响在截断选择下很大，但在保种场常用的“每个家系留同等数量后代”
+的选择方法下影响很小。（决定“交配策略是否重要”的是所选的选择方法。）
+
+================================================================================
+[9] Truncation selection and inbreeding (Discussion, p.451-452)
+--------------------------------------------------------------------------------
+"...truncation selection caused the highest rate of inbreeding compared to other
+selection methods, especially in the case of random mating. The minimum-coancestry
+mating based on genome and pedigree information effectively reduced inbr[eeding]..."
+
+中文注: 截断选择造成的近交率在所有选择方法中最高，尤其是在随机交配时；而基于基因组与谱系信息的
+最小共祖交配能有效降低近交。

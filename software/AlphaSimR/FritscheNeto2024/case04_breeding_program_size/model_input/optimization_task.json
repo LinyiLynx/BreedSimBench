@@ -1,0 +1,65 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_FritscheNeto2024.case04_breeding_program_size",
+  "objective": "For the fixed additive genomic reciprocal-recurrent-selection strategy, which coupled breeding-program size bundle maximizes mean true total genetic value of all candidate-specific HO hybrids at cycle 20?",
+  "decision_variable": "breeding_program_size_bundle",
+  "decision_variable_definition": {
+    "id": "breeding_program_size_bundle",
+    "type": "categorical_structured_bundle",
+    "unit": "coupled resource configuration",
+    "description": "A jointly scaled tuple of lines per pool, possible HI testcrosses, HO hybrids and retained parents per pool."
+  },
+  "primary_metric": "all_ho_hybrid_true_total_genetic_value; mean true total genetic value; all candidate-specific HO hybrids: 384 for size I, 768 for size II or 1,152 for size III; end of post-branch cycle 20",
+  "primary_metric_definition": {
+    "id": "all_ho_hybrid_true_total_genetic_value",
+    "statistic": "mean true total genetic value",
+    "population": "all candidate-specific HO hybrids: 384 for size I, 768 for size II or 1,152 for size III",
+    "measurement_time": "end of post-branch cycle 20",
+    "direction": "maximize",
+    "unit": "source genetic-value units"
+  },
+  "secondary_metrics": [
+    "genetic variance retained",
+    "genomic prediction accuracy",
+    "number of crosses predicted"
+  ],
+  "trait": "hybrid grain yield represented by true total genetic value",
+  "species": "hybrid rice (Oryza sativa L.)",
+  "breeding_program_type": "two-pool CMS/restorer genomic reciprocal recurrent hybrid-rice breeding program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Three shared traditional RRS burn-in cycles followed by 20 additive genomic recurrent-selection cycles of equal duration.",
+  "replication": "100 stochastic replicates per candidate with common replicate seeds",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the declared 3,000-founder, 12-chromosome, 360-QTN and 996-marker additive-plus-dominance architecture.",
+      "Use additive genomic prediction of all possible single crosses under every candidate.",
+      "Initialize the genomic model from the same 384 observed hybrids and use the same three-cycle rolling training window.",
+      "Treat each size as an indivisible coupled bundle; do not vary one component independently of the other three.",
+      "Keep RGA/SSD line development, CMS/restorer pool roles, cycle length and proportional selection rules fixed.",
+      "Evaluate 100 stochastic replicates per candidate with common replicate seeds."
+    ],
+    "candidate_effect_boundary": "Only breeding_program_size_bundle may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "I",
+      "description": "64 lines per pool, 4,096 possible HI testcrosses, 384 HO hybrids and 10 retained parents per pool."
+    },
+    {
+      "id": "II",
+      "description": "128 lines per pool, 16,384 possible HI testcrosses, 768 HO hybrids and 20 retained parents per pool."
+    },
+    {
+      "id": "III",
+      "description": "192 lines per pool, 36,864 possible HI testcrosses, 1,152 HO hybrids and 30 retained parents per pool."
+    }
+  ],
+  "candidate_count": 3
+}

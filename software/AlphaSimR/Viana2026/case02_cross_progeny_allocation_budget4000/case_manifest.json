@@ -1,0 +1,34 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Viana2026.case02_cross_progeny_allocation_budget4000",
+  "publication_id": "AlphaSimR_Viana2026",
+  "atomic_case_number": 2,
+  "atomic_question_slug": "cross_progeny_allocation_budget4000",
+  "grade": "C",
+  "grade_reason": "The allocation requires explicit cross and family identity, exact F2 family sizes, a strict per-cycle total-individual constraint, test-and-shelf lineage projection, and additive-by-additive epistasis. The current architecture cannot represent this coupled optimization state.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1007/s00122-026-05164-2",
+  "doi": "10.1007/s00122-026-05164-2",
+  "model_input_answer_withheld": true,
+  "candidate_count": 4,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 3,
+  "input_image_count": 2,
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "literature_scenario_statuses": [
+    {
+      "scenario_id": "no_epistasis",
+      "status": "SOURCE_SUPPORTED_TOP_SET_WITH_RAW_MEAN_WINNER"
+    },
+    {
+      "scenario_id": "moderate_epistasis",
+      "status": "SOURCE_SUPPORTED_TOP_SET_WITH_RAW_MEAN_WINNER"
+    },
+    {
+      "scenario_id": "high_epistasis",
+      "status": "SOURCE_SUPPORTED_TOP_SET_WITH_RAW_MEAN_WINNER"
+    }
+  ]
+}

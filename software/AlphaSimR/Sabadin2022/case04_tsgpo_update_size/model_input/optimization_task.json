@@ -1,0 +1,62 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Sabadin2022.case04_tsgpo_update_size",
+  "objective": "For GSF2SF4 with 48 parents and TSGPO updating, how many newly sampled training individuals per cycle best maintain prediction accuracy over 20 cycles?",
+  "decision_variable": "training_update_sample_size",
+  "decision_variable_definition": {
+    "id": "training_update_sample_size",
+    "type": "integer",
+    "unit": "individuals/cycle",
+    "description": "Number of newly phenotyped and genotyped individuals entering the rolling training set each recurrent cycle."
+  },
+  "primary_metric": "prediction_accuracy_trajectory; mean true-value/GEBV Pearson correlation across replicates; selection candidates; recurrent cycles 1-20",
+  "primary_metric_definition": {
+    "id": "prediction_accuracy_trajectory",
+    "statistic": "mean true-value/GEBV Pearson correlation across replicates",
+    "population": "selection candidates",
+    "measurement_time": "recurrent cycles 1-20",
+    "direction": "maximize",
+    "unit": "correlation"
+  },
+  "secondary_metrics": [],
+  "trait": "rice yield genetic value with additive and dominance effects",
+  "species": "rice",
+  "breeding_program_type": "recurrent self-pollinating rice line-development program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Twenty-year burn-in followed by 20 recurrent GSF2SF4 cycles.",
+  "replication": "100 independent stochastic replicates per update size",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Fix GSF2SF4, 48 parents and the TSGPO last-three-generation window.",
+      "Keep genome, marker panel, RR-BLUP, crossing design and 100 replicates fixed.",
+      "Change only the number of new training records admitted per cycle."
+    ],
+    "candidate_effect_boundary": "Only training_update_sample_size may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "0",
+      "description": "No new training individuals."
+    },
+    {
+      "id": "384",
+      "description": "Add 384 individuals per cycle."
+    },
+    {
+      "id": "768",
+      "description": "Add 768 individuals per cycle."
+    },
+    {
+      "id": "1152",
+      "description": "Add 1,152 individuals per cycle."
+    }
+  ],
+  "candidate_count": 4
+}

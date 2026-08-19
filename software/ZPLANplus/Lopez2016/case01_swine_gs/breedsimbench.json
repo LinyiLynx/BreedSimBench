@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "ZPLANplus.Lopez2016.case01_swine_gs",
+  "software": "ZPLANplus",
+  "study_id": "Lopez2016",
+  "case_dir": "case01_swine_gs",
+  "source_collection": "more_real_v2",
+  "original_case_id": "ZPLANplus_Lopez2016_swine_gs",
+  "doi": "10.5713/ajas.15.0842",
+  "source_url": "https://doi.org/10.5713/ajas.15.0842",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "ZPLANplus",
+  "granularity": "paper_level"
+}

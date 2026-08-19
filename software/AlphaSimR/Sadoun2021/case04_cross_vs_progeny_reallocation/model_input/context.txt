@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Sadoun2021
+
+Publication: Integrating genomic selection and mating optimisation in a winter wheat breeding scheme under a fixed budget
+Engine: AlphaSimR-family custom R pipeline
+Species or population: winter bread wheat (Triticum aestivum L.)
+
+Program and simulation details:
+- Under a fixed budget, GPS can spend savings either on more crosses or on more progeny within each cross.
+- The two components are coupled by the paper's cost equations but the decision is the single categorical reallocation policy.
+- Supplementary Table S4 reports separate strategy marginal means for GPSopt.n2 and GPSopt.NC.
+
+Atomicity boundary:
+- The only candidate-varying field is `budget_reallocation_mode`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods diagram defining the population stages whose cross and progeny counts are rebalanced.

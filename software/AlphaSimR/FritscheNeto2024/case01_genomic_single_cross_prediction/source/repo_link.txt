@@ -1,0 +1,25 @@
+CODE / DATA AVAILABILITY — AlphaSimR_FritscheNeto2024_hybrid_factors
+
+Paper: Fritsche-Neto R, Ali J, De Asis EJ, Allahgholipour M, Labroo MR (2024).
+Theoretical and Applied Genetics 137:3. DOI 10.1007/s00122-023-04508-6. CC BY 4.0.
+
+Author "Data availability" statement (verbatim):
+  "The datasets and scripts used for this study can be found in the supplementary material."
+
+Status:
+- No separate public code repository (e.g. GitHub/GitLab) is cited by the authors.
+- The R analysis scripts and datasets are distributed AS the article's supplementary material.
+- The Europe PMC supplementaryFiles bundle retrieved for this case contains the article's figure
+  and equation assets (archived under source/supplementary/); the Springer/TAG electronic
+  supplementary material (ESM) that carries the R scripts + datasets is hosted on the publisher's
+  article page and should be downloaded manually from the DOI if the raw scripts are required:
+    https://doi.org/10.1007/s00122-023-04508-6  (see "Supplementary Information" / ESM on the page)
+  PMC record: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10716074/
+
+Engine reference (cite, do NOT rebuild as a case):
+- AlphaSimR: Gaynor RC, Gorjanc G, Hickey JM (2021). "AlphaSimR: an R package for breeding program
+  simulations." G3 11(2):jkaa017. DOI 10.1093/g3journal/jkaa017.
+
+Reproduction note: the model_input package (prompt.txt + context.txt + optimization_task.json) contains
+all parameters needed to re-implement the 5 schemes x 3 sizes in AlphaSimR from scratch; the authors' own
+scripts are only needed for exact bit-for-bit reproduction.

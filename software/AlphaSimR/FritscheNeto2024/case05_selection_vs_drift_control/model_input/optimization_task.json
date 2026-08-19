@@ -1,0 +1,61 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_FritscheNeto2024.case05_selection_vs_drift_control",
+  "objective": "In the fixed traditional size-III program with three original testers, does phenotypically selecting the top parents produce a higher mean true total genetic value of all HO hybrids at cycle 20 than choosing parents at random?",
+  "decision_variable": "hybrid_parent_choice_rule",
+  "decision_variable_definition": {
+    "id": "hybrid_parent_choice_rule",
+    "type": "categorical",
+    "unit": "selection rule",
+    "description": "How the 30 next-cycle parents in each heterotic pool are chosen from the eligible current-cycle lines."
+  },
+  "primary_metric": "all_ho_hybrid_true_total_genetic_value; mean true total genetic value; all 1,152 HO hybrids in the size-III program; end of post-branch cycle 20",
+  "primary_metric_definition": {
+    "id": "all_ho_hybrid_true_total_genetic_value",
+    "statistic": "mean true total genetic value",
+    "population": "all 1,152 HO hybrids in the size-III program",
+    "measurement_time": "end of post-branch cycle 20",
+    "direction": "maximize",
+    "unit": "source genetic-value units"
+  },
+  "secondary_metrics": [
+    "genetic gain relative to drift",
+    "genetic variance retained",
+    "additive and dominance components"
+  ],
+  "trait": "hybrid grain yield represented by true total genetic value",
+  "species": "hybrid rice (Oryza sativa L.)",
+  "breeding_program_type": "two-pool CMS/restorer traditional reciprocal recurrent hybrid-rice breeding program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Three shared traditional RRS burn-in cycles followed by 20 traditional recurrent-selection or matched-drift cycles of equal duration.",
+  "replication": "100 paired stochastic replicates branching from the same post-burn-in state",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the declared 3,000-founder, 12-chromosome, 360-QTN and 996-marker additive-plus-dominance architecture.",
+      "Fix program size III at 192 lines per pool, 1,152 HO hybrids and 30 next-cycle parents per pool.",
+      "Use three original fixed testers in each pool and traditional observed hybrid evaluation under both candidates.",
+      "Keep the number of parents chosen identical; only ranked versus random parent identity may differ.",
+      "Keep RGA/SSD line development, CMS/restorer pool roles, cycle length and demographic events fixed.",
+      "Evaluate 100 paired stochastic replicates from the same post-burn-in checkpoint."
+    ],
+    "candidate_effect_boundary": "Only hybrid_parent_choice_rule may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "phenotypic_top_P",
+      "description": "Choose the top 30 eligible lines per pool using the declared observed hybrid-performance feedback."
+    },
+    {
+      "id": "random_P",
+      "description": "Choose 30 eligible lines per pool uniformly at random as the matched drift control."
+    }
+  ],
+  "candidate_count": 2
+}

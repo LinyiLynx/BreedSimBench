@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Pocrnic2023
+
+Publication: Assessment of long-term trends in genetic mean and variance after the introduction of genomic selection in layers: a simulation study
+Engine: AlphaSimR
+Species or population: laying hens
+
+Program and simulation details:
+- The source evaluates sire-to-dam ratios of 1:27 and 1:9 by selecting 40 or 120 sires for 1,080 dams.
+- The GTS information system and mating rule are held fixed.
+- Conversion efficiency is a secondary diagnostic and also favors the larger sire count.
+
+Atomicity boundary:
+- The only candidate-varying field is `selected_sire_count`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods schematic defining the annual sex-specific layer population and mating structure.

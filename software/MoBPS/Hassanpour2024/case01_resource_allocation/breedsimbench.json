@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "MoBPS.Hassanpour2024.case01_resource_allocation",
+  "software": "MoBPS",
+  "study_id": "Hassanpour2024",
+  "case_dir": "case01_resource_allocation",
+  "source_collection": "more_real_v1",
+  "original_case_id": "MoBPS_Hassanpour2024_resource_allocation",
+  "doi": "10.1093/g3journal/jkae248",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "MoBPS",
+  "granularity": "paper_level"
+}

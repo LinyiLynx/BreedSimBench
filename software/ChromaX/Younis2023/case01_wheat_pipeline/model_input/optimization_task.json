@@ -1,0 +1,67 @@
+{
+  "case_id": "ChromaX_Younis2023_wheat_pipeline",
+  "objective": "Choose stage-specific selection and bottleneck settings for a scalable wheat breeding pipeline.",
+  "decision_variable": "selection information and retention intensity at headrow and yield-trial stages",
+  "candidate_options": [
+    {
+      "name": "phenotypic_pipeline",
+      "description": "use phenotype-led selection through headrow and yield trials"
+    },
+    {
+      "name": "early_genomic_screen",
+      "description": "apply genomic screening before preliminary yield trials"
+    },
+    {
+      "name": "stagewise_hybrid_pipeline",
+      "description": "combine early genomic screening with later phenotypic trials"
+    }
+  ],
+  "selection_strategies": [
+    "phenotypic_pipeline: use phenotype-led selection through headrow and yield trials",
+    "early_genomic_screen: apply genomic screening before preliminary yield trials",
+    "stagewise_hybrid_pipeline: combine early genomic screening with later phenotypic trials"
+  ],
+  "primary_metric": "genetic gain of advanced lines",
+  "secondary_metrics": [
+    "genetic variance",
+    "stage throughput",
+    "computational runtime"
+  ],
+  "trait": "quantitative wheat performance",
+  "species": "wheat",
+  "breeding_program_type": "multistage doubled-haploid wheat testing pipeline",
+  "simulation_engine": "ChromaX",
+  "simulation_horizon": "repeated DH pipeline cycles",
+  "replication": "stochastic replicates in the ChromaX wheat example",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "phenotypic_pipeline",
+      "early_genomic_screen",
+      "stagewise_hybrid_pipeline"
+    ],
+    "auxiliary_axes": [
+      "selection information",
+      "stage retention intensity",
+      "pipeline scale"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "DH creation followed by headrow, PYT, AYT, and EYT stages",
+      "same founder genome per matched design"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "genetic gain of advanced lines for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

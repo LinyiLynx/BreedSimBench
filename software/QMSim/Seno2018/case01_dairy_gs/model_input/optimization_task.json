@@ -1,0 +1,63 @@
+{
+  "case_id": "QMSim_Seno2018_dairy_gs",
+  "objective": "Recommend which selection strategy a dairy-cattle breeding program should adopt to maximize genetic progress for milk yield over a 25-year horizon, justified jointly by the expected genetic response (breeding-value gain and inbreeding co-response) and by economic viability (NPV, IRR, benefit-cost ratio) at a 6.32% annual discount rate.",
+  "decision_variable": "Selection strategy used to rank and select animals for milk yield",
+  "candidate_options": [
+    {
+      "id": "RS",
+      "label": "Selection on random values",
+      "description": "Baseline with no genetic evaluation; ranking value of each animal drawn from Normal(0,1). No zootechnical/pedigree control cost."
+    },
+    {
+      "id": "PS",
+      "label": "Selection on phenotypic values",
+      "description": "Ranking from own-record phenotypic average (cows), dam phenotypic average (young candidates), and daughters' average (sires). Uses phenotypes only, no pedigree BLUP."
+    },
+    {
+      "id": "Blup",
+      "label": "Selection on pedigree-BLUP EBVs",
+      "description": "Estimated breeding values from REML on an animal model using phenotypes plus pedigree relationships."
+    },
+    {
+      "id": "GBlup",
+      "label": "Single-step genomic selection, high-density panel",
+      "description": "Blup in years 1-9, then single-step genomic BLUP from year 10; BovineSNP50v2 (50K) high-density panel used throughout the genomic phase. Genetic progress identical to GBlupi; higher genotyping cost."
+    },
+    {
+      "id": "GBlupi",
+      "label": "Single-step genomic selection, low-density + imputation",
+      "description": "Same single-step genomic selection and identical genetic progress as GBlup, but 50K panel only in year 10 then BovineLD (~6K) + imputation from year 11 to reduce genotyping cost at a small accuracy cost."
+    }
+  ],
+  "selection_strategies": {
+    "note": "RS, PS, Blup, and single-step genomic (GBlup/GBlupi) are the four genetic strategies compared. GBlup and GBlupi are two COST variants of the same genomic strategy and share identical genetic progress; they differ only in genotyping cost. No progeny-test scheme is applied, so all strategies operate under identical reproduction (320 sires x 16,000 dams/year, replacement 60% males / 40% females, one progeny/cow/year, overlapping generations).",
+    "genomic_phase_start_year": 10,
+    "reference_population_build": "All 320 sires genotyped from year 10; 192 hired sires/year (total 3008 bulls); 1000 females/year added up to 15,000 females, selecting extreme-phenotype candidates."
+  },
+  "primary_metric": "Genetic response for milk yield over the 25-year horizon (change in average true/estimated breeding value), evaluated jointly with economic viability.",
+  "secondary_metrics": [
+    "Average inbreeding coefficient (F) at the end of the 25-year horizon (co-response to be controlled)",
+    "Net present value (NPV) of the program over the horizon at 6.32% annual discount rate",
+    "Internal rate of return (IRR) of the program",
+    "Benefit-cost (B/C) ratio of the program",
+    "Genotyping cost and its share of total production cost for the genomic strategies"
+  ],
+  "trait": "Milk yield (sex-limited trait, heritability 0.30, base genetic variance 1.0)",
+  "species": "Dairy cattle (Holstein)",
+  "breeding_program_type": "Dairy cattle recurrent selection with overlapping generations; comparison of phenotypic, pedigree-BLUP, and single-step genomic evaluation over a 25-year horizon",
+  "simulation_engine": "QMSim (Sargolzaei & Schenkel, 2009) for genome and phenotype simulation; Fortran 90 helper for strategy-specific selection; spreadsheet economic model for discounted costs/revenues",
+  "simulation_horizon": "25 years of selection, preceded by a historical population of 1000 reduced over 850 generations to 200 (bottleneck) then expanded over 150 generations to 17,000 animals (320 males in the last generation)",
+  "replication": "5 independent simulation replicates per strategy",
+  "scenario_count": 4,
+  "scenario_definition": "One shared simulated population/genome and one 25-year selection horizon, evaluated under 4 genetic selection strategies (RS, PS, Blup, single-step genomic). The genomic strategy is costed under 2 genotyping variants (GBlup high-density; GBlupi low-density + imputation) that share identical genetic response, giving 5 economic lines. Genetic gain and inbreeding are tracked over the horizon; NPV, IRR, and B/C are computed after discounting at 6.32%/year.",
+  "constraints_and_assumptions": [
+    "Milk yield is sex-limited: only females express phenotypes; sires evaluated via relatives/genomics.",
+    "No progeny-test scheme is used, so all strategies are compared under identical reproduction and generation structure.",
+    "Genomic information is introduced only from year 10 onward, so the genomic strategies have 15 consecutive years of genomic evaluation within the 25-year horizon.",
+    "GBlup and GBlupi are assumed to yield the SAME genetic progress; only genotyping cost differs.",
+    "Economic model is parameterized for a small-to-medium confined Holstein free-stall system in Southeast Brazil, using 2013 Brazilian market prices and NRC (1989) nutritional requirements.",
+    "Future costs and benefits are discounted at 6.32%/year (2013 Brazilian savings-account real interest rate); a strategy is economically viable if NPV > 0, IRR exceeds the discount rate, and B/C > 1.",
+    "Population census during selection is held at a fixed structure (320 sires x 16,000 dams; 16,000 progeny/year)."
+  ],
+  "expected_output": "A recommended selection strategy (or a defensible ranked ordering of RS, PS, Blup, GBlup/GBlupi) for this dairy program, with: (1) the expected genetic response of each strategy over 25 years for milk yield; (2) the associated inbreeding (F) co-response; (3) the economic assessment per strategy (NPV, IRR, B/C at 6.32% discount) and an explicit statement of which strategies are economically viable versus not; and (4) the key trade-offs (genetic gain vs. inbreeding accumulation, extra genotyping cost vs. incremental gain, and when in the horizon genomic selection begins to pay off)."
+}

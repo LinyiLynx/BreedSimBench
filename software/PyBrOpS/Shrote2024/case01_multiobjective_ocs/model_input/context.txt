@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: PyBrOpS_Shrote2024_multiobjective_ocs
+engine: PyBrOpS
+species_or_population: wheat
+breeding_program_type: multi-trait optimal-contribution parent and cross selection
+trait: two quantitative traits in a historical CIMMYT wheat dataset
+simulation_horizon: one optimized crossing cycle with simulation-ready continuation
+replication_semantics: optimization repetitions and stochastic simulation settings reported in the article
+
+DECISION
+parental contribution vector and point selected from the Pareto frontier
+
+CANDIDATE STRATEGIES
+- gain_emphasis: choose a Pareto solution emphasizing predicted multi-trait gain
+- balanced_tradeoff: choose an intermediate gain-relatedness compromise
+- diversity_emphasis: choose a Pareto solution emphasizing low group coancestry
+
+SCENARIO AXES
+- Pareto preference
+- trait weights
+- coancestry constraint
+
+FIXED DESIGN
+- historical CIMMYT wheat genotypes
+- parental contributions sum to one
+
+METRICS
+- primary: Pareto vector of multi-trait gain and group coancestry
+- trait-specific gain
+- parental contribution entropy
+- predicted cross value
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

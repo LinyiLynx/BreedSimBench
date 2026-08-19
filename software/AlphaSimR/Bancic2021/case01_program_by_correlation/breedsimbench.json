@@ -1,0 +1,18 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Bancic2021.case01_program_by_correlation",
+  "software": "AlphaSimR",
+  "study_id": "Bancic2021",
+  "case_dir": "case01_program_by_correlation",
+  "source_collection": "alphasim_atomic",
+  "original_case_id": "AlphaSimR_Bancic2021.case01_program_by_correlation",
+  "doi": "10.3389/fpls.2021.605172",
+  "source_url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.605172/full",
+  "ai4b_v4_grade": "C",
+  "table1_study_id": "T1-04",
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR",
+  "table1_split": "train",
+  "table1_code_column": "yes"
+}

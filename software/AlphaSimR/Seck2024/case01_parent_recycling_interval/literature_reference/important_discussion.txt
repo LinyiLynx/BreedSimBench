@@ -1,0 +1,13 @@
+2_year_WP is the mean winner in each GEI scenario; all nine scenario-specific values are retained rather than pooled.
+
+[gei_variance_0] No genotype-by-environment interaction variance
+Status: REPORTED_MEAN_SINGLE_WINNER
+2_year_WP has the highest medium-term gain per year.
+
+[gei_variance_4] Intermediate genotype-by-environment interaction variance
+Status: REPORTED_MEAN_SINGLE_WINNER
+2_year_WP has the highest medium-term gain per year.
+
+[gei_variance_8] High genotype-by-environment interaction variance
+Status: REPORTED_MEAN_SINGLE_WINNER
+2_year_WP has the highest medium-term gain per year.

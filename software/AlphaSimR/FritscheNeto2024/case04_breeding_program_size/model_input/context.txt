@@ -1,0 +1,18 @@
+Breeding-program context
+
+Engine: AlphaSimR
+Species or population: hybrid rice (Oryza sativa L.)
+
+Program and simulation details:
+- Figure 3 defines the genomic-selection route used identically by all three size bundles.
+- Table 1 defines sizes I, II and III as coupled demographic and resource configurations.
+- The source evaluates all three complete program-size bundles at the same terminal cycle.
+- This atomic task compares the declared coupled bundles and does not claim that any single bundle component is independently causal.
+
+Atomicity boundary:
+- The only candidate-varying field is `breeding_program_size_bundle`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other decision variables belong to separate atomic tasks.
+
+Image interpretation:
+- `fig3.jpg`: Figure 3 methods diagram defining the genomic hybrid-prediction route held fixed across program-size bundles.

@@ -1,0 +1,67 @@
+{
+  "case_id": "QuHybrid_Zhang2012_provitamin_maize",
+  "objective": "Choose a breeding and marker-selection strategy that reaches a specified provitamin-A target with high probability.",
+  "decision_variable": "breeding strategy, marker use, and population size",
+  "candidate_options": [
+    {
+      "name": "phenotypic_hybrid_breeding",
+      "description": "select parental lines and hybrids from phenotype information"
+    },
+    {
+      "name": "marker_assisted_hybrid_breeding",
+      "description": "track known favorable alleles during line and hybrid development"
+    },
+    {
+      "name": "combined_marker_phenotype",
+      "description": "combine marker enrichment with later phenotypic hybrid testing"
+    }
+  ],
+  "selection_strategies": [
+    "phenotypic_hybrid_breeding: select parental lines and hybrids from phenotype information",
+    "marker_assisted_hybrid_breeding: track known favorable alleles during line and hybrid development",
+    "combined_marker_phenotype: combine marker enrichment with later phenotypic hybrid testing"
+  ],
+  "primary_metric": "probability of reaching the provitamin-A target",
+  "secondary_metrics": [
+    "required population size",
+    "number of cycles",
+    "hybrid agronomic performance"
+  ],
+  "trait": "provitamin-A content with background agronomic performance",
+  "species": "maize",
+  "breeding_program_type": "hybrid breeding for provitamin-A biofortification",
+  "simulation_engine": "QuHybrid",
+  "simulation_horizon": "through production and testing of candidate hybrids",
+  "replication": "probability simulation runs reported in the article",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "phenotypic_hybrid_breeding",
+      "marker_assisted_hybrid_breeding",
+      "combined_marker_phenotype"
+    ],
+    "auxiliary_axes": [
+      "selection method",
+      "population size",
+      "target threshold"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "hybrid breeding topology represented in QuHybrid",
+      "common trait model within matched strategies"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "probability of reaching the provitamin-A target for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

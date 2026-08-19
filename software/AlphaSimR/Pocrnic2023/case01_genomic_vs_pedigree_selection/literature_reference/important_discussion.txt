@@ -1,0 +1,1 @@
+GTS_ssGBLUP reaches 20.2 genetic standard deviations versus 14.0 for PTS_BLUP.

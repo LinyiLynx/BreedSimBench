@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Taagen2022.case03_relationship_matrix",
+  "publication_id": "AlphaSimR_Taagen2022",
+  "atomic_case_number": 3,
+  "atomic_question_slug": "relationship_matrix",
+  "grade": "C",
+  "grade_reason": "The causal-variant relationship candidate is built directly from QTL genotypes, while the comparison also depends on dynamically altered recombination maps. The current architecture cannot represent either the causal-genotype relationship matrix or the stage-specific map changes faithfully.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1093/g3journal/jkac291",
+  "doi": "10.1093/g3journal/jkac291",
+  "model_input_answer_withheld": true,
+  "candidate_count": 2,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 2,
+  "literature_answer_status": "REPORTED_SINGLE_WINNER",
+  "literature_scenario_statuses": []
+}

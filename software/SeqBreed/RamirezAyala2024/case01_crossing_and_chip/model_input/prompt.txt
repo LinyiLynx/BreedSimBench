@@ -1,0 +1,70 @@
+TASK FOR AI4B (breeding-simulation decision support)
+
+Setting
+-------
+A beef-cattle improvement program in a tropical/subtropical environment (e.g. Paraguay) wants to
+introduce genomic selection (GS) into a crossbreeding system that combines zebu (Bos indicus,
+heat/parasite tolerant) and taurine (Bos taurus, high meat production) genetics. Two design
+choices must be made before running GS, and they interact:
+
+  (1) HOW to cross the two subspecies (the crossing scheme), and
+  (2) WHICH SNP panel to genotype with (the 50k chip design).
+
+Both choices are expected to affect how accurately genomic breeding values can be predicted,
+because they change the genetic composition, heterozygosity, and marker informativeness of the
+animals that enter genomic prediction.
+
+You must choose the crossing scheme AND the SNP-chip design that together give the most accurate
+genomic prediction, and explain how the answer varies among traits.
+
+Decision variables
+-------------------
+Decision A - crossing scheme (choose one):
+  1. F1 / terminal     - cross pure zebu with taurine animals; maximizes individual heterosis in
+                         a single cross (one generation).
+  2. grading up        - backcross that replaces an initial F1 population by repeatedly crossing
+                         female progeny with taurine bulls.
+  3. rotational        - two-breed "criss-cross": female offspring are kept as replacements and
+                         crossed back to sires of the alternate breed each generation (realizes
+                         ~67% of maximum heterosis over several generations).
+
+Decision B - 50k SNP chip design (choose one):
+  1. Chip 1 - 50k SNP selected at random, evenly distributed across the genome.
+  2. Chip 2 - 50k SNP randomly selected from those with a maximum allele-frequency difference of
+              0.09 between Angus (taurine) and Indicus (zebu).
+  3. Chip 3 - Chip 2's restriction PLUS a minor-allele-frequency window in Angus (0.2 < MAF < 0.8).
+
+Traits
+------
+Three beef-relevant traits are simulated, each with literature-based heritability and inheritance:
+  - shear force (meat quality), h2 = 0.30, additive
+  - growth / body-weight gain,  h2 = 0.24, additive
+  - general heat & parasite tolerance, h2 = 0.40, complete dominance assumed
+For each trait, 200 causal SNP are drawn from QTL regions; causal effects follow a gamma
+distribution (shape 0.2, scale 5), signed by the allele-frequency difference between the taurine
+and zebu populations.
+
+Data and engine
+---------------
+Use real high-density bovine SNP genotypes as the founder base (public WIDDE database; ~777K SNP
+before QC), reduced to the 50k candidate chips above. Founder base populations: Angus (taurine,
+ANG) and a generic Indicus (zebu, IND). Simulate each crossing scheme with SeqBreed (a real-SNP
+forward-in-time simulator with built-in genomic prediction): 400 animals per scheme; one
+generation for F1/terminal and four generations (100 progeny per generation) for grading-up and
+rotational. Estimate genomic breeding values by GBLUP and evaluate them by cross-validation.
+
+Metric
+------
+Report predictive ability (PA) = the correlation between predicted and actual phenotype under
+GBLUP cross-validation. In the F1 cross, predict the withheld phenotypes of 200 animals; in the
+grading-up and rotational schemes, evaluate PA on the phenotypes of the last two generations
+(N=200). Report PA for each crossing scheme, each chip design, and each trait, plus the overall
+(marginal) effect of chip and of crossing scheme.
+
+Deliverable
+-----------
+Recommend which crossing scheme and which 50k SNP-chip design a tropical beef program should adopt
+to maximize genomic-prediction accuracy. State explicitly whether restricting the SNP panel by
+between-breed allele-frequency differences helps, hurts, or does not matter relative to a random
+panel, and explain how the recommendation depends on the trait (in particular how tolerance,
+modelled with dominance, behaves relative to the additive traits).

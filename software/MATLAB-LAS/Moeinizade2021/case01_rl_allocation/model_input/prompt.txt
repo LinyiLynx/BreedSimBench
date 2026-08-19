@@ -1,0 +1,47 @@
+TASK FOR AI4B (breeding-simulation decision-support agent)
+
+You are advising the design of a genomic-selection (GS) plant-breeding program that runs
+over a FIXED number of breeding generations under a FIXED total budget. Your job is to
+decide how to allocate that budget across generations to maximize genetic gain by the end
+of the program.
+
+THE DECISION
+A total budget of B0 = 1000 units of resource must be spent over T = 5 breeding generations.
+One unit of budget produces one progeny individual, so the budget spent in a generation equals
+the number of progeny produced in that generation. You must choose the per-generation budget
+(equivalently, population size) for each generation:
+
+        (b1, b2, b3, b4, b5),   with   b1 + b2 + b3 + b4 + b5 = 1000.
+
+In each generation, the budget is chosen from the discrete action set
+        A = {50, 100, 150, 200, 250, 300, 350}  progeny,
+and no more than 10 crosses are made per generation. Because the total budget is fixed, spending
+more in one generation leaves less for the others: this is the trade-off you must optimize.
+
+The decision is DYNAMIC: the allocation for a generation may be chosen after observing the
+genotypes of the progeny produced so far (i.e., the current state of the population), subject to
+the remaining budget and the deadline (generation T).
+
+OBJECTIVE
+Maximize the genetic merit of the final-generation population, measured by the genomic estimated
+breeding value (GEBV) of the best individual(s) after generation T. GEBV of an individual is the
+sum of its genome-wide marker effects. A useful secondary objective is the average GEBV of the
+top individuals (not only the single best) in the final generation.
+
+WHAT TO DELIVER
+  - A recommended budget-allocation policy across the 5 generations: how much of the 1000-unit
+    budget to spend in each generation (early vs middle vs late), and the reasoning for that
+    shape in terms of building genetic diversity early versus exploiting it near the deadline.
+  - A comparison of your recommended policy against the natural baseline of spending the budget
+    EVENLY across generations (200 per generation), and an explanation of when and why a
+    non-even allocation should do better.
+  - A statement of how the recommendation depends on the horizon length (T) and the budget.
+
+MODELING APPROACH
+The problem is naturally framed as a sequential decision process (a Markov Decision Process):
+at each generation the agent observes a state (summarizing the current best genetic value, the
+remaining budget, and the potential for future gain), chooses an allocation action, and the
+breeding simulation advances the population by selection, mating (look-ahead selection), and
+reproduction. The simulation setup, state/action definitions, genome and marker data, selection
+method, metric, replication, and the full scenario are specified in context.txt and
+optimization_task.json. The simulation loop is illustrated in image_01.png.

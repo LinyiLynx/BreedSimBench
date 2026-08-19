@@ -1,0 +1,70 @@
+{
+  "case_id": "QMSim_Zhao2024_selection_mating",
+  "objective": "For a small-scale local (indigenous) pig conservation population simulated over the long term, choose the combination of selection method and mating strategy that best balances long-term genetic gain against control of inbreeding and loss of genetic diversity. Provide an objective-by-objective recommendation (maximise genetic gain; minimise rate of inbreeding; maintain genetic diversity) plus one overall best-balance recommendation.",
+  "decision_variable": "Combination of (a) selection method and (b) mating strategy applied each generation to a fixed-size conservation nucleus.",
+  "candidate_options": [
+    "Random selection",
+    "Truncation selection",
+    "SIREhalf-DAMfull",
+    "SIREhalf-DAMfullRandom",
+    "SIREhalf-DAMhalf",
+    "SIREhalf-DAMhalfRandom",
+    "SIREhalf-DAMtrunc",
+    "SIREhalf-DAMRandom",
+    "POCS",
+    "GOCS-0cM",
+    "GOCS-1cM"
+  ],
+  "selection_strategies": {
+    "reference": {
+      "Random selection": "Parents chosen at random each generation (lower bound on gain, benchmark for diversity retention).",
+      "Truncation selection": "Select animals with the highest estimated breeding value (EBV) overall, ignoring family structure (upper bound on gain, highest inbreeding)."
+    },
+    "conventional_within_family": {
+      "description": "Sires are the highest-EBV male within each sire family; the six methods differ only in how dams are chosen.",
+      "SIREhalf-DAMfull": "Dams = highest-EBV female within each FULL-sib family.",
+      "SIREhalf-DAMfullRandom": "Dams = random female from each FULL-sib family.",
+      "SIREhalf-DAMhalf": "Dams = highest-EBV female within each HALF-sib family.",
+      "SIREhalf-DAMhalfRandom": "Dams = random female from each HALF-sib family.",
+      "SIREhalf-DAMtrunc": "Dams = highest-EBV females ignoring family structure.",
+      "SIREhalf-DAMRandom": "Dams = random females ignoring family structure."
+    },
+    "optimal_contribution_selection": {
+      "description": "Allocate parental contributions to maximise genetic merit subject to a constraint on average coancestry; contributions optimised with the EVA program across a range of coancestry penalty weights omega (1, 5, 10 ... 100); reported scenarios use penalty level p10.",
+      "POCS": "Optimal-contribution selection using the PEDIGREE (A) relationship matrix.",
+      "GOCS-0cM": "Genomic optimal-contribution selection using a genomic (G) relationship matrix built from ALL markers.",
+      "GOCS-1cM": "Genomic optimal-contribution selection using a genomic (G) relationship matrix that EXCLUDES markers within 1 cM of a random QTL."
+    },
+    "mating_strategies": {
+      "Random mating": "No restriction on partners; all selected individuals are potential mates.",
+      "MCPed": "Minimum-coancestry mating using the pedigree (A) relationship matrix (minimise coancestry between mates).",
+      "MCmarker": "Minimum-coancestry mating using the genomic (G) relationship matrix; mate allocation found via a simulated-annealing algorithm."
+    }
+  },
+  "primary_metric": "Balance between rate of genetic gain (delta G, slope of mean true breeding value on generation) and rate of inbreeding (delta F = (Ft - Ft-1)/(1 - Ft-1)).",
+  "secondary_metrics": [
+    "Expected heterozygosity (He)",
+    "Observed heterozygosity (Ho)",
+    "Effective number of alleles (Ae)",
+    "Proportion of polymorphic loci (M01 at MAF>0.01; M05 at MAF>0.05)",
+    "Additive genetic variance retained",
+    "Number of common ancestors retained"
+  ],
+  "trait": "Single quantitative (additive) trait; heritability 0.2; phenotypic variance 1.",
+  "species": "Pig (Sus scrofa) - small-scale local/indigenous conservation population.",
+  "breeding_program_type": "Conservation nucleus (fixed small population; long-term maintenance of a precious indigenous breed rather than short-term genetic response).",
+  "simulation_engine": "QMSim v1.10 (stochastic livestock genome simulator); optimal-contribution scenarios use the EVA program for contribution allocation.",
+  "simulation_horizon": "20 discrete non-overlapping generations of the recent (evaluated) population, following a 2000-generation historical population and a base population of 12 sires and 120 dams.",
+  "replication": "100 replicates per scenario; results reported as means over replicates.",
+  "scenario_count": 33,
+  "scenario_definition": "Fully crossed design of 11 selection methods x 3 mating strategies = 33 selection-by-mating combinations, each evaluated over 20 generations and 100 replicates. Non-OCS methods select 12 males each mated to 10 females; OCS methods let sires be mated to 0-120 dams (contributions optimised by EVA) with each of the 120 dams having a single mating and 5 offspring.",
+  "constraints_and_assumptions": [
+    "Fixed, small breeding population; discrete non-overlapping generations.",
+    "Conservation objective: preserve genetic diversity and limit inbreeding while allowing genetic gain; no economic/cost modelling.",
+    "Single additive trait, h2 = 0.2, phenotypic variance = 1.",
+    "Genome: 18 chromosomes x 100 cM; 2000 evenly spaced markers/chromosome; 20 randomly placed QTL/chromosome (360 QTL total); QTL effects gamma(shape=1.48); mutation rate 0.00025; min QTL MAF 0.01; min marker MAF 0.05; 100 IBD-tracked loci/chromosome; historical starting allele frequency 0.",
+    "Conventional (SIREhalf-DAM*) methods represent the common conservation practice of retaining the same number of offspring per family.",
+    "OCS coancestry penalty reported at level p10 among omega = 1..100."
+  ],
+  "expected_output": "For each objective (maximise delta G; minimise delta F; maintain diversity: He/Ho/Ae/M01/additive variance/common ancestors), name the recommended selection+mating combination with reasoning, then give one overall best-balance combination. Explain the gain-vs-inbreeding/diversity trade-off and when the mating strategy strongly affects outcomes versus when it barely matters. Quantitative outcomes are intentionally excluded from this package."
+}

@@ -1,0 +1,14 @@
+within_cohort_WP has the largest mean at GEI 0, 4 and 8, with a significance caveat for the narrow GEI-0 contrast.
+
+[gei_variance_0] No GEI variance
+Status: RAW_MEAN_WINNER_PAIRWISE_SIGNIFICANCE_UNREPORTED
+Within-cohort prediction has the slightly larger reported mean.
+Caveat: The dedicated pairwise significance of the small 0.006 difference is not reported.
+
+[gei_variance_4] Intermediate GEI variance
+Status: REPORTED_MEAN_SINGLE_WINNER
+Within-cohort prediction has the larger reported mean.
+
+[gei_variance_8] High GEI variance
+Status: REPORTED_MEAN_SINGLE_WINNER
+Within-cohort prediction has the larger reported mean.

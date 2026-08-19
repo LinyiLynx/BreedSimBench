@@ -1,0 +1,73 @@
+{
+  "case_id": "SimpleMating_Peixoto2025_maize_crosses",
+  "objective": "Choose a cross-selection objective that improves long-term gain while respecting coancestry and parent-use limits.",
+  "decision_variable": "cross ranking criterion and selected mating set",
+  "candidate_options": [
+    {
+      "name": "mean_parent_value",
+      "description": "rank crosses by midparent genomic value"
+    },
+    {
+      "name": "usefulness_criterion",
+      "description": "rank crosses by predicted mean plus within-family variation"
+    },
+    {
+      "name": "superior_progeny_probability",
+      "description": "rank by probability or count of progeny exceeding a target"
+    },
+    {
+      "name": "constrained_cross_optimization",
+      "description": "optimize cross values under coancestry and per-parent bounds"
+    }
+  ],
+  "selection_strategies": [
+    "mean_parent_value: rank crosses by midparent genomic value",
+    "usefulness_criterion: rank crosses by predicted mean plus within-family variation",
+    "superior_progeny_probability: rank by probability or count of progeny exceeding a target",
+    "constrained_cross_optimization: optimize cross values under coancestry and per-parent bounds"
+  ],
+  "primary_metric": "long-term genetic gain",
+  "secondary_metrics": [
+    "genetic diversity",
+    "coancestry",
+    "superior progeny frequency"
+  ],
+  "trait": "quantitative maize breeding value",
+  "species": "maize",
+  "breeding_program_type": "genomic parent and cross selection with long-term recurrent simulation",
+  "simulation_engine": "SimpleMating",
+  "simulation_horizon": "multi-cycle recurrent crossing simulation",
+  "replication": "stochastic replicates reported in the article",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "mean_parent_value",
+      "usefulness_criterion",
+      "superior_progeny_probability",
+      "constrained_cross_optimization"
+    ],
+    "auxiliary_axes": [
+      "cross criterion",
+      "coancestry constraint",
+      "parent-use bound"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "common founder and genomic prediction inputs",
+      "same total number of crosses per matched strategy"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "long-term genetic gain for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

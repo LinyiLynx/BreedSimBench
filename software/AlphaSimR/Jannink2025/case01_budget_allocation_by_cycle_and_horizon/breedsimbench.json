@@ -1,0 +1,18 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Jannink2025.case01_budget_allocation_by_cycle_and_horizon",
+  "software": "AlphaSimR",
+  "study_id": "Jannink2025",
+  "case_dir": "case01_budget_allocation_by_cycle_and_horizon",
+  "source_collection": "alphasim_atomic",
+  "original_case_id": "AlphaSimR_Jannink2025.case01_budget_allocation_by_cycle_and_horizon",
+  "doi": "10.1002/csc2.21124",
+  "source_url": "https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/csc2.21124",
+  "ai4b_v4_grade": "B",
+  "table1_study_id": "T1-22",
+  "literature_answer_status": "CONDITIONAL_SCENARIO_RESULTS",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR",
+  "table1_split": "train",
+  "table1_code_column": "yes"
+}

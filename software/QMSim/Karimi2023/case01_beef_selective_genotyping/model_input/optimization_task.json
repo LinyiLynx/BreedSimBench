@@ -1,0 +1,73 @@
+{
+  "case_id": "QMSim_Karimi2023_beef_selective_genotyping",
+  "objective": "Choose a selective-genotyping design that supports accurate genomic selection in a structured beef population.",
+  "decision_variable": "individual sampling rule, breed or group quota, and genotyping count",
+  "candidate_options": [
+    {
+      "name": "random_genotyping",
+      "description": "sample candidates randomly across the eligible population"
+    },
+    {
+      "name": "phenotypic_extremes",
+      "description": "prioritize animals with extreme phenotypes"
+    },
+    {
+      "name": "breed_balanced_sampling",
+      "description": "enforce sampling quotas across breed groups"
+    },
+    {
+      "name": "family_balanced_sampling",
+      "description": "enforce pedigree-family representation"
+    }
+  ],
+  "selection_strategies": [
+    "random_genotyping: sample candidates randomly across the eligible population",
+    "phenotypic_extremes: prioritize animals with extreme phenotypes",
+    "breed_balanced_sampling: enforce sampling quotas across breed groups",
+    "family_balanced_sampling: enforce pedigree-family representation"
+  ],
+  "primary_metric": "genomic prediction accuracy",
+  "secondary_metrics": [
+    "prediction bias",
+    "accuracy by breed group",
+    "reference-population diversity"
+  ],
+  "trait": "quantitative beef performance",
+  "species": "beef cattle",
+  "breeding_program_type": "multi-breed beef population with rotational crossing and selective genotyping",
+  "simulation_engine": "QMSim",
+  "simulation_horizon": "historical burn-in and genomic-selection phase",
+  "replication": "stochastic replicates reported in the article",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "random_genotyping",
+      "phenotypic_extremes",
+      "breed_balanced_sampling",
+      "family_balanced_sampling"
+    ],
+    "auxiliary_axes": [
+      "sampling rule",
+      "genotyping count",
+      "breed composition"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "multi-breed rotational population structure",
+      "consistent marker density and prediction method"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "genomic prediction accuracy for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

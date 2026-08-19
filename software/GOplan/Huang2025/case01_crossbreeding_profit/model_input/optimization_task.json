@@ -1,0 +1,68 @@
+{
+  "case_id": "GOplan_Huang2025_crossbreeding_profit",
+  "objective": "Choose nucleus and crossbreeding-structure parameters that maximize whole-system profitability.",
+  "decision_variable": "time-indexed gene-flow and resource settings optimized by Bayesian optimization",
+  "candidate_options": [
+    {
+      "name": "reference_structure",
+      "description": "evaluate the baseline nucleus and commercial crossbreeding design"
+    },
+    {
+      "name": "nucleus_optimized",
+      "description": "optimize selection and resource settings inside the purebred nucleus"
+    },
+    {
+      "name": "whole_system_optimized",
+      "description": "jointly optimize nucleus outputs and commercial crossbreeding flows"
+    }
+  ],
+  "selection_strategies": [
+    "reference_structure: evaluate the baseline nucleus and commercial crossbreeding design",
+    "nucleus_optimized: optimize selection and resource settings inside the purebred nucleus",
+    "whole_system_optimized: jointly optimize nucleus outputs and commercial crossbreeding flows"
+  ],
+  "primary_metric": "whole-system discounted profit",
+  "secondary_metrics": [
+    "genetic gain",
+    "commercial performance",
+    "program cost",
+    "gene-flow timing"
+  ],
+  "trait": "aggregate production and economic breeding objective",
+  "species": "livestock crossbreeding model",
+  "breeding_program_type": "purebred nucleus connected to a commercial crossbreeding system",
+  "simulation_engine": "GOplan",
+  "simulation_horizon": "gene-flow investment horizon defined in the GOplan example",
+  "replication": "deterministic gene-flow evaluation inside Bayesian optimization",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "reference_structure",
+      "nucleus_optimized",
+      "whole_system_optimized"
+    ],
+    "auxiliary_axes": [
+      "program scope",
+      "resource allocation",
+      "crossbreeding structure"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "runCore/runWhole/runOpt workflow",
+      "common economic discount base"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "whole-system discounted profit for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

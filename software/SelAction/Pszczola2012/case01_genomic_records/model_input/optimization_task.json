@@ -1,0 +1,67 @@
+{
+  "case_id": "SelAction_Pszczola2012_genomic_records",
+  "objective": "Allocate limited phenotypic records and choose a selection system while accounting for the Bulmer effect.",
+  "decision_variable": "selection system and number of phenotypic records supporting genomic prediction",
+  "candidate_options": [
+    {
+      "name": "conventional_selection",
+      "description": "select using traditional pedigree and phenotype information"
+    },
+    {
+      "name": "genomic_selection_small_reference",
+      "description": "use genomic selection with a restricted reference population"
+    },
+    {
+      "name": "genomic_selection_expanded_reference",
+      "description": "allocate more phenotypic records to genomic model training"
+    }
+  ],
+  "selection_strategies": [
+    "conventional_selection: select using traditional pedigree and phenotype information",
+    "genomic_selection_small_reference: use genomic selection with a restricted reference population",
+    "genomic_selection_expanded_reference: allocate more phenotypic records to genomic model training"
+  ],
+  "primary_metric": "equilibrium response to selection",
+  "secondary_metrics": [
+    "prediction accuracy",
+    "Bulmer reduction in variance",
+    "phenotyping requirement"
+  ],
+  "trait": "quantitative animal breeding objective",
+  "species": "dairy-cattle-like population model",
+  "breeding_program_type": "conventional or genomic selection with a limited phenotyping stream",
+  "simulation_engine": "SelAction",
+  "simulation_horizon": "equilibrium and repeated-generation deterministic evaluation",
+  "replication": "deterministic SelAction calculations",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "conventional_selection",
+      "genomic_selection_small_reference",
+      "genomic_selection_expanded_reference"
+    ],
+    "auxiliary_axes": [
+      "selection system",
+      "phenotypic-record count",
+      "reference-population size"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "common genetic parameters",
+      "explicit Bulmer-effect adjustment"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "equilibrium response to selection for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

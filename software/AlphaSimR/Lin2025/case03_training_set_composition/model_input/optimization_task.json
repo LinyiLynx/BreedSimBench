@@ -1,0 +1,80 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Lin2025.case03_training_set_composition",
+  "objective": "Should genomic prediction be trained from F2 records, F5 records, or a mixed F2-plus-F5 set, and does that choice change when parents are selected early at F2 versus late at F5?",
+  "decision_variable": "training_set_composition",
+  "decision_variable_definition": {
+    "id": "training_set_composition",
+    "type": "categorical",
+    "unit": "training-source policy",
+    "description": "Generation composition of records used to train the ridge-regression genomic predictor."
+  },
+  "primary_metric": "terminal_seed_yield_gain_percent; mean percentage gain across simulation replicates; common-bean lines at the terminal evaluation of recurrent cycle 3; end of recurrent cycle 3",
+  "primary_metric_definition": {
+    "id": "terminal_seed_yield_gain_percent",
+    "statistic": "mean percentage gain across simulation replicates",
+    "population": "common-bean lines at the terminal evaluation of recurrent cycle 3",
+    "measurement_time": "end of recurrent cycle 3",
+    "direction": "maximize",
+    "unit": "%"
+  },
+  "secondary_metrics": [
+    "genomic-prediction accuracy",
+    "genetic variance retained"
+  ],
+  "trait": "per-plant seed yield",
+  "species": "common bean (Phaseolus vulgaris L.)",
+  "breeding_program_type": "self-pollinated common-bean line-development program with recurrent genomic selection",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Three recurrent breeding cycles.",
+  "replication": "10 stochastic simulation replicates per pathway",
+  "evaluation_scenario_count": 2,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the publication's 122 founders, 200 crosses, stage sizes and recurrent crossing rules.",
+      "Use ridge-regression genomic prediction in both evaluation scenarios.",
+      "Within each scenario, match stochastic seeds and every condition other than training-set composition.",
+      "Evaluate the two source-defined parent-selection generations as preregistered conditioning scenarios rather than pooling them."
+    ],
+    "candidate_effect_boundary": "Only training_set_composition may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "early_parent_selection_f2",
+      "label": "Early parent selection at F2",
+      "fixed_conditions": [
+        "Select recurrent parents at F2.",
+        "Retrain the ridge-regression model at F2."
+      ]
+    },
+    {
+      "id": "late_parent_selection_f5",
+      "label": "Late parent selection at F5",
+      "fixed_conditions": [
+        "Select recurrent parents at F5.",
+        "Retrain the ridge-regression model at F5."
+      ]
+    }
+  ],
+  "candidate_options": [
+    {
+      "id": "F2",
+      "description": "Use F2-derived records as the training source."
+    },
+    {
+      "id": "F5",
+      "description": "Use F5-derived records as the training source."
+    },
+    {
+      "id": "MIX",
+      "description": "Use the publication's mixed F2-plus-F5 training source."
+    }
+  ],
+  "candidate_count": 3
+}

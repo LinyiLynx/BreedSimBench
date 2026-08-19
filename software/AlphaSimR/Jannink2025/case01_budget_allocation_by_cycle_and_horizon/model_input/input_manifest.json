@@ -1,0 +1,25 @@
+{
+  "schema_version": "ai4b.model_input_manifest.v1",
+  "case_id": "AlphaSimR_Jannink2025.case01_budget_allocation_by_cycle_and_horizon",
+  "prompt_file": "prompt.txt",
+  "context_file": "context.txt",
+  "optimization_task_file": "optimization_task.json",
+  "active_images": [
+    {
+      "path": "fig1.jpg",
+      "media_type": "image/jpeg",
+      "role": "Final-paper Figure 1 methods schematic of the PIC, SPN, PYT and AYT two-part breeding program and information feedback.",
+      "required": true,
+      "explicitly_referenced_by": [
+        "prompt.txt",
+        "context.txt",
+        "input_sources.md"
+      ],
+      "answer_leakage": "design-only; no result values"
+    }
+  ],
+  "joint_interpretation": {
+    "required": false,
+    "instruction": "Interpret the active design image with prompt.txt and context.txt."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "AlphaSimR.Pocrnic2023.case02_mate_allocation_after_gts",
+  "software": "AlphaSimR",
+  "study_id": "Pocrnic2023",
+  "case_dir": "case02_mate_allocation_after_gts",
+  "source_collection": "alphasim_atomic",
+  "original_case_id": "AlphaSimR_Pocrnic2023.case02_mate_allocation_after_gts",
+  "doi": "10.3389/fgene.2023.1168212",
+  "source_url": "https://doi.org/10.3389/fgene.2023.1168212",
+  "ai4b_v4_grade": "B",
+  "table1_study_id": "",
+  "literature_answer_status": "STATISTICALLY_NONSEPARATED_TIE",
+  "quality_flag": "",
+  "original_engine": "AlphaSimR"
+}

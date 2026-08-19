@@ -1,0 +1,69 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Sabadin2022.case01_gs_stage_policy_n48",
+  "objective": "With 48 recycled parents and no extra F2 sib recross, which published GS-stage policy maximizes ten-year response to selection?",
+  "decision_variable": "gs_stage_policy",
+  "decision_variable_definition": {
+    "id": "gs_stage_policy",
+    "type": "categorical",
+    "unit": "program",
+    "description": "Published phenotypic or genomic-selection stage schedule through line fixation and parent recycling."
+  },
+  "primary_metric": "ten_year_response_to_selection; mean response across replicates; recycled parental group; common ten-year breeding horizon",
+  "primary_metric_definition": {
+    "id": "ten_year_response_to_selection",
+    "statistic": "mean response across replicates",
+    "population": "recycled parental group",
+    "measurement_time": "common ten-year breeding horizon",
+    "direction": "maximize",
+    "unit": "genetic-gain units per ten-year horizon"
+  },
+  "secondary_metrics": [
+    "population mean by cycle",
+    "best genotype",
+    "additive variance",
+    "prediction accuracy"
+  ],
+  "trait": "rice yield genetic value with additive and dominance effects",
+  "species": "rice",
+  "breeding_program_type": "recurrent self-pollinating rice line-development program",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "Five traditional burn-in cycles totaling 20 years, followed by source-defined recurrent cycles sufficient to evaluate a common ten-year horizon; long-term diagnostics continue for 20 cycles.",
+  "replication": "100 independent stochastic replicates per scheme",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use 48 recycled parental lines and 30 crosses per cycle.",
+      "Produce 230 F2 plants per cross and use the source-defined SSD or rapid-generation-advance schedule.",
+      "Use the fixed initial 1,536-line training set, RR-BLUP, 360 QTN and the 994-marker panel.",
+      "Do not add the extra sib-recross event studied separately in case02.",
+      "Use 100 stochastic replicates."
+    ],
+    "candidate_effect_boundary": "Only gs_stage_policy may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "Trad",
+      "description": "Traditional phenotypic selection after SSD to F6."
+    },
+    {
+      "id": "GSF2",
+      "description": "Genomic selection at F2 and immediate parent recycling."
+    },
+    {
+      "id": "GSF2SF4",
+      "description": "Within-family genomic selection at F2 followed by phenotypic selection at F4."
+    },
+    {
+      "id": "GSF4",
+      "description": "Genomic selection at F4 after rapid generation advance."
+    }
+  ],
+  "candidate_count": 4
+}

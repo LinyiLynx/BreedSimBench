@@ -1,0 +1,77 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Dubey2024.case05_epr_corr0p5_ic_stage",
+  "objective": "Under the EPR breeding method and monocrop-intercrop genetic correlation 0.5, at which trial stage should intercrop phenotyping begin for each reported heritability scenario to maximize cycle-20 mean intercrop genetic value?",
+  "decision_variable": "intercrop_testing_entry_stage",
+  "decision_variable_definition": {
+    "id": "intercrop_testing_entry_stage",
+    "type": "categorical",
+    "unit": "stage",
+    "description": "First yield-trial stage at which candidate pairs are phenotyped as intercrops."
+  },
+  "primary_metric": "mean_intercrop_genetic_value; mean across 36 combinations and 100 iterations; 36 intercrop combinations evaluated in EYT; breeding cycle 20",
+  "primary_metric_definition": {
+    "id": "mean_intercrop_genetic_value",
+    "statistic": "mean across 36 combinations and 100 iterations",
+    "population": "36 intercrop combinations evaluated in EYT",
+    "measurement_time": "breeding cycle 20",
+    "direction": "maximize",
+    "unit": "intercrop genetic-value units"
+  },
+  "secondary_metrics": [
+    "cycles to asymptotic convergence",
+    "intercrop genetic variance"
+  ],
+  "trait": "intercrop performance",
+  "species": "faba bean and triticale component crops",
+  "breeding_program_type": "ear/pod-to-row component-crop breeding adapted for intercrop selection",
+  "simulation_engine": "AlphaSimR",
+  "simulation_horizon": "20 recurrent breeding cycles.",
+  "replication": "100 independent simulation iterations per entry-stage and heritability scenario",
+  "evaluation_scenario_count": 3,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Use the ear/pod-to-row (EPR) breeding method, including four fixation generations of within-family visual selection.",
+      "Fix monocrop-intercrop genetic correlation at 0.5.",
+      "Keep the publication's equal post-PYT phenotyping resources, stage capacities and mating rules fixed.",
+      "Use the same faba bean and triticale founder architectures for all candidates.",
+      "Average results over 100 independent simulation iterations."
+    ],
+    "candidate_effect_boundary": "Only intercrop_testing_entry_stage may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "evaluation_scenarios": [
+    {
+      "id": "h2_0p3",
+      "label": "trait heritability 0.3",
+      "fixed_conditions": [
+        "Fix trait heritability at 0.3."
+      ]
+    },
+    {
+      "id": "h2_0p5",
+      "label": "trait heritability 0.5",
+      "fixed_conditions": [
+        "Fix trait heritability at 0.5."
+      ]
+    },
+    {
+      "id": "h2_0p9",
+      "label": "trait heritability 0.9",
+      "fixed_conditions": [
+        "Fix trait heritability at 0.9."
+      ]
+    }
+  ],
+  "candidate_options": [
+    "PYT",
+    "AYT",
+    "EYT"
+  ],
+  "candidate_count": 3
+}

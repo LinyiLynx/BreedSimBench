@@ -1,0 +1,10 @@
+case_manifest_version: "1.0"
+case_id: MoBPS_Hassanpour2023_kernel_opt
+prompt_path: model_input/prompt.txt
+image_path: model_input/image_01.png
+root_seed: 2023
+evaluation_protocol:
+  authority_kind: user_authorized_evaluation_protocol
+  profile_ref: real8_source_fidelity_v1
+  declared_cycle_count: 15
+  replicate_count: 3

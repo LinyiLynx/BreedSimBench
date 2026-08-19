@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "QMSim.Zhao2024.case01_selection_mating",
+  "software": "QMSim",
+  "study_id": "Zhao2024",
+  "case_dir": "case01_selection_mating",
+  "source_collection": "more_real_v1",
+  "original_case_id": "QMSim_Zhao2024_selection_mating",
+  "doi": "10.1111/jbg.12917",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "QMSim",
+  "granularity": "paper_level"
+}

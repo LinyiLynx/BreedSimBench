@@ -1,0 +1,74 @@
+BACKGROUND AND SIMULATION CONTEXT (for AI4B)
+
+Why this decision matters
+--------------------------
+In tropical and subtropical beef systems, zebu (Bos indicus) cattle tolerate heat, humidity and
+parasites but have limited meat-production potential, whereas taurine (Bos taurus) breeds produce
+meat well but perform poorly under tropical stress. Crossbreeding the two subspecies exploits
+heterosis and complementarity. Layering genomic selection on top of a crossbred population raises
+two coupled design questions: which crossing scheme to use, and which SNP panel to genotype with.
+Both change the allelic and heterozygosity structure of the animals used for genomic prediction,
+so both can change prediction accuracy. This case asks AI4B to jointly optimise the crossing
+scheme and the SNP-chip design for genomic-prediction accuracy, and to reason about trait-specific
+behaviour.
+
+Simulation engine
+-----------------
+SeqBreed (Pérez-Enciso et al., 2020) - a Python forward-in-time simulator that starts from REAL
+SNP genotypes, drops causal variants, simulates crossing schemes across generations, and performs
+standard genomic prediction (GBLUP) internally. This is NOT QMSim: SeqBreed's distinguishing
+feature here is that the founder haplotypes are real high-density bovine genotypes rather than
+coalescent- or drift-simulated genomes.
+
+Founder genotype data (real)
+----------------------------
+- Source: WIDDE public bovine database (~777K SNP before QC).
+- Breeds downloaded: Angus, Brangus, Brahman, Hereford, Nelore, Red Angus, Senepol, Santa
+  Gertrudis. Angus/Hereford/Red Angus are Bos taurus; Brahman/Nelore are Bos indicus; Brangus/
+  Senepol/Santa Gertrudis are composite/hybrid.
+- QC: autosomal SNP only; SNP call rate >=75%; MAF >=1%; individuals with >5% missing genotypes
+  removed; missing genotypes imputed with BEAGLE 4.1; PCA used to cluster breeds and drop outliers;
+  allele frequencies and Fst computed in PLINK v1.9.
+- Base populations used for the crossing simulations: Angus (ANG, taurine, N=52 after QC) and a
+  generic Indicus (IND = Brahman + Nelore, zebu, N=77 after QC).
+
+Genetic architecture of the traits
+-----------------------------------
+- Three trait sets: shear force (meat quality), growth/body-weight gain, and general heat &
+  parasite tolerance.
+- Causal SNP: QTL regions for each trait set were taken from the Animal QTLdb; within regions
+  <1 Mb around QTL positions, SNP with the top-10% average Fst were taken as putative causal, and
+  200 causal SNP were selected per trait.
+- Effect sizes: gamma distribution Gamma(shape=0.2, scale=5), multiplied by the sign of the
+  difference between the mean taurine (ANG, HFD) allele frequency and the zebu (IND) allele
+  frequency.
+- Inheritance: additive for shear force and growth; complete dominance for tolerance.
+- Heritabilities (from literature): shear force h2=0.30, growth h2=0.24, tolerance h2=0.40.
+
+Decision variables (what AI4B chooses)
+--------------------------------------
+Decision A - crossing scheme: F1/terminal, grading up, or rotational.
+Decision B - 50k SNP chip design:
+  - Chip 1: 50k random, evenly distributed.
+  - Chip 2: 50k drawn from SNP with max Angus-vs-Indicus allele-frequency difference of 0.09.
+  - Chip 3: Chip 2 restriction plus Angus 0.2 < MAF < 0.8.
+All chips are subsets of the real HD array.
+
+Simulation and evaluation protocol
+-----------------------------------
+- 400 animals simulated per crossing scheme.
+- F1/terminal: one generation. Grading-up and rotational: four generations, 100 progeny each.
+- Genomic prediction: GBLUP (VanRaden 2008 genomic relationship matrix), evaluated by
+  cross-validation.
+- Predictive ability (PA) = correlation between predicted and actual phenotype:
+    * F1: phenotypes of 200 animals withheld and predicted.
+    * grading-up / rotational: PA computed on the last two generations (N=200).
+- Report PA per crossing scheme, per chip, and per trait, plus marginal (global) effects of chip
+  and of crossing scheme.
+
+Scope note
+----------
+This is a real-SNP simulation study of a specific applied question (introducing GS into tropical
+beef crossbreeding). Sample sizes per breed are modest, and the authors flag this as a limitation.
+The purpose is to give practical guidance on crossing scheme and SNP-panel design before committing
+to a real genotyping/breeding investment.

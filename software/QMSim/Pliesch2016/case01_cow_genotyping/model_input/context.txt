@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: QMSim_Pliesch2016_cow_genotyping
+engine: QMSim
+species_or_population: Fleckvieh-like dairy cattle
+breeding_program_type: dairy genomic evaluation with selective cow genotyping
+trait: quantitative dairy performance
+simulation_horizon: historical population plus genomic-evaluation generation
+replication_semantics: stochastic replicates reported in the article
+
+DECISION
+cow-group sampling rule and number of cows genotyped
+
+CANDIDATE STRATEGIES
+- random_cows: genotype a random sample of eligible cows
+- bull_dams: prioritize cows that are dams of selection candidates
+- extreme_phenotypes: select cows from phenotypic extremes
+- family_balanced: sample cows using family quotas
+
+SCENARIO AXES
+- cow sampling rule
+- number genotyped
+- candidate group
+
+FIXED DESIGN
+- Fleckvieh-like demographic history
+- common marker and QTL architecture
+
+METRICS
+- primary: genomic prediction accuracy for selection candidates
+- bias
+- reliability by candidate group
+- number genotyped
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "SelAction.Schrooten2005.case01_dairy_multistage_mas",
+  "software": "SelAction",
+  "study_id": "Schrooten2005",
+  "case_dir": "case01_dairy_multistage_mas",
+  "source_collection": "more_real_v2",
+  "original_case_id": "SelAction_Schrooten2005_dairy_multistage_mas",
+  "doi": "10.3168/jds.S0022-0302(05)72826-5",
+  "source_url": "https://doi.org/10.3168/jds.S0022-0302(05)72826-5",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "SelAction",
+  "granularity": "paper_level"
+}

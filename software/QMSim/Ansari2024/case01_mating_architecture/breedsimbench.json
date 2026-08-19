@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "QMSim.Ansari2024.case01_mating_architecture",
+  "software": "QMSim",
+  "study_id": "Ansari2024",
+  "case_dir": "case01_mating_architecture",
+  "source_collection": "more_real_v1",
+  "original_case_id": "QMSim_Ansari2024_mating_architecture",
+  "doi": "10.1016/j.vas.2024.100373",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "QMSim",
+  "granularity": "paper_level"
+}

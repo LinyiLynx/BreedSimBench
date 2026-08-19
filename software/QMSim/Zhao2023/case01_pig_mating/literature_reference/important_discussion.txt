@@ -1,0 +1,74 @@
+IMPORTANT DISCUSSION — QMSim_Zhao2023_pig_mating
+（关键讨论与结论的原文摘录；每条附简短中文说明）
+
+Source: Zhao F. et al. 2023, J Anim Sci Biotechnol 14:87. DOI 10.1186/s40104-023-00872-x. CC BY 4.0.
+Verbatim English excerpts below are copied exactly from the article (readability-normalized:
+soft hyphens and line-break hyphenation removed; wording unchanged). This file is REVIEWER-ONLY
+and contains the authors' framing, findings, and recommendation.
+
+--------------------------------------------------------------------------------
+[1] Motivation for genomic mating (Abstract / Background)
+"To mitigate the above problems, we can utilize genomic mating (GM) based upon optimal mate
+allocation to construct the best genotypic combinations in the next generation."
+中文：为缓解连续基因组选择导致的近交上升与遗传多样性下降，作者提出用“基因组配种(GM)”通过最优配对分配，
+在下一代构建最优基因型组合。
+
+--------------------------------------------------------------------------------
+[2] Definition of positive assortative mating (Background)
+"In traditional breeding schemes, selecting individuals with genetically or phenotypically
+similar characteristics to mate is known as positive assortative mating."
+中文：传统方案中，选择遗传或表型相似的个体交配即“正向同型交配(positive assortative mating)”。
+
+--------------------------------------------------------------------------------
+[3] Positive assortative mating and inbreeding (Discussion)  [RESULT]
+"Positive assortative mating involves mating between individuals with higher GEBVs, and in our
+study it produced the largest ΔF at all heritabilities."
+中文：正向同型交配让高GEBV个体互配，在本研究中于所有遗传力水平下都产生了最大的近交增量ΔF——即近交上升最快。
+
+--------------------------------------------------------------------------------
+[4] Headline conclusion — GM vs traditional (Conclusion)  [RESULT / RECOMMENDATION]
+"Our simulation study shows that implementing genomic mating after genomic selection is more
+beneficial than genomic selection followed by traditional mating systems in pig breeding
+programs."
+中文：模拟研究表明，在基因组选择之后再实施基因组配种，比“基因组选择+传统配种”更有利于猪育种。
+
+--------------------------------------------------------------------------------
+[5] Role of ROH-based relationship matrix (Conclusion)  [RESULT]
+"The use of ROH-based genealogical relatedness in genomic mating can obtain the optimal solution
+with the maximum genetic gain."
+中文：在GM中使用基于ROH(纯合片段)的亲缘关系矩阵，可获得具有最大遗传增益的最优解。
+
+--------------------------------------------------------------------------------
+[6] Dual benefit of GM (Conclusion)  [RESULT]
+"Genomic mating not only achieves sustainable genetic progress but also control rates of
+inbreeding."
+中文：基因组配种既能实现可持续的遗传进展，又能控制近交增长速率。
+
+--------------------------------------------------------------------------------
+[7] Empirical validation (Conclusion)  [RESULT]
+"The real data results further validated the simulate study."
+中文：真实数据（大白猪群体）的结果进一步验证了模拟研究的结论。
+
+--------------------------------------------------------------------------------
+[8] Trade-off framing for breeders (Conclusion)
+"Through the optimization and tradeoff of genetic gain and inbreeding, a series of optimal
+solutions are calculated for breeders to choose according to the real condition."
+中文：通过遗传增益与近交的优化与权衡，为育种者计算出一系列最优解，供其结合实际情况选择——强调这是一个
+帕累托前沿式的“可选解集”，而非单一答案。
+
+--------------------------------------------------------------------------------
+[9] Empirical ROH-GM efficiency (Abstract)  [RESULT]
+"Results from a purebred Large White pig population, confirmed that GM with ROH-based GRM was
+more efficient than traditional mating schemes."
+中文：来自纯种大白猪群体的结果证实，基于ROH-GRM的基因组配种比传统配种方案更高效。
+
+--------------------------------------------------------------------------------
+[10] Practical recommendation (Abstract)  [RECOMMENDATION]
+"...breeders should consider using genomic mating for genetic improvement of pigs."
+中文：作者建议育种者在猪的遗传改良中考虑采用基因组配种。
+
+--------------------------------------------------------------------------------
+Reviewer note (中文小结)：
+本案例的“答案”不是单一最优方案，而是一个权衡结论：GM优于传统配种；ROH矩阵+以增益为目标(GM_GROH_Gain)
+可获得最高遗传增益；以近交为目标的GM方案(GM_*_Inb)近交控制最好；正向同型交配近交最快、应避免。具体的
+ΔG/ΔF数值见 candidate_results.csv 与 result_sources.md（Table 2 模拟、Table 3 真实数据）。

@@ -1,0 +1,22 @@
+Case context for AlphaSimR_Gorjanc2018
+
+Publication: Optimal cross selection for long-term genetic gain in two-part programs with rapid recurrent genomic selection
+Engine: AlphaSimR with AlphaMate for optimal cross selection
+Species or population: bread wheat
+
+Program and simulation details:
+- Supplementary Tables S3.1-S3.2 define the Cross-Self-Select counts; Figure 1 defines the shared program topology.
+- Selection strategy is a conditioning scenario because the same protocol question is asked in all three strata.
+
+Atomicity boundary:
+- The only candidate-varying field is `population_improvement_seed_protocol`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 3 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 common methods topology; Supplementary Tables S3.1-S3.2 are transcribed as structured text rather than images.

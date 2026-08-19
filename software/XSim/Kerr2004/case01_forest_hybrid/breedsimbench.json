@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "XSim.Kerr2004.case01_forest_hybrid",
+  "software": "XSim",
+  "study_id": "Kerr2004",
+  "case_dir": "case01_forest_hybrid",
+  "source_collection": "more_real_v1",
+  "original_case_id": "XSim_Kerr2004_forest_hybrid",
+  "doi": "10.1139/x03-180",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "XSim",
+  "granularity": "paper_level"
+}

@@ -1,0 +1,142 @@
+IMPORTANT DISCUSSION — verbatim excerpts from the source article
+================================================================
+Source: Martin R., Pook T., Bennewitz J., Schmid M., et al. (2025). "Genomic
+selection strategies for the German Merino sheep breeding programme - A
+simulation study." Journal of Animal Breeding and Genetics 142:251-262.
+DOI: 10.1111/jbg.12897. Open Access (CC BY).
+
+NOTE FOR REVIEWERS (审阅说明):
+  - All quoted text below is copied VERBATIM from the published article
+    (readability-normalized only: de-hyphenated across line breaks, collapsed
+    whitespace; en-dashes preserved). Page numbers refer to the journal page
+    numbers printed in the PDF (251-262).
+  - These excerpts contain the authors' RESULTS, INTERPRETATION and
+    RECOMMENDATION. They are reviewer-only (Part B). They must NOT be placed in
+    the model_input package.
+  - Each block has a short 中文 note explaining why it matters for the case.
+
+
+--------------------------------------------------------------------------------
+[1] Abstract — headline result and the winning strategy (p. 251)
+--------------------------------------------------------------------------------
+"The results revealed that genetic gain increased with increasing numbers of
+available genotypes. However, marginal gains decreased with increasing numbers
+of genotypes. Compared with the reference scenario, genotyping the top 25% of
+male lambs increased the genetic gain for the breeding ram population by 13% for
+both traits whereas genotyping the top 50% of male lambs or all male lambs led
+to increases of 18% (17%) or 26% (21%) for the health (production) trait,
+respectively. The potential of genotyping females in addition to male lambs was
+less evident on the male side with no significant differences between the
+scenarios with different proportions of genotyped females."
+
+中文注: 摘要给出的核心结论——(a) 基因分型越多遗传进展越大，但边际收益递减；
+(b) 仅对最好的 25% 公羔进行基因分型即可使种公羊群遗传进展提高 13%(两性状)；
+top50%/全部公羔为 18%(17%)/26%(21%)(健康(生产)性状)；(c) 在公羊侧额外对母
+羔基因分型的收益不明显。这是本案例的"答案"，属审阅材料，禁止进入模型输入包。
+
+
+--------------------------------------------------------------------------------
+[2] Results — GS more beneficial on the male side (p. 7)
+--------------------------------------------------------------------------------
+"[...] all the simulated scenarios with GS presented an increase in genetic gain
+in both the male and the female breeding populations. Genomic selection was more
+beneficial on the male side because of the higher replacement rate (20% in
+females [...])."
+
+中文注: 所有 GS 方案在公、母两侧都提升了遗传进展；因为公羊侧的选择强度更高
+(公羔选 2% vs 母羔选 20%)，且每只公羊后代更多，GS 在公羊侧收益更大。
+
+
+--------------------------------------------------------------------------------
+[3] Results — diminishing marginal returns; all animals = max gain (p. 8)
+--------------------------------------------------------------------------------
+"[...] increasing the proportion of genotyped animals resulted in higher EBV
+accuracies, which in turn increased genetic gains. Consequently, genotyping all
+the available animals led to maximal genetic gain. Similarly, the growing number
+of animals in the reference population resulted in an increase in genetic gain
+with every additional breeding cycle irrespective of the scenario."
+
+中文注: 基因分型比例越高 -> EBV 准确性越高 -> 遗传进展越大；因此对全部可用个体
+基因分型可获得最大遗传进展。同时参考群随周期增大也持续提高遗传进展。
+
+
+--------------------------------------------------------------------------------
+[4] Results — greatest MARGINAL gain is the first step (top 25% males) (p. 8)
+--------------------------------------------------------------------------------
+"Compared with the reference scenario Ped, the greatest marginal genetic gain was
+achieved when the top 25% of male lambs were genotyped. These findings agreed
+with those in the literature (Granleese et al., 2019; Horton et al., 2015)."
+
+中文注: 相对于系谱参考方案，最大的"边际"遗传进展出现在第一步——对最好的 25%
+公羔基因分型。后续加大分型比例的边际收益递减。这是"相对收益最高 = GSTop25"
+结论的直接依据。
+
+
+--------------------------------------------------------------------------------
+[5] Discussion — GS reduces inbreeding via better Mendelian-sampling
+    prediction / more between-family selection (p. 9)
+--------------------------------------------------------------------------------
+"With GS, this issue is inferior thus leading to more between family selection
+and reducing inbreeding. The lower rates of inbreeding with GS due to a better
+prediction of the Mendelian sampling [...]."
+
+中文注: 系谱选择倾向于家系内选择(同一家系育种值相近)，易累积近交；GS 通过更好
+地预测孟德尔抽样项，实现更多"家系间"选择，从而降低近交率。这解释了 Fig 3/Fig 4
+中 GS 方案近交更低、杂合度更高的趋势。
+
+
+--------------------------------------------------------------------------------
+[6] Discussion — relative benefit larger for the low-heritability trait (p. 9)
+--------------------------------------------------------------------------------
+"As expected, the relative increase in genetic gain was greater for the health
+trait with a lower heritability (0.1), and the overall genetic gain was greater
+for the higher heritable production trait (0.3). The potential of GS, especially
+for traits with low heritability, has been confirmed in several studies (Kaseja
+et al., 2023; Rupp et al., 2016; van der Werf, 2009)."
+
+中文注: 相对遗传进展的提升在低遗传力性状(健康, h²=0.1)上更大；而绝对遗传进展在
+高遗传力性状(生产, h²=0.3)上更大。GS 对低遗传力性状的价值尤其突出。
+
+
+--------------------------------------------------------------------------------
+[7] Discussion — economic evaluation is required before implementation (p. 10)
+--------------------------------------------------------------------------------
+"Before practical implementation, detailed economic evaluations are required to
+derive the real benefits of GS by weighing costs to benefits, as genotyping
+costs need to be counterbalanced by an increase in genetic gain (van der Werf et
+al., 2014). The relative benefit of genotyping was greatest in the GSTop25
+scenario, which is favourable from a practical and economical point of view
+because only 25% of the male lambs need to be genotyped."
+
+中文注: 作者明确指出本研究未做经济学评估；实际应用前需权衡基因分型成本与遗传
+进展收益。GSTop25 相对收益最高，从实践与经济角度最有利(仅需对 25% 公羔分型)。
+
+
+--------------------------------------------------------------------------------
+[8] Discussion — limitation: number of simulated cycles was too small to see
+    a divergence in inbreeding trajectories (p. 9)
+--------------------------------------------------------------------------------
+"[...] the number of simulated breeding cycles was obviously too small to detect
+more pronounced differences between scenarios concerning inbreeding rates."
+
+中文注: 作者提到本研究模拟的育种周期数偏少，不足以检测到不同方案在近交率上
+更明显的差异。这是对近交/杂合度结果(Fig 3/Fig 4)解读的一个局限性说明。
+
+
+--------------------------------------------------------------------------------
+[9] Conclusion — the take-home recommendation (p. 10-11)
+--------------------------------------------------------------------------------
+"[...] and was more beneficial when heritability was low. The results revealed
+that genotyping all the animals maximizes the genetic gain and accuracy of the
+breeding values; however, genotyping a 25% proportion of the male lambs
+preselected on the basis of EBVs was shown to have the greatest relative benefit
+on these metrics. This study provides a comprehensive basis for discussions on
+genotyping strategies for ssGBLUP in German Merino sheep breeding."
+
+中文注: 结论——对全部个体基因分型可最大化遗传进展与 EBV 准确性；但对基于 EBV
+预选的最好 25% 公羔进行基因分型，在这些指标上具有最大的"相对收益"。这是本案例
+"推荐方案"的权威表述: 追求绝对最优选 GS100+100，追求性价比选 GSTop25。
+
+
+================================================================
+END OF VERBATIM EXCERPTS

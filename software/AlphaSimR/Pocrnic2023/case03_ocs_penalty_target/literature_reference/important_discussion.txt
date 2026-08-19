@@ -1,0 +1,1 @@
+GOCS_65deg is the conversion-efficiency winner: 75.0 versus 66.4 for GOCS_45deg and 60.9 for GTS.

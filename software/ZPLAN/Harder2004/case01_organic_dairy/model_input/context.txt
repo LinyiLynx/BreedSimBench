@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: ZPLAN_Harder2004_organic_dairy
+engine: ZPLAN
+species_or_population: dairy cattle
+breeding_program_type: organic dairy breeding plan with deterministic gene flow and economics
+trait: organic dairy aggregate breeding objective
+simulation_horizon: deterministic investment period defined in ZPLAN
+replication_semantics: deterministic gene-flow calculation
+
+DECISION
+population size, selection pathway, and recording plan
+
+CANDIDATE STRATEGIES
+- conventional_reference_plan: use the conventional dairy plan as a reference
+- organic_dedicated_plan: operate a dedicated breeding plan for organic herds
+- organic_cooperative_plan: pool organic recording and selection across participating herds
+
+SCENARIO AXES
+- population size
+- breeding-plan topology
+- recording intensity
+
+FIXED DESIGN
+- organic dairy production objective
+- consistent discounting and gene-flow assumptions
+
+METRICS
+- primary: discounted profit from the breeding plan
+- annual genetic gain
+- cost
+- generation interval
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

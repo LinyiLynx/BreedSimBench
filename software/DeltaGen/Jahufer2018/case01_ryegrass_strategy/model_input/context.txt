@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: DeltaGen_Jahufer2018_ryegrass_strategy
+engine: DeltaGen
+species_or_population: perennial ryegrass
+breeding_program_type: half-sib forage breeding evaluated with real trial estimates
+trait: perennial-ryegrass forage performance
+simulation_horizon: one decision cycle with long-term projection fields
+replication_semantics: deterministic prediction from estimated genetic parameters
+
+DECISION
+selection method and stage-specific testing intensity
+
+CANDIDATE STRATEGIES
+- individual_phenotypic_selection: select individuals directly from phenotypic performance
+- family_mean_selection: select using half-sib family means
+- among_within_family: combine among-family and within-family selection
+
+SCENARIO AXES
+- selection method
+- testing intensity
+- unit cost
+
+FIXED DESIGN
+- case-study ryegrass half-sib data
+- common economic assumptions across methods
+
+METRICS
+- primary: predicted genetic gain per cycle
+- cost per cycle
+- cycle length
+- gain per year
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

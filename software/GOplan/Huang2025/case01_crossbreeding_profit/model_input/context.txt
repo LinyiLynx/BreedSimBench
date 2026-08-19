@@ -1,0 +1,39 @@
+CASE DESIGN CONTEXT
+
+case_id: GOplan_Huang2025_crossbreeding_profit
+engine: GOplan
+species_or_population: livestock crossbreeding model
+breeding_program_type: purebred nucleus connected to a commercial crossbreeding system
+trait: aggregate production and economic breeding objective
+simulation_horizon: gene-flow investment horizon defined in the GOplan example
+replication_semantics: deterministic gene-flow evaluation inside Bayesian optimization
+
+DECISION
+time-indexed gene-flow and resource settings optimized by Bayesian optimization
+
+CANDIDATE STRATEGIES
+- reference_structure: evaluate the baseline nucleus and commercial crossbreeding design
+- nucleus_optimized: optimize selection and resource settings inside the purebred nucleus
+- whole_system_optimized: jointly optimize nucleus outputs and commercial crossbreeding flows
+
+SCENARIO AXES
+- program scope
+- resource allocation
+- crossbreeding structure
+
+FIXED DESIGN
+- runCore/runWhole/runOpt workflow
+- common economic discount base
+
+METRICS
+- primary: whole-system discounted profit
+- genetic gain
+- commercial performance
+- program cost
+- gene-flow timing
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

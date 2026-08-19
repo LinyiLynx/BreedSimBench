@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "ADAM.Tessema2020.case01_wheat_gs",
+  "software": "ADAM",
+  "study_id": "Tessema2020",
+  "case_dir": "case01_wheat_gs",
+  "source_collection": "more_real_v1",
+  "original_case_id": "ADAM_Tessema2020_wheat_gs",
+  "doi": "10.3389/fgene.2020.578123",
+  "source_url": "",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "",
+  "quality_flag": "",
+  "original_engine": "ADAM",
+  "granularity": "paper_level"
+}

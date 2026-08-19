@@ -1,0 +1,67 @@
+{
+  "case_id": "ZPLANplus_Sitzenstock2013_horse_embryo",
+  "objective": "Choose a reproductive-technology and mare-selection design that improves genetic and economic return.",
+  "decision_variable": "embryo-transfer technology and female selection stage",
+  "candidate_options": [
+    {
+      "name": "natural_reproduction",
+      "description": "retain the baseline mare reproduction pathway"
+    },
+    {
+      "name": "embryo_transfer",
+      "description": "use embryo transfer from selected donor mares"
+    },
+    {
+      "name": "MOET",
+      "description": "use multiple ovulation and embryo transfer with intensified donor selection"
+    }
+  ],
+  "selection_strategies": [
+    "natural_reproduction: retain the baseline mare reproduction pathway",
+    "embryo_transfer: use embryo transfer from selected donor mares",
+    "MOET: use multiple ovulation and embryo transfer with intensified donor selection"
+  ],
+  "primary_metric": "discounted profit",
+  "secondary_metrics": [
+    "genetic gain",
+    "generation interval",
+    "technology cost"
+  ],
+  "trait": "German horse aggregate breeding objective",
+  "species": "German sport horses",
+  "breeding_program_type": "horse breeding with optional embryo transfer or multiple ovulation and embryo transfer",
+  "simulation_engine": "ZPLAN+",
+  "simulation_horizon": "ZPLAN+ investment period",
+  "replication": "deterministic gene-flow calculation",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "natural_reproduction",
+      "embryo_transfer",
+      "MOET"
+    ],
+    "auxiliary_axes": [
+      "reproductive technology",
+      "mare selection stage",
+      "technology cost"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "program scale of approximately 13,500 foals",
+      "consistent breeding objective"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "discounted profit for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

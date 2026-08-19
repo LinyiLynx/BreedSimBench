@@ -1,0 +1,17 @@
+{
+  "schema_version": "breedsimbench.case.v1",
+  "case_id": "APSIM-QU-GENE.Chapman2003.case01_dryland_strategy",
+  "software": "APSIM-QU-GENE",
+  "study_id": "Chapman2003",
+  "case_dir": "case01_dryland_strategy",
+  "source_collection": "more_real_v2",
+  "original_case_id": "APSIM-QUGENE_Chapman2003_dryland_strategy",
+  "doi": "10.2134/agronj2003.9900",
+  "source_url": "https://doi.org/10.2134/agronj2003.9900",
+  "ai4b_v4_grade": "",
+  "table1_study_id": "",
+  "literature_answer_status": "NOT_TRANSCRIBED",
+  "quality_flag": "",
+  "original_engine": "APSIM-QU-GENE",
+  "granularity": "paper_level"
+}

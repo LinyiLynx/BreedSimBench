@@ -1,0 +1,58 @@
+{
+  "case_id": "AlphaSimR-MoBPS_Hassanpour2025_ea_wheat",
+  "objective": "For each of two wheat breeding programs, recommend a full set of breeding-program design-parameter values that maximizes the program's stated genetic-gain objective while staying within a fixed annual budget and satisfying all design constraints. Program 1 (wheat line, AlphaSimR) is optimized under two objectives handled separately: (a) genetic gain only, and (b) a balanced objective weighting genetic gain 80% and maintenance of genetic diversity 20%. Program 2 (wheat hybrid, MoBPS) is optimized for discounted genetic gain over 20 years (5% annual discount), averaged over the female and male sides.",
+  "decision_variable": "The full vector of breeding-program design parameters for each program: Program 1 (6 parameters) = {n_Cross, n_DH, n_PYT, n_AYT, n_EYT, n_ParentsReplace}; Program 2 (17 parameters) = {rep_TC2_YTf (binary), n_Crossf, n_Crossm, n_DHf, n_DHm, n_OBS1f, n_OBS1m, n_OBS2f, n_OBS2m, n_OBS3f, n_OBS3m, n_OBS1f_Share, n_OBS2f_Share, n_OBS3f_Share, n_OBS1m_Share, n_OBS2m_Share, n_OBS3m_Share}. Parameters are jointly optimized (they interact and trade off against one another under a fixed budget).",
+  "candidate_options": {
+    "program1_wheat_line_AlphaSimR": {
+      "n_Cross": "integer >=0, <=500 (initial range 50-150)",
+      "n_DH": "integer >=0, <= n_Cross (initial range 50-n_Cross)",
+      "n_PYT": "integer >=0, <=1000 (initial range 300-700)",
+      "n_AYT": "integer >=0, <= n_PYT (initial range 20-80)",
+      "n_EYT": "integer >=0, <= n_AYT (initial range 5-20)",
+      "n_ParentsReplace": "integer 0-50 (initial range 5-50)"
+    },
+    "program2_wheat_hybrid_MoBPS": {
+      "rep_TC2_YTf": "binary {0,1}",
+      "n_Crossf": "integer (initial range 50-150)",
+      "n_Crossm": "integer (initial range 50-150)",
+      "n_DHf": "integer (initial range 8000-12000)",
+      "n_DHm": "integer (initial range 8000-12000)",
+      "n_OBS1f": "integer (initial range 400-600)",
+      "n_OBS1m": "integer (initial range 400-600)",
+      "n_OBS2f": "integer (initial range 200-400)",
+      "n_OBS2m": "integer (initial range 200-400)",
+      "n_OBS3f": "integer >=15 (initial range 15-50)",
+      "n_OBS3m": "integer >=15 (initial range 15-50)",
+      "OBS_shares_female": "n_OBS1f_Share + n_OBS2f_Share + n_OBS3f_Share = 0.8, each in [0,1]",
+      "OBS_shares_male": "n_OBS1m_Share + n_OBS2m_Share + n_OBS3m_Share = 0.8, each in [0,1]"
+    }
+  },
+  "selection_strategies": "Program 1: rapid recurrent genomic selection (GS) applied at the DH stage; parents recycled on DH-stage GEBV. Program 2: two-part-style hybrid program with recurrent GS for population improvement plus product development; marker-assisted selection (MAS) on 15% of true QTL positions at headrows; selection on per-se performance (RD) and predicted/observed general combining ability (GCA) for GY and PC through the OBS/testcross stages; parents recycled from OBS1/OBS2/OBS3 cohorts (20% new material per year). Across-design optimization is performed by an evolutionary algorithm (mutation/recombination of design parameters with budget rescaling and parameter linking) wrapped around the stochastic simulator; each design is scored from replicate simulations.",
+  "primary_metric": "Genetic gain over a 20-year horizon (Program 1: genetic gain in DH-stage breeding values; Program 2: discounted genetic gain averaged over female and male sides, 5% annual discount), estimated from 100 independent simulation replicates of the recommended design.",
+  "secondary_metrics": [
+    "Program 1: genetic variance / genetic diversity retained at the DH stage (used directly in objective (b))",
+    "Program 2: genetic diversity measured as share of heterozygous markers over 20 years",
+    "Program 2: per-stage selection intensity (i) and per-step genetic gain (delta-G)",
+    "convergence of the evolutionary algorithm (objective-function value across iterations)"
+  ],
+  "trait": "Program 1: a quantitative yield trait (genetic gain and genetic variance of DH-line breeding values). Program 2: three traits -- grain yield (GY; hybrid trait, index weight 3 units/genetic-SD), protein content (PC; weight 1), recessive disease (RD; weight 1) -- each with separate per-se and cross realizations; genetic mean 100 and genetic variance 10 in generation 1.",
+  "species": "Bread wheat (Triticum aestivum). Program 2 genome: 21 chromosomes, 1.43 Morgan each, 1,000 bi-allelic SNPs per chromosome; 300 additive + 30 dominant QTLs per subtrait.",
+  "breeding_program_type": "Program 1: recurrent genomic-selection wheat LINE (inbred/DH) breeding program. Program 2: two-part-style wheat HYBRID breeding program (parallel female and male pools; population-improvement + product-development components). Both are re-optimized from a realistic baseline under a fixed annual budget.",
+  "simulation_engine": "Two backends under one optimization framework: Program 1 simulated with AlphaSimR v1.5.3 (R); Program 2 simulated with MoBPS v1.11.64 (R). Across-design optimization by an evolutionary-algorithm pipeline (stochastic simulation + EA; Hassanpour et al. 2024), distributed with Snakemake v7.21.0 over SLURM. The framework is backend-simulator-agnostic.",
+  "simulation_horizon": "20 years of breeding for both programs. Program 1: 150 EA iterations, ~1 min / 0.5 GB per simulation. Program 2: EA run to visual convergence (no fixed iteration count), ~40 min / 8 GB per simulation.",
+  "replication": "100 independent simulation runs used for the final assessment of each recommended design (and of each baseline). EA initialization used 1000 candidate designs (Program 1) and 2000 candidate designs (Program 2).",
+  "scenario_count": 3,
+  "scenario_definition": "Three optimization scenarios across the two programs: (1) Program 1 wheat line, objective = genetic gain only; (2) Program 1 wheat line, objective = 0.8*gain + 0.2*diversity; (3) Program 2 wheat hybrid, objective = discounted 20-year genetic gain averaged over female and male sides. Each scenario optimizes its full design-parameter vector against a fixed budget (504,000 $ for Program 1; 2,363,550 $ for Program 2) and is compared to the corresponding realistic baseline scheme.",
+  "constraints_and_assumptions": [
+    "Program 1 budget (per cycle): n_Cross*60 + n_Cross*n_DH*45 + n_PYT*100 + n_AYT*750 + n_EYT*1000 <= 504000.",
+    "Program 1 constraints: n_Cross >= n_DH; n_PYT >= n_AYT >= n_EYT; n_Cross <= 500; n_PYT <= 1000; n_ParentsReplace <= 50; all >= 0.",
+    "Program 1 baseline (Bancic et al. 2024, GS-constrained): n_Cross=100, ~89 DH/cross (~8900 DH), n_PYT=500, n_AYT=50, n_EYT=10, 20% of 50 parents replaced per cycle; total 504,000 $/cycle (~80% spent in Year 2 on DH generation + genotyping).",
+    "Program 2 budget: (n_Crossf+n_Crossm)*30 + (n_DHf+n_DHm)*80 + (n_OBS1f+n_OBS1m)*620 + (n_OBS2f+n_OBS2m)*240 + n_OBS3m*490 + n_OBS3f*(490+50*rep_TC2_YTf) <= 2,363,550.",
+    "Program 2 constraints: n_OBS3f>=15 and n_OBS3m>=15; OBS shares sum to 0.8 per side (=> 20% new material per year each side); continuous vars >= 0; rep_TC2_YTf in {0,1}.",
+    "Program 2 baseline: 100 crosses/side, 10,000 DH/side (100 DH/cross), OBS1=500/side, OBS2=300/side, OBS3=30/side; recycling 60/10/10 (%) from OBS3/OBS2/OBS1 + 20% new; rep_TC2_YTf performed.",
+    "Program 2 genome/traits: 21 chr x 1000 SNP (1.43 M each); GY/PC/RD with per-se and cross realizations; per-se-vs-cross correlations 0.2 (PC) / 0.1 (RD); GY-PC cross correlation -0.6; 10 environments with GxE via Kronecker product (environment correlations 0.6-0.8); MAS on 15% of QTL positions; index weights GY=3, PC=1, RD=1 per genetic-SD; genetic mean 100, variance 10 at generation 1.",
+    "Both objectives are estimated by stochastic simulation (no closed form). Genetic gain measured over 20 years. Diversity component in Program 1 uses 20*sqrt(genetic variance) scaled 80/20 with gain.",
+    "Evolutionary-algorithm operators include budget rescaling of cost-linked parameters and 'linked' mutations (e.g., n_Cross x n_DH preserved in Program 1; OBS shares summing to 0.8 in Program 2), with halved mutation rates on linked parameters."
+  ],
+  "expected_output": "For each of the three scenarios: a recommended full set of design-parameter values that satisfies the budget and constraints, together with the reasoning (which trade-offs are made -- e.g., number of crosses vs DH per cross, early vs late yield-trial investment, parent turnover rate, and for the hybrid program whether the second female testcross yield trial is retained -- and why they should improve the objective at equal budget). For Program 1, provide both the gain-only and the balanced (gain+diversity) designs and explain how the design changes when 20% weight is placed on diversity. Include a brief statement of confidence and what would change the recommendation (different budget or objective weights)."
+}

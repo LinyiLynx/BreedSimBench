@@ -1,0 +1,34 @@
+Breeding-program decision: mate allocation after genomic truncation selection
+Species or population: laying hens
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+After genomic truncation selection with 120 sires, does minimizing progeny inbreeding through optimized mate allocation improve terminal genetic gain over random mating when parental contributions remain equal?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: post_selection_mate_allocation_rule
+- Decision type: categorical
+- Unit: mating rule
+- Candidate levels:
+  - random_mating: Randomly pair the selected GTS parents.
+  - minimize_progeny_inbreeding: Use optimized pairing to minimize coancestry between mates while retaining equal contributions (GTSMF).
+- Direction: maximize
+- Primary endpoint: terminal_genetic_gain; mean across biological simulation replicates; selection candidates in the last evaluation generation; year 30, after the 20-year evaluation period
+- Endpoint unit: burn-in terminal genetic standard deviations
+- Simulation horizon: 10-year shared burn-in followed by 20 years of genomic selection (30 years total).
+
+Common candidate-invariant conditions:
+- Use genomic truncation selection based on ssGBLUP for both candidates.
+- Select 1,080 females and 120 males and give selected parents equal contributions.
+- Vary only the pairing algorithm after selection.
+- Keep genome, trait, annual candidate cohorts and stochastic seeds matched.
+- Evaluate ten biological simulation replicates.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.

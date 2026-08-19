@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Sabadin2022.case01_gs_stage_policy_n48",
+  "publication_id": "AlphaSimR_Sabadin2022",
+  "atomic_case_number": 1,
+  "atomic_question_slug": "gs_stage_policy_n48",
+  "grade": "B",
+  "grade_reason": "The biological state is representable, but the winning GSF2SF4 program requires exact within-family F2 GEBV selection. The capability matrix currently has no AlphaSimPy runtime package for sel.within_family, although the kernel records one-generation parent identities and can support a reusable exact handler; this is therefore B rather than C.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.935885/full",
+  "doi": "10.3389/fpls.2022.935885",
+  "model_input_answer_withheld": true,
+  "candidate_count": 4,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 1,
+  "literature_answer_status": "QUALITATIVE_CONCLUSION",
+  "literature_scenario_statuses": []
+}

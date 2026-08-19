@@ -1,0 +1,67 @@
+{
+  "case_id": "Blib_Zhang2022_hybrid_testers",
+  "objective": "Choose testers that maximize the efficiency of selecting new inbred lines for hybrid performance.",
+  "decision_variable": "tester identity or tester construction rule",
+  "candidate_options": [
+    {
+      "name": "elite_single_line_tester",
+      "description": "use an elite inbred from the opposite heterotic group as tester"
+    },
+    {
+      "name": "broad_base_tester",
+      "description": "use a broader genetic tester representing the opposite pool"
+    },
+    {
+      "name": "contrasting_tester",
+      "description": "choose a tester with contrasting allele composition"
+    }
+  ],
+  "selection_strategies": [
+    "elite_single_line_tester: use an elite inbred from the opposite heterotic group as tester",
+    "broad_base_tester: use a broader genetic tester representing the opposite pool",
+    "contrasting_tester: choose a tester with contrasting allele composition"
+  ],
+  "primary_metric": "hybrid breeding efficiency",
+  "secondary_metrics": [
+    "combining-ability response",
+    "selected-line genetic value",
+    "tester discrimination"
+  ],
+  "trait": "hybrid performance with additive, dominance, and optional epistatic effects",
+  "species": "hybrid crop model such as maize",
+  "breeding_program_type": "two-heterotic-group hybrid breeding with tester choice",
+  "simulation_engine": "Blib / ISB-B4H",
+  "simulation_horizon": "hybrid breeding cycles in Blib case study IV",
+  "replication": "simulation runs reported for the application module",
+  "scenario_count": 3,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "elite_single_line_tester",
+      "broad_base_tester",
+      "contrasting_tester"
+    ],
+    "auxiliary_axes": [
+      "tester type",
+      "genetic model",
+      "heterotic group"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "two heterotic groups with 50 inbred parents each",
+      "ISB-B4H hybrid-development topology"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "hybrid breeding efficiency for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

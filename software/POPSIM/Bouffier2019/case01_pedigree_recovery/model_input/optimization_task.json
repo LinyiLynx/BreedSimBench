@@ -1,0 +1,74 @@
+{
+  "case_id": "POPSIM_Bouffier2019_pedigree_recovery",
+  "objective": "Choose a mating and pedigree-recovery strategy that balances gain, cost, and diversity.",
+  "decision_variable": "mating design, use of partial paternity reconstruction, and diversity constraint",
+  "candidate_options": [
+    {
+      "name": "controlled_double_pair",
+      "description": "use controlled pair mating with known pedigree"
+    },
+    {
+      "name": "optimal_contribution_controlled",
+      "description": "apply optimal contribution with controlled crosses"
+    },
+    {
+      "name": "polymix_partial_pedigree",
+      "description": "use polymix mating and reconstruct part of the paternal pedigree"
+    },
+    {
+      "name": "open_pollinated_partial_pedigree",
+      "description": "use open pollination with partial pedigree reconstruction"
+    }
+  ],
+  "selection_strategies": [
+    "controlled_double_pair: use controlled pair mating with known pedigree",
+    "optimal_contribution_controlled: apply optimal contribution with controlled crosses",
+    "polymix_partial_pedigree: use polymix mating and reconstruct part of the paternal pedigree",
+    "open_pollinated_partial_pedigree: use open pollination with partial pedigree reconstruction"
+  ],
+  "primary_metric": "cumulative genetic gain",
+  "secondary_metrics": [
+    "effective population size",
+    "coancestry",
+    "mating and genotyping cost"
+  ],
+  "trait": "forest-tree quantitative breeding value",
+  "species": "maritime pine and Eucalyptus nitens",
+  "breeding_program_type": "forest-tree recurrent breeding with controlled, polymix, or open pollination",
+  "simulation_engine": "POPSIM",
+  "simulation_horizon": "5 recurrent cycles",
+  "replication": "100 stochastic replicates",
+  "scenario_count": 4,
+  "scenario_definition": {
+    "base_candidate_factor": [
+      "controlled_double_pair",
+      "optimal_contribution_controlled",
+      "polymix_partial_pedigree",
+      "open_pollinated_partial_pedigree"
+    ],
+    "auxiliary_axes": [
+      "species",
+      "mating design",
+      "pedigree recovery rate",
+      "diversity constraint"
+    ],
+    "count_semantics": "scenario_count is the minimum number of base candidate strategies; expand the factorial only when levels for auxiliary axes are recovered from the source"
+  },
+  "constraints_and_assumptions": {
+    "fixed_design": [
+      "common base population within species",
+      "matched selection intensity and cycle count"
+    ],
+    "candidate_comparability": "Use common random numbers or matched starting states where the backend permits.",
+    "missing_parameter_policy": "Mark unresolved source parameters explicitly and run sensitivity analysis; do not fabricate a paper-specific value.",
+    "source_fidelity": "This is a backend-neutral design abstraction. Reproduction-grade work must recover exact parameters from the primary publication.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "cumulative genetic gain for every candidate strategy",
+    "all secondary metrics with units, population identity, and measurement time",
+    "uncertainty across replicates or a clear deterministic-calculation label",
+    "feasibility, resource, fidelity, and approximation diagnostics",
+    "an evidence-backed recommendation without using reviewer-only literature outcomes"
+  ]
+}

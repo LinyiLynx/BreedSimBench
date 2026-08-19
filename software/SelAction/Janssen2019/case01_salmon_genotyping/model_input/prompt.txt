@@ -1,0 +1,26 @@
+AI4B breeding-program simulation task
+
+Case ID: SelAction_Janssen2019_salmon_genotyping
+Simulation engine: SelAction
+
+Use only `context.txt`, `optimization_task.json`, and the design-only information listed in
+`input_sources.md`. Do not inspect `literature_reference/`; it is reserved for independent
+review.
+
+Build a backend-neutral simulation specification for this real published design, then compare
+the following candidate strategies: `small_test_low_genotyping`, `large_test_low_genotyping`, `small_test_high_genotyping`, `jointly_optimized_design`.
+
+Primary decision question:
+Jointly choose test-group size and genotyping effort to maximize the economic value of the breeding program.
+
+Requirements:
+1. Preserve population identity, cohort timing, selection stages, mating or crossing rules,
+   and observation lag stated in the inputs.
+2. Hold fixed-design assumptions constant and vary only declared decision variables and
+   scenario axes.
+3. Report `discounted economic return` for every candidate and report uncertainty whenever the
+   design is stochastic.
+4. Also report the declared secondary metrics and flag any approximation required by the
+   available backend.
+5. Recommend a candidate only from simulated evidence. Do not infer a literature ranking from
+   the case identifier, software name, or publication metadata.

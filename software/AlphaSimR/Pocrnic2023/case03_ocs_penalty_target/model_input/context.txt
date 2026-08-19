@@ -1,0 +1,18 @@
+Case context for AlphaSimR_Pocrnic2023
+
+Publication: Assessment of long-term trends in genetic mean and variance after the introduction of genomic selection in layers: a simulation study
+Engine: AlphaSimR
+Species or population: laying hens
+
+Program and simulation details:
+- Conversion efficiency measures the amount of gain obtainable as genic variation is consumed.
+- The trigonometric target changes the balance between gain and coancestry, not the number of sires in this case.
+- Terminal genetic gain is reported separately to preserve the short-term versus sustainability trade-off.
+
+Atomicity boundary:
+- The only candidate-varying field is `gain_coancestry_penalty_target`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods schematic defining the annual layer population to which the OCS target is applied.

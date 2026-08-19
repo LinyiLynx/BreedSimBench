@@ -1,0 +1,38 @@
+CASE DESIGN CONTEXT
+
+case_id: QuLine_Wang2005_wheat_parent_selection
+engine: QuLine
+species_or_population: wheat
+breeding_program_type: quality breeding through parent choice and multigeneration line selection
+trait: wheat end-use quality controlled by known genes and quantitative background
+simulation_horizon: one complete line-development pathway
+replication_semantics: simulation runs reported in the article
+
+DECISION
+parental combination and use of known gene information
+
+CANDIDATE STRATEGIES
+- phenotype_only_parent_choice: choose parents using phenotype and pedigree without explicit target-gene states
+- gene_informed_parent_choice: choose parents using known quality-gene information and simulated segregation
+- target_genotype_cross_ranking: rank crosses by simulated probability of recovering the desired multilocus genotype
+
+SCENARIO AXES
+- parental cross
+- gene-information use
+- selection intensity
+
+FIXED DESIGN
+- same target genotype across candidate crosses
+- QuLine segregation and selection process
+
+METRICS
+- primary: probability of recovering the target quality genotype
+- expected breeding value of selected lines
+- population size required
+- selection cycles
+
+EVIDENCE BOUNDARY
+- This context contains design semantics only.
+- It contains no copied outcome value, winning strategy, author recommendation, or candidate
+  ranking.
+- Parameters not explicitly present here are unresolved rather than silently invented.

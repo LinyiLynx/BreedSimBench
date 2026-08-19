@@ -1,0 +1,49 @@
+TASK: Design a laying-hen (layer chicken) breeding program that maximizes genetic gain per unit of
+time while keeping the rate of inbreeding low, using the MoBPS breeding-simulation software.
+
+You are given a typical commercial layer breeding program (following Sitzenstock et al. 2013) that
+selects males and females on a multi-trait economic index and reproduces them each cycle. Genomic
+information (genotyping + genomic breeding-value estimation) can raise selection accuracy and allows
+animals to be selected younger, which shortens the generation interval. But every gain lever has a
+cost: shortening the generation interval and selecting females on estimated breeding values both
+tend to raise the rate of inbreeding, and genotyping large numbers of hens is expensive. Your job is
+to choose the combination of design levers that gives the best sustainable balance of genetic gain
+versus inbreeding.
+
+DECISION LEVERS (choose a coordinated strategy across these)
+  1. GENERATION-INTERVAL STRUCTURE. How to set the generation interval:
+     (a) the reference interval for both sexes;
+     (b) halve the interval for MALES ONLY, using two time-shifted subpopulations that exchange young
+         males (females keep the long interval and their own phenotypes at selection);
+     (c) halve the interval for BOTH males and females (females selected before own phenotypes exist).
+  2. FEMALE SELECTION METHOD. How female selection candidates are evaluated:
+     phenotype only; pedigree-based BLUP EBV; single-step genomic BLUP (ssGBLUP); or genomic BLUP
+     (GBLUP). (Males are always evaluated by an EBV method; the male method is paired with the
+     genotyping choice below.)
+  3. GENOTYPING STRATEGY. Which cohorts to genotype each generation:
+     only male selection candidates; males plus the selected females; males plus an equal number of
+     RANDOM female candidates; or all males and all female selection candidates.
+  4. INBREEDING MANAGEMENT. Whether to apply optimum-contribution selection (OCS) to constrain
+     kinship when choosing which selected animals contribute, and how many female selection
+     candidates to keep when housing capacity is limited.
+
+OBJECTIVE
+Recommend a coordinated breeding-program design (a choice across levers 1-4) that MAXIMIZES genetic
+gain per unit of time while keeping the rate of inbreeding per year as low as possible - i.e. that
+gives the best ratio of genetic gain to inbreeding (the most sustainable program). Explain the
+trade-offs: how genomic vs pedigree vs phenotypic evaluation of females shifts gain and inbreeding;
+how much of the female-side benefit comes from genotyping more hens; when halving the generation
+interval on the male side is preferable to halving it for both sexes; what happens when housing
+capacity (and thus the number of female candidates) is constrained; and what OCS adds.
+
+WHAT TO DELIVER
+  - A recommended design across the four levers (generation-interval structure; female selection
+    method; genotyping strategy; use of OCS and treatment of housing/candidate numbers).
+  - The reasoning: how each lever moves genetic gain, inbreeding rate, and the gain-to-inbreeding
+    ratio, and where the useful compromises lie.
+  - How the recommendation would change if the breeder weighted short-term genetic gain more heavily,
+    or weighted long-term diversity / low inbreeding more heavily, or faced a hard limit on housing
+    capacity or genotyping budget.
+
+The simulator, breeding-program structure, trait model, scenario design space, and evaluation metrics
+are specified in context.txt. Two scheme diagrams are provided (image_01.png, image_02.png).

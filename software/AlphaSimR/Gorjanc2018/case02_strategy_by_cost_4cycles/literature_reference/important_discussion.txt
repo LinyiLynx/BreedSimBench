@@ -1,0 +1,12 @@
+A large unconstrained candidate and parent population lets truncation match OCS raw gain, while OCS remains more diversity-efficient.
+
+[constrained_4cycles] four cycles under constrained annual genotyping cost
+Status: REPORTED_EXACT
+TwoPartOCS is the strict winner with mean 15.5; it is approximately 78% above TS and 15% above TS+.
+Caveat: The two truncation endpoint means are not transcribed.
+
+[unconstrained_4cycles] four cycles under unconstrained genotyping cost
+Status: REPORTED_TIE_AT_PUBLISHED_PRECISION
+TwoPartTS+ and TwoPartOCS form the top set at the reported mean of 18.2.
+Caveat: OCS wins the secondary efficiency metric, but that does not break the primary raw-gain tie.
+Caveat: No formal equivalence test was reported.

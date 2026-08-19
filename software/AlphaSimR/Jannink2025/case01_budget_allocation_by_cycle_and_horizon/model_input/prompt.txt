@@ -1,0 +1,55 @@
+Breeding-program decision: allocate a fixed budget across cycles and program horizons
+Species or population: generic clonal crop
+
+Required design image input: `fig1.jpg`.
+Use every supplied image only as a methods diagram for the declared breeding-program topology; it contains no decision answer.
+
+Scientific question:
+For each declared combination of population-improvement cycling rate and target year, what annual budget allocation across PIC, SPN, PYT and AYT maximizes expected gain in the four VET-bound clones?
+
+Authoritative optimization request:
+- Decision mode: benchmark_ranking
+- Decision variable: budget_allocation_vector
+- Decision type: structured
+- Unit: fraction
+- Structured decision domain:
+  - components: PIC, SPN, PYT, AYT
+  - bounds: each allocation fraction is between 0 and 1
+  - simplex: PIC + SPN + PYT + AYT = 1
+  - feasibility: the allocation must fund a valid decreasing-entry SPN-to-PYT-to-AYT pipeline and four clones for VET
+- Evaluation scenarios (score each independently):
+  - one_cycle_year6: one PIC cycle per year; target year 6
+    - Run one population-improvement cycle per year.
+    - Optimize and adjudicate gain at target year 6.
+  - one_cycle_year12: one PIC cycle per year; target year 12
+    - Run one population-improvement cycle per year.
+    - Optimize and adjudicate gain at target year 12.
+  - two_cycles_year6: two PIC cycles per year; target year 6
+    - Run two population-improvement cycles per year.
+    - Optimize and adjudicate gain at target year 6.
+  - two_cycles_year12: two PIC cycles per year; target year 12
+    - Run two population-improvement cycles per year.
+    - Optimize and adjudicate gain at target year 12.
+- Direction: maximize
+- Primary endpoint: expected_vet_clone_gain; expected difference in mean genotypic value; four variety candidates advanced from AYT to VET; target years 6 and 12 after initiation of genomic selection, adjudicated separately by scenario
+- Endpoint unit: genotypic-value units
+- Simulation horizon: Eight burn-in years followed by genomic selection through target year 12, with required measurements at years 6 and 12.
+- Measurement schedule: [6, 12]
+
+Common candidate-invariant conditions:
+- Fix the annual program budget at 44,286 declared cost units and optimize fractions rather than changing the total.
+- Use a large-program clonal PIC feeding the SPN, PYT and AYT variety-development stages, with four clones advanced from AYT to VET each year. Before reallocating the budget, the reference scale is 800 PIC progeny, 800 SPN entries, 140 PYT entries and 24 AYT entries; these entry counts may change only as the direct, cost-accounted consequence of the allocation vector.
+- Generate candidate-invariant founder genomes for a species with seven chromosomes and historical effective population size 500, with 100 QTL and 200 observed markers per chromosome. Use founder total genetic variance 40, genotype-by-year variance 15, genotype-by-location variance 10 and genotype-by-year-by-location variance 5. Keep the GxE variances fixed over the simulation while allowing genetic variance to respond to selection and drift.
+- Use an additive-dominance-epistatic trait: dominance-degree mean 0, dominance-degree variance 0.01 and relative additive-by-additive epistasis 0.5. Scale the complete founder genetic value, rather than only the additive component, to total variance 40.
+- Run eight candidate-invariant cycles of multistage phenotypic selection before the first genomic-selection year, then clone the complete checkpoint for all allocation evaluations within a replicate.
+- Use optimal-contribution selection with target effective size 20 in the PIC.
+- Train genomic prediction from the preceding three years of variety-development phenotypes.
+- Charge 10 units for generating and genotyping each PIC progeny. For a new VDP clone charge 2 units for clone preparation, 10 for whole-genome genotyping and 1.5 for quality-control genotyping; add 1.5 units per clone at each VDP stage for clone preparation and identity control. Use per-plot costs SPN=5, PYT=20 and AYT=30, with SPN one replicate at one location, PYT one replicate at two locations, and AYT two replicates at three locations. Keep these costs, replication counts and location counts fixed.
+- Convert fractions into feasible integer stage sizes deterministically. Require at least one more entry at every earlier VDP stage than at its following stage, retain exactly four AYT-to-VET clones, account for the whole annual budget without candidate-dependent hidden costs, and record any indivisible remainder.
+
+Required response:
+1. Realize only the declared decision variable; keep every fixed condition identical.
+2. Estimate the primary endpoint with the declared stochastic replication design.
+3. Rank or optimize according to the primary endpoint and report uncertainty.
+4. Report secondary diagnostics separately; do not use them to silently replace the primary endpoint.
+5. Return one separately identified result for every declared evaluation scenario; do not collapse conditional rankings into one global winner.

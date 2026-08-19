@@ -1,0 +1,85 @@
+BACKGROUND AND SIMULATION SPECIFICATION
+(Model INPUTS only. No results, rankings, or author recommendations are included here.)
+
+NOTE ON SOURCE SCOPE: This model-input package is built from the abstract and publicly available
+bibliographic/descriptive information of the source publication (the full text is a 2004 non-open-access
+journal article; see source/source_manifest.md). Some fine-grained numeric design parameters were not
+recoverable from the abstract and are listed under "Missing information" in the case overview.
+
+================================================================
+1. OBJECTIVE OF THE BREEDING PROGRAM
+================================================================
+A forest-tree breeding program works with TWO related outcrossing tree species and wants to produce
+improved HYBRID material between them. The goal is to choose the breeding strategy that maximizes genetic
+gain per unit TIME in a COST-EFFECTIVE way. Because tree breeding cycles are long and expensive, both the
+rate of gain and the cost/time to achieve it matter. The best strategy is expected to depend on the
+underlying genetic architecture, so the program needs a recommendation that is conditional on the genetic
+structure.
+
+================================================================
+2. SIMULATION ENGINE
+================================================================
+The study uses a bespoke stochastic forest-tree breeding simulator developed by the authors, referred to in
+their companion methods paper as "XSIM" (Kerr, Dieters, Tier and colleagues, 2004). IMPORTANT: this is a
+2004 forest-genetics simulation program and is NOT the same tool as the later (2015) "XSim" animal-breeding
+simulator; the shared name is coincidental. The simulator generates two related outcrossing tree species
+with a settable genetic correlation between parental (pure-species) and hybrid performance, and performs
+BLUP evaluation across the ancestral generations and progeny of both parents and the hybrid.
+
+================================================================
+3. GENETIC MODEL (simulated)
+================================================================
+- Two related outcrossing tree species plus their interspecific hybrid.
+- A settable GENETIC CORRELATION between pure-species performance and hybrid performance, independently in
+  each species (this correlation governs how well selection in the pure species translates into hybrid
+  gain). The study explores a range of these correlations, including values of 0 and positive values in
+  one or both species.
+- The total genetic variance is partitioned into ADDITIVE and NON-ADDITIVE (dominance, and in some
+  scenarios epistatic) components; the study explores a range of proportions of additive vs. dominance
+  variance.
+- Evaluation is by BLUP using information from ancestral generations and the progeny of both pure species
+  and the hybrid.
+
+================================================================
+4. CANDIDATE STRATEGIES (the decision variable)
+================================================================
+Four hybrid-breeding strategies are compared:
+
+  RRS    - Conventional reciprocal recurrent selection: each species is selected based on the performance of
+           its hybrid progeny with the other species; selected pure-species parents are recombined each cycle.
+
+  RRS-SF - Reciprocal recurrent selection WITH forward selection: adds within-family/individual (forward)
+           selection so that selected candidates can be used as parents sooner, roughly HALVING the
+           generation interval relative to conventional RRS (gain per unit time is favoured at some cost to
+           per-cycle accuracy).
+
+  SYN    - Synthetic-species strategy: rather than maintaining two separately improved species, form and
+           recurrently improve a synthetic/composite population that combines the two species.
+
+  PSS    - Pure-species selection: improve each pure species by recurrent (within-species) selection and
+           cross the improved pure species to make the hybrid, WITHOUT reciprocal recurrent selection.
+
+================================================================
+5. SCENARIO GRID (genetic structures explored)
+================================================================
+Each strategy is evaluated across a range of GENETIC STRUCTURES, defined by combinations of:
+  (a) the pure-species <-> hybrid genetic correlation in each of the two species (spanning zero and
+      positive correlations), and
+  (b) the proportion of additive vs. dominance (and, where modelled, epistatic) variance.
+The purpose is to see how the ranking of the four strategies changes as the genetic architecture changes.
+
+================================================================
+6. METRIC
+================================================================
+- Genetic gain per unit TIME, assessed for COST-EFFECTIVENESS (gain relative to the time and cost of the
+  program). Strategies that shorten the generation interval (e.g. RRS-SF) or that better capture available
+  genetic variance can differ substantially in gain-per-time and cost-effectiveness depending on the
+  genetic structure.
+
+================================================================
+7. WHAT THE PROGRAM NEEDS FROM AI4B
+================================================================
+Given the above, evaluate the four candidate strategies across the range of genetic structures and
+recommend which strategy (or ranked ordering) the program should adopt, EXPRESSED AS A FUNCTION OF THE
+GENETIC STRUCTURE (pure-species<->hybrid correlations and additive vs. dominance variance proportions).
+Identify the fallback strategy where the top choice is not cost-effective, and describe the key trade-offs.

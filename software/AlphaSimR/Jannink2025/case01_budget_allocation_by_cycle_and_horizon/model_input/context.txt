@@ -1,0 +1,24 @@
+Case context for AlphaSimR_Jannink2025
+
+Publication: Insight into a two-part plant breeding scheme through Bayesian optimization of budget allocations
+Engine: AlphaSimR
+Species or population: generic clonal crop
+
+Program and simulation details:
+- Final-paper Figure 1 defines the two-part program: the recurrent PIC supplies candidates to SPN, PYT and AYT, and VDP phenotypes feed information back to the PIC.
+- The four allocation components form one intrinsically coupled decision and therefore must not be split into scalar cases.
+- PIC cycling rate and target year are evaluation conditions; every condition requires an independently optimized and adjudicated allocation.
+- The primary endpoint compares the mean of the four clones sent to VET with the PIC population mean at the start of the first genomic-selection year.
+
+Atomicity boundary:
+- The only candidate-varying field is `budget_allocation_vector`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Evaluation-scenario boundary:
+- This one decision question has 4 predeclared condition scenarios.
+- The scenario matrix is not an additional decision variable and must not be optimized.
+- Produce and label an independent answer for every scenario.
+
+Image interpretation:
+- `fig1.jpg`: Final-paper Figure 1 methods schematic of the PIC, SPN, PYT and AYT two-part breeding program and information feedback.

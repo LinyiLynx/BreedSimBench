@@ -1,0 +1,60 @@
+{
+  "schema_version": "ai4b.atomic_optimization_task.v1",
+  "case_id": "AlphaSimR_Sadoun2021.case06_annual_program_budget",
+  "objective": "Across the publication's balanced strategy, lambda, heritability and QTL-sampling blocks, does an average annual budget of EUR1.5 million or EUR3 million maximize marginal terminal genetic gain?",
+  "decision_variable": "average_annual_program_budget",
+  "decision_variable_definition": {
+    "id": "average_annual_program_budget",
+    "type": "categorical",
+    "unit": "million EUR per year",
+    "description": "Average annual operating budget propagated through the source cost model."
+  },
+  "primary_metric": "terminal_genetic_gain; balanced marginal mean across the source factorial; 200 best lines selected at the final step of cycle 3; end of cycle 3, year 15",
+  "primary_metric_definition": {
+    "id": "terminal_genetic_gain",
+    "statistic": "balanced marginal mean across the source factorial",
+    "population": "200 best lines selected at the final step of cycle 3",
+    "measurement_time": "end of cycle 3, year 15",
+    "direction": "maximize",
+    "unit": "true-breeding-value units above the reference mean"
+  },
+  "secondary_metrics": [
+    "feasible cross and progeny counts",
+    "operation-level cost allocation",
+    "genetic diversity retained"
+  ],
+  "trait": "simulated winter-wheat quantitative trait",
+  "species": "winter bread wheat (Triticum aestivum L.)",
+  "breeding_program_type": "budget-constrained doubled-haploid winter-wheat variety-development program",
+  "simulation_engine": "AlphaSimR-family custom R pipeline",
+  "simulation_horizon": "Three five-year breeding cycles (15 years).",
+  "replication": "20 independently sampled QTL architectures times 10 Mendelian replicates per elemental scenario",
+  "evaluation_scenario_count": 1,
+  "constraints_and_assumptions": {
+    "fixed_conditions": [
+      "Apply each annual budget through the publication's operation-level cost equations.",
+      "Retain balanced PS/GPS/GPSopt strategy, resource-allocation, lambda, heritability and 20 QTL-sampling blocks.",
+      "Use the source genotyping-cost blocks exactly as included in the budget marginal analysis.",
+      "Keep stochastic draws matched within every source-defined block.",
+      "Do not treat the marginal comparison as one homogeneous strategy cell."
+    ],
+    "candidate_effect_boundary": "Only average_annual_program_budget may differ among candidates or optimizer evaluations.",
+    "answer_withheld": true
+  },
+  "expected_output": [
+    "primary endpoint estimate with uncertainty",
+    "ranking or optimum for the declared decision variable",
+    "candidate-invariance and decision-causality checks"
+  ],
+  "candidate_options": [
+    {
+      "id": "EUR1p5M",
+      "description": "Average annual budget of EUR1.5 million."
+    },
+    {
+      "id": "EUR3M",
+      "description": "Average annual budget of EUR3 million."
+    }
+  ],
+  "candidate_count": 2
+}

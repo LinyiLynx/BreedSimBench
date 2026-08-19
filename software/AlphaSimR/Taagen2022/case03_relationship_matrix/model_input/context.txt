@@ -1,0 +1,20 @@
+Case context for AlphaSimR_Taagen2022
+
+Publication: If it ain't broke, don't fix it: evaluating the effect of increased recombination on response to selection for wheat breeding
+Engine: AlphaSimR
+Species or population: bread wheat (Triticum aestivum L.)
+
+Program and simulation details:
+- GW relationships are calculated from the declared genome-wide SNP marker panel.
+- CV relationships are calculated directly from the declared causal-variant genotypes.
+- The two relationship matrices are evaluated over the same fixed map-type and QTL-definition blocks.
+
+Atomicity boundary:
+- The only candidate-varying field is `genomic_relationship_matrix_source`.
+- Common and scenario-specific conditions are candidate-invariant within each comparison.
+- Other factors studied by the publication belong to separate atomic cases.
+
+Image interpretation:
+- `fig1.jpg`: Figure 1 methods workflow defining marker and QTL sampling, training-population creation and genomic selection.
+- `fig2.jpg`: Figure 2 methods schematic defining the predeclared enlarged genetic-map treatments.
+- All listed images are jointly required for this single scientific decision.

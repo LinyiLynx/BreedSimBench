@@ -1,0 +1,37 @@
+{
+  "case_id": "CustomFramework_Zhang2023_rrs_hybrid",
+  "objective": "Identify the decision-making combination - predictor x mating strategy x combining-ability criterion - that maximises the genetic gain of the hybrid progeny in a reciprocal-recurrent-selection (RRS) hybrid breeding program, and characterise how that recommendation depends on the simulator realism (transparent vs opaque) and on the broad-sense heritability of the phenotype.",
+  "decision_variable": "Decision-making strategy for RRS hybrid breeding, defined by three jointly chosen factors: (1) predictor used to estimate breeding values for selection {perfect, phenotypic, Bayesian}; (2) mating strategy pairing selected parents across the two heterotic pools {adjacent, complementary}; (3) genomic-selection / combining-ability criterion scoring the A x B cross GEBV matrix {GCA, SCA}.",
+  "candidate_options": [
+    "predictor: perfect | phenotypic | Bayesian (BayesA genomic prediction via BGLR)",
+    "mating_strategy: adjacent (rank pairing) | complementary (combine complementary favourable alleles)",
+    "combining_ability_criterion: GCA (row/column means of cross GEBV matrix) | SCA (row/column maxima, dominance-driven top performers)"
+  ],
+  "selection_strategies": "Within each RRS cycle: heterotic separation of founders into pools A and B; intra-population improvement and test-cross/hybrid selection of parents using the chosen predictor; parents paired by the chosen mating strategy; crosses scored and chosen by the chosen combining-ability criterion (GCA or SCA); the two updated pools are crossed and the top 100 hybrid offspring (population C) evaluated. Selection targets the hybrid-progeny breeding value (heterosis), so dominance effects are modelled explicitly rather than by plain truncation on additive values.",
+  "primary_metric": "genetic_gain_hybrid_progeny_C: average ground-truth GEBV of the top-100 hybrid offspring (population C) per RRS cycle minus the cycle-0 baseline, tracked over the programmed number of cycles, averaged across 100 replicates.",
+  "secondary_metrics": [
+    "trajectory of average GEBV of the two parental pools A and B and of hybrid progeny C over cycles",
+    "difference in genetic gain between the transparent and opaque simulators (magnitude and direction of any discrepancy between the two simulator regimes)",
+    "sensitivity of genetic gain to broad-sense heritability H2 (for phenotypic and Bayesian predictors)"
+  ],
+  "trait": "A single quantitative yield-type trait with both additive and dominance genetic effects (heterosis). True additive and dominance effects are assumed as ground truth; broad-sense heritability H2 of the phenotype is a controlled factor (0.2, 0.5, 0.8).",
+  "species": "Maize (Zea mays); hybrid breeding between two heterotic pools. Founder genotypes from a real panel of 369 maize inbred lines with a large genome-wide SNP set and a NAM-based recombination map.",
+  "breeding_program_type": "Reciprocal recurrent selection (RRS) hybrid-breeding program: two heterotic pools improved in parallel and crossed each cycle to produce hybrid progeny, run for multiple recurrent cycles.",
+  "simulation_engine": "Custom modular stochastic RRS hybrid-breeding simulation framework (Zhang & Wang, 2023); implements interchangeable simulation modules (heterotic separation, meiosis, genotyping, phenotyping) and decision modules (genomic prediction, genomic selection with mating and combining-ability criteria), plus the transparent/opaque simulator distinction and explicit dominance effects.",
+  "simulation_horizon": "Multiple recurrent RRS cycles per run (the source used T = 6 cycles); genetic gain measured relative to the cycle-0 baseline.",
+  "replication": "100 replicate simulations per experimental setting.",
+  "scenario_count": 24,
+  "scenario_definition": "The core factorial has scenario_count = 2 simulators (transparent, opaque) x 3 predictors (perfect, phenotypic, Bayesian) x 2 mating strategies (adjacent, complementary) x 2 combining-ability criteria (GCA, SCA) = 24 experiments. Each of the 24 is evaluated for the genetic gain of hybrid progeny C over the RRS cycles. A heritability sensitivity analysis additionally varies broad-sense heritability H2 in {0.2, 0.5, 0.8} for the experiments that use the phenotypic or Bayesian predictor (the perfect predictor is insensitive to H2).",
+  "constraints_and_assumptions": [
+    "Founder genotypes: 369 real maize inbred lines; large genome-wide SNP panel; NAM-based recombination map treated as ground truth.",
+    "200 individuals sampled from the 369 and split into two heterotic pools (A, B) by the framework's heterotic-separation algorithm.",
+    "Ground-truth additive and dominance effects are assumed (given as input effect architectures), enabling true-GEBV evaluation.",
+    "Transparent simulator: same ~1,000 loci generate phenotype and are used for prediction/selection.",
+    "Opaque simulator: phenotype generated from ~10,000 loci while only ~1,000 markers are used for prediction/selection (rest hidden).",
+    "Bayesian predictor uses the BayesA model (R package BGLR).",
+    "Each RRS cycle evaluates the top 100 hybrid offspring (population C); T = 6 cycles.",
+    "Each setting replicated 100 times.",
+    "Broad-sense heritability H2 in {0.2, 0.5, 0.8} used for the phenotypic/Bayesian sensitivity analysis; perfect predictor unaffected by H2."
+  ],
+  "expected_output": "A recommended decision-making combination (predictor x mating x GCA/SCA) maximising the genetic gain of the hybrid progeny; a statement of how the recommendation and the magnitude of the differences change between the transparent and opaque simulators (including the magnitude and direction of any discrepancy between the two regimes); and a statement of how robust the recommendation is to broad-sense heritability (H2 = 0.2/0.5/0.8)."
+}

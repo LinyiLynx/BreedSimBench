@@ -1,0 +1,147 @@
+IMPORTANT DISCUSSION — verbatim author reasoning (reviewer-only)
+================================================================
+Case: MoBPS_Hassanpour2024_resource_allocation
+Paper: Hassanpour A., Geibel J., Simianer H., Pook T. (2025). "Optimization of
+breeding program design through stochastic simulation with evolutionary
+algorithms." G3 15(2):jkae248. DOI: 10.1093/g3journal/jkae248 (CC BY).
+
+>> This file contains the authors' conclusions, trade-off reasoning, and
+>> recommendation. It is NOT part of the model_input package. All quotes are
+>> verbatim from the paper (Results and Discussion). Each block has a short 中文
+>> note for the reviewer; the quotes themselves are the authoritative record.
+
+----------------------------------------------------------------
+A. The identified optimum and its match to the reference (Results)
+----------------------------------------------------------------
+VERBATIM (Results): "Application of our evolutionary framework to the optimization
+problem formulated in scenario 1 suggests a final optimum of 2,368 test daughters
+and 175 test bulls, of which 19 test bulls are selected (x1 = 2,368, x2 = 175,
+x3 = 19) with an expected outcome for the target function of 107.041, with a
+genetic gain of 9.07 genetic standard deviations (Fig. 4a) and increase of the
+inbreeding level of 0.0426 (Fig. 4b) after 10 generations based on the averages of
+100 replicates of this scenario."
+
+VERBATIM (Results): "even after seven iterations a value of 107.038 for the target
+function based on kernel regression was obtained (Fig. 4), despite kernel
+regression by design being downward biased in the optimum."
+
+中文注: 场景1的最优资源配置 = 2,368 头测定女儿 (x1)、175 头测定公牛 (x2)、其中选 19 头
+作为父本 (x3);目标函数 m = 107.041,遗传进展 g = 9.07 个加性遗传标准差,近交上升
+f = 0.0426(10 个世代、100 次重复的均值)。关键效率结论:仅 7 次迭代目标函数就达到
+107.038,而参照(上一篇 kernel regression)需要 >100,000 次模拟。
+
+----------------------------------------------------------------
+B. Robustness — same optimum even when excluded from the search (Scenario 2)
+----------------------------------------------------------------
+VERBATIM (Results): "In scenario 2, we obtain an optimum very similar to those in
+scenario 1, with values x1 = 2,374, x2 = 167, and x3 = 19 after 40 iterations.
+Even though the suggested optima in the first couple of iterations are performing
+slightly worse, the value for the target function is on par with the optima
+suggested in scenario 1 after seven iterations."
+
+VERBATIM (Discussion — Evaluating performance): "models also provide robustness,
+as shown in scenarios 1, 2, and 3a with independent runs obtaining very similar
+final optima. Note here that the obtained optimum across the iterations of the EA
+can gradually change with decreasing bandwidth as the algorithm approaches a stable
+solution. Therefore, the suggested 'optimum' will most likely not be the exact
+optimum but at least be very close to it and the suggested optimum in scenario 1
+exactly matches the optimum from Hassanpour et al. (2023) should therefore mostly
+be seen as a coincidence."
+
+中文注: 场景2故意把已知最优点排除在初始搜索空间外,EA 仍收敛到几乎相同的最优
+(2,374/167/19),约 7 次迭代目标函数即与场景1持平。作者强调:所得"最优"是"非常接近"
+真最优、而非精确最优;场景1与上一篇结果完全一致部分是巧合(随机评估导致 run 间差异)。
+
+----------------------------------------------------------------
+C. Class variable (improved phenotyping): worth it only if cheap (Scenario 3)
+----------------------------------------------------------------
+VERBATIM (Results): "In scenario 3a, the optimum obtained is similar to those in
+scenarios 1 and 2, with the binary variable not being active (x = (2,365, 179, 20,
+0)). ... In contrast, the binary is active in scenario 3b which allows for a higher
+overall value of the target function of 107.200 that represents a statistically
+significant improvement based on a t-test (Student 1908) (P < 0.00663). Due to the
+higher overall housing costs, the number of cows and bulls is slightly decreased
+with a finally suggested optimum of x = (2361, 175, 20, 1)."
+
+VERBATIM (Discussion — Class variables): "despite this increased difficulty due to
+the wider search space created by less favorable parameter settings, the algorithm
+demonstrated robust performance and effectively converged to the same optimal
+solution as without the binary variable being active. However, the use of class
+variables should be approached with caution. These problems can be computationally
+intensive not only due to their combinatorial nature ..."
+
+中文注: 二元变量 x4 = 是否采用"改良表型"(把 h2 从 0.30 提升到 0.32,但每头母牛增加成本)。
+3a(每头 +1,000€):不值得 -> x4 = 0,最优 (2,365,179,20,0)。
+3b(每头 +10€):值得 -> x4 = 1,目标函数升至 107.200,t 检验显著 (P<0.00663),最优
+(2,361,175,20,1)。即"改良表型"只有在成本很低时才划算。类变量会增加搜索难度/计算量,需谨慎。
+
+----------------------------------------------------------------
+D. Why this framework (vs the previous kernel-regression-only method)
+----------------------------------------------------------------
+VERBATIM (Discussion — Evaluating performance): "The here-developed framework
+represents a much-enhanced version of the kernel regression pipeline suggested in
+Hassanpour et al. (2023). The iterative nature of the EA, where each iteration
+produces more data (simulations) for kernel regression allows for more reliable and
+efficient identification of suitable parameter settings for a breeding scheme, with
+the kernel regression still used as a core element to cope with the challenges of
+optimization problems that involve stochastic noise in the evaluation of the target
+function ..."
+
+VERBATIM (Discussion — Class variables): "One of the limitations faced in this
+investigation and our previous work (Hassanpour et al. 2023) is the lack of support
+for class variables. Our EA strategy helps addressing the computational intensity
+associated with continuous optimization problems involving class variables."
+
+中文注: 该框架是上一篇"纯 kernel regression"方法的增强版:EA 的迭代不断产出新模拟供
+kernel regression 使用,更可靠高效,并用 kernel regression 平滑随机模拟的噪声。相较
+Bayesian optimization 与前作,本方法的关键优势是能处理"类变量"(离散/二元决策)。
+
+----------------------------------------------------------------
+E. Practical caveats: objective definition, human assessment, multiple runs
+----------------------------------------------------------------
+VERBATIM (Discussion — Practical considerations): "the definition of a suitable
+target function is of major importance, as from practical experience defining such
+an objective function is practically not easy to put all inputs and outcomes of the
+breeding program in a general equation. Here, visual manual human assessment can
+also help to check if the suggested optimum from the EA is not only in the defined
+search space but also in the realm of solutions a breeder would grant
+reasonable/doable. For practical breeding, it would also be conceivable to run the
+EA framework multiple times, potentially with different target functions ... By
+this, the abstract concept of a target function can be replaced with a practical
+choice between which combination of genetic gain/inbreeding is the most desirable."
+
+VERBATIM (Discussion — Practical considerations): "there might be variation in
+individual parameter settings across iterations. This has practical implications in
+real-world scenarios, and it enables breeders to potentially allocate resources
+differently or achieve the same outcome through alternative scenarios, which might
+be logistically more feasible."
+
+中文注: 实务提醒 —— (1) 目标函数很难把育种的所有投入/产出装进一个公式,建议人工/可视化
+检查 EA 给出的最优是否"现实可行";(2) 可用不同目标函数多次运行 EA,再由育种家挑选最偏好
+的 增益/近交 组合;(3) 即使目标函数稳定,个体参数 (x1/x2/x3) 在不同迭代间也可能不同,给
+育种家提供"性能相近但更易落地"的替代配置。
+
+----------------------------------------------------------------
+F. Termination criteria (Discussion)
+----------------------------------------------------------------
+VERBATIM: "we strongly recommend also relying on manual human assessment, at least
+in support ... To define general termination criteria, we propose to assess the
+optima from all previous iterations using a kernel regression of all simulations.
+If users observe no substantial changes or improvements over successive iterations
+in both parameter settings and the objective function's value but also the
+computational cost arising from the algorithm, they may consider stopping the
+optimization process earlier."
+
+中文注: 终止准则 —— 建议结合人工判断;用所有历史模拟做 kernel regression 评估各迭代最优,
+若参数与目标函数在若干迭代内无实质改进(并权衡计算成本)即可提前停止。
+
+================================================================
+REVIEWER ONE-LINE SUMMARY (answer):
+Optimum dairy allocation ~ x1=2,368 test daughters, x2=175 test bulls, x3=19
+selected sires (objective 107.041; gain 9.07 sigma_a; inbreeding 0.0426), reached
+by the EA in ~7 iterations vs >100,000 simulations for the reference grid; the EA
+recovers this even when it is excluded from the search (Scenario 2), and improved
+phenotyping (x4=1) is worthwhile only when cheap (Scenario 3b, not 3a).
+推荐: 用 EA+kernel regression+Snakemake 框架;乳牛最优配置约 2,368/175/19;仅在
+表型改良成本很低时才启用 x4=1。
+================================================================

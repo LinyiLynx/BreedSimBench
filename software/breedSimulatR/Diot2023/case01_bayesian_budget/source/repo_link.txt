@@ -1,0 +1,30 @@
+CODE / DATA AVAILABILITY — Diot & Iwata (2023), Front. Plant Sci. 13:1050198
+
+Study code (Bayesian optimisation + breeding simulation for this paper):
+  https://github.com/ut-biomet/bayesianOptimizationForBreeding
+  - Full R scripts reproducing the analyses in the paper.
+  - Exact package/version manifest: renv.lock
+    (https://github.com/ut-biomet/bayesianOptimizationForBreeding/renv.lock)
+
+Simulation engine (the R package the algorithm is integrated into):
+  breedSimulatR (Diot & Iwata 2020)
+  https://github.com/ut-biomet/breedSimulatR
+  (CRAN-style R package for stochastic breeding simulation)
+
+Optimisation library:
+  mlrMBO (Bischl et al. 2017) — model-based / Bayesian optimisation in R
+  https://github.com/mlr-org/mlrMBO   (CRAN: mlrMBO)
+
+Genomic-prediction:
+  glmnet (Friedman et al. 2010) ridge regression — CRAN: glmnet
+
+Initial-population source data:
+  Soybean mini-core collection whole-genome sequences, National Agricultural Research
+  Organisation (NARO), Japan (Kaga et al. 2012; Kajiya-Kanegae et al. 2021). Not redistributed
+  here; a 3000-SNP subset was used in the simulations.
+
+Environment: R 4.0.2.
+
+NOTE (archival status): the author repo was NOT mirrored into this case folder (network fetch not
+performed during Stage B). The URLs above are the authoritative source. If raw scripts are needed for
+reproduction, clone the GitHub repo above and restore packages with renv::restore() using renv.lock.

@@ -1,0 +1,21 @@
+{
+  "schema_version": "ai4b.atomic_case_manifest.v1",
+  "case_id": "AlphaSimR_Nannuru2025.case01_scheme_without_speed_example",
+  "publication_id": "AlphaSimR_Nannuru2025",
+  "atomic_case_number": 1,
+  "atomic_question_slug": "scheme_without_speed_example",
+  "grade": "B",
+  "grade_reason": "Reusable low-level components exist for coalescent founders, correlated traits, GBLUP, cumulative training and Smith-Hazel selection, but the production path has no ontology/value route for this whole-scheme decision, no qualified multi-stage wheat runtime profile for PHENO/GSF8/GSF2F8 with PYT/AYT feedback, and the package lacks the exact EXAMPLE demographic, genome and covariance inputs needed for faithful execution. These are generic compiler/profile/input gaps, not a case-specific route or a new biological architecture.",
+  "engine_group": "AlphaSimR",
+  "simulation_engine": "AlphaSimR",
+  "source_kind": "peer-reviewed publication",
+  "source_url": "https://doi.org/10.1007/s11032-024-01527-z",
+  "doi": "10.1007/s11032-024-01527-z",
+  "model_input_answer_withheld": true,
+  "candidate_count": 3,
+  "structured_decision_domain": false,
+  "evaluation_scenario_count": 1,
+  "input_image_count": 3,
+  "literature_answer_status": "QUALITATIVE_CONCLUSION",
+  "literature_scenario_statuses": []
+}

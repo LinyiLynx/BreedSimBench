@@ -1,0 +1,84 @@
+BACKGROUND AND SIMULATION CONTEXT (for AI4B)
+
+Why this decision matters
+--------------------------
+Genomic selection depends on estimating SNP effects in a reference (training) population and
+transferring them to a genotyped-only validation population. The value of a mating design is
+usually judged by inbreeding control or genetic gain, but the mating design also reshapes the
+family structure and the distribution of relationships in the population from which the
+reference and validation animals are sampled. Because genomic-prediction accuracy is partly
+driven by the relatedness between reference and validation individuals and by the linkage
+structure of the population, the mating design can, in principle, change prediction accuracy
+itself. This case asks AI4B to determine which mating design gives the most accurate and least
+biased genomic predictions, and whether that answer is stable across genetic architectures.
+
+Simulation engine
+------------------
+Population and genome are simulated with QMSim (Sargolzaei & Schenkel 2009), a forward-in-time
+stochastic simulator. Marker effects are subsequently estimated outside QMSim with whole-genome
+regression: a Bayesian whole-genome regression (BayesB-type model) and ridge-regression BLUP
+(RR-BLUP) are used to obtain marker effects, from which GEBV are computed for the validation
+animals. Random-number generation uses a Mersenne-Twister generator.
+
+Genome and trait
+----------------
+- One chromosome, 100 cM long.
+- Marker (SNP) panel densities compared: 350, 650, 950 markers on the chromosome.
+- Number of QTL controlling the trait compared: 50, 150, 200.
+- QTL allelic effects sampled from a gamma distribution with shape parameter 0.4.
+- Marker and QTL positions distributed at random along the chromosome.
+- Recurrent mutation rate 2.5e-5 per locus per generation (applied to markers and QTL).
+- Trait phenotypic variance fixed at 1.0; heritabilities compared: 0.05, 0.30, 0.60.
+
+Population history (how the data are generated)
+-----------------------------------------------
+1. Historical population: 1000 unrelated founders (500 males + 500 females) are simulated and
+   random-mated for many generations to reach mutation-drift and linkage-disequilibrium
+   equilibrium.
+2. Expansion then decline: the historical population is expanded to 10,000 individuals and then
+   allowed to decline back to 4,000 individuals; this expansion-contraction generates linkage
+   disequilibrium between markers and QTL.
+3. Recent population: 500 males and 3,500 females chosen at random from the last historical
+   generation are mated for ten further generations (litters produced per dam; the number of
+   breeding females increases across these generations), then 500 males and 3,500 females are
+   mated to produce ten generations that form the new (recent) population used for prediction.
+4. Reference vs validation split: within the recent population, individuals from the third
+   through the ninth generation form the reference (training) set (genotypes + phenotypes), and
+   all individuals of the tenth generation form the validation set (genotypes only).
+
+Mating designs to compare (the decision variable)
+--------------------------------------------------
+The five mating designs are imposed when producing the recent generations:
+  - random
+  - positive assortative (like mated with like)
+  - negative assortative (like mated with unlike)
+  - minimized inbreeding  (mate allocation minimising progeny relationship/inbreeding)
+  - maximized inbreeding  (mate allocation maximising progeny relationship/inbreeding)
+For the minimized- and maximized-inbreeding designs, mate allocation is optimised by simulated
+annealing with initial temperature 0.5 and cooling factor 0.9.
+
+Experimental layout
+--------------------
+Full factorial per mating design: 3 marker densities x 3 QTL numbers x 3 heritabilities = 27
+genetic-architecture/marker settings. Five mating designs therefore give 135 design-by-
+architecture combinations. Each combination (scenario) is simulated with 20 replicates, and
+results are reported as means with standard errors across replicates.
+
+Metrics AI4B should produce
+---------------------------
+- Prediction accuracy in the reference/training population (AT): correlation between the true
+  breeding value and the GEBV, with standard error.
+- Prediction accuracy in the validation population (AV): correlation between the true breeding
+  value and the GEBV, with standard error.
+- Regression coefficient of true breeding value on GEBV (bias diagnostic; a value close to 1
+  indicates unbiased prediction), with standard error.
+These are to be reported for every mating design across all heritability, QTL-number and
+marker-density levels, so the interaction between mating design and genetic architecture can be
+characterised.
+
+Scope note
+----------
+This is a single-trait, single-chromosome simulation study of an unspecified/generic livestock
+species. The purpose is methodological: to isolate the effect of mating design on genomic-
+prediction accuracy under controlled genetic architectures, not to model a specific commercial
+breeding scheme.
