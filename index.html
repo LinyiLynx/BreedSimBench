@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BreedSimBench — Beyond the 10-Case Evaluation</title>
+<meta name="description" content="115 atomic breeding decisions from 80 publications across 31 simulation software families (2003–2026). A literature-derived, closed-book benchmark for breeding-program simulation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12291c;
+  --ink-soft:#3d5a4a;
+  --green-900:#0c3f2a;
+  --green-800:#11533a;
+  --green-700:#166446;
+  --green-500:#1e9e63;
+  --green-400:#28bd78;
+  --mint-100:#eaf6ee;
+  --mint-50:#f4fbf6;
+  --teal-700:#0e6e63;
+  --teal-100:#e2f2f0;
+  --orange-600:#d96c1e;
+  --orange-100:#fdeede;
+  --red-600:#c93b3b;
+  --red-100:#fdecec;
+  --card:#ffffff;
+  --line:#dcebe0;
+  --shadow:0 1px 2px rgba(18,41,28,.05),0 8px 28px rgba(18,41,28,.07);
+  --radius:20px;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, #dff1e4 0%, transparent 60%),
+    radial-gradient(900px 400px at -10% 30%, #e6f5ea 0%, transparent 55%),
+    linear-gradient(180deg,#f7fcf8 0%,#eef7f1 100%);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+
+/* ---------- header ---------- */
+header{padding:44px 0 26px}
+.head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:7px 14px;border-radius:999px;
+}
+.badge.dark{background:var(--green-800);color:#eaf7ee}
+.badge.pill{background:#fff;border:1px solid var(--line);color:var(--green-700)}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green-400)}
+.title-block{flex:1 1 560px;min-width:300px}
+.title-block h1{font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--green-900);margin:14px 0 8px}
+.title-block h1 em{font-style:normal;color:var(--green-500)}
+.subtitle{font-size:clamp(15px,1.6vw,18px);color:var(--ink-soft);font-style:italic;max-width:760px}
+.subtitle b{color:var(--green-800);font-style:normal}
+.head-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-top:6px}
+.head-badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.gh-btn{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--green-900);color:#fff;text-decoration:none;
+  font-weight:600;font-size:14px;padding:11px 20px;border-radius:12px;
+  box-shadow:var(--shadow);transition:transform .15s ease, background .15s ease;
+}
+.gh-btn:hover{background:var(--green-700);transform:translateY(-1px)}
+.gh-btn svg{width:18px;height:18px;fill:currentColor}
+.rule{height:3px;background:linear-gradient(90deg,var(--green-500),var(--green-400) 40%,transparent);border:none;border-radius:2px;margin-top:26px;opacity:.55}
+
+/* ---------- panels grid ---------- */
+main{padding:30px 0 10px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:24px;align-items:start}
+.grid>.panel{min-width:0}
+@media(max-width:1120px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:26px;display:flex;flex-direction:column;gap:20px;
+}
+.panel-tag{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--green-700);background:var(--mint-50);
+  border:1px solid #cfe8d6;border-radius:999px;padding:6px 14px;
+}
+.panel-tag .num{
+  display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;
+  background:var(--green-700);color:#fff;font-size:10.5px;
+}
+
+/* ---------- panel 1 ---------- */
+.big-stat{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.big-stat .num{font-family:'Space Grotesk';font-size:clamp(38px,4.5vw,52px);font-weight:700;color:var(--green-900);line-height:1}
+.big-stat .num span{color:var(--green-500)}
+.big-stat .desc{font-size:15px;font-weight:600;color:var(--ink-soft);max-width:220px;line-height:1.35}
+.share-bar{display:flex;border-radius:11px;overflow:hidden;font-size:12.5px;font-weight:700}
+.share-bar .a{flex:0 0 48%;background:var(--green-800);color:#eaf7ee;display:flex;align-items:center;padding:11px 14px}
+.share-bar .b{flex:1;background:var(--mint-100);color:var(--green-800);display:flex;align-items:center;padding:11px 14px}
+@media(max-width:560px){
+  .share-bar{flex-direction:column}
+  .share-bar .a{flex:none}
+}
+.sec-label{
+  align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--green-700);border:1px solid #cfe8d6;background:#fff;border-radius:999px;padding:4px 12px;
+}
+.engine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:1120px){.engine-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.engine-grid{grid-template-columns:repeat(2,1fr)}}
+.engine{
+  border:1px solid var(--line);border-radius:13px;padding:11px 13px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--mint-50);
+}
+.engine.hero{background:var(--green-800);border-color:var(--green-800)}
+.engine .name{font-size:13px;font-weight:700;color:var(--green-800);display:flex;align-items:center;gap:7px;min-width:0}
+.engine.hero .name{color:#fff}
+.engine .name svg{flex:none;width:15px;height:15px;stroke:currentColor;opacity:.85}
+.engine .count{text-align:right;line-height:1}
+.engine .count b{font-family:'Space Grotesk';font-size:21px;font-weight:700;color:var(--green-900)}
+.engine.hero .count b{color:#fff}
+.engine .count i{display:block;font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.08em;color:var(--green-500);text-transform:uppercase}
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:8px}
+.chip{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;
+  font-size:11px;font-weight:600;color:var(--ink-soft);padding:6px 11px;min-width:0;
+}
+.chip .n{color:#9db8a7;font-weight:700}
+.chip .d{width:5px;height:5px;border-radius:50%;background:var(--green-400);flex:none}
+.chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timeline-card{background:var(--mint-50);border:1px solid var(--line);border-radius:15px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.timeline-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.timeline-head b{font-family:'Space Grotesk';font-size:15px;color:var(--green-900)}
+.timeline-head span{font-size:11.5px;font-weight:700;color:var(--green-500);letter-spacing:.03em}
+.tl-track{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--green-800),var(--green-400))}
+.tl-track i{position:absolute;top:50%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:var(--green-800);border:2.5px solid #fff;box-shadow:0 0 0 1px var(--green-800)}
+.tl-years{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#8aa896}
+.species-row{display:flex;gap:8px;flex-wrap:wrap}
+.species-row .chip{flex:1;justify-content:center;background:#fff}
+.lang-line{font-size:12.5px;font-weight:600;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:14px}
+.lang-line b{color:var(--green-800)}
+
+/* ---------- panel 2 ---------- */
+.study-card{
+  background:var(--mint-50);border:1px solid #cfe8d6;border-radius:15px;
+  padding:16px 18px;display:flex;gap:14px;align-items:center;
+}
+.study-icon{
+  flex:none;width:46px;height:46px;border-radius:50%;
+  background:#fff;border:1.5px solid var(--green-500);
+  display:grid;place-items:center;color:var(--green-700);
+}
+.study-icon svg{width:22px;height:22px;stroke:currentColor}
+.study-meta .k{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-500)}
+.study-meta h3{font-size:19px;color:var(--green-900);margin:2px 0}
+.study-meta .s{font-size:13px;color:var(--ink-soft)}
+.study-meta .doi{font-family:var(--mono);font-size:11px;color:#7fa38e;text-decoration:none}
+.study-meta .doi:hover{color:var(--green-600);text-decoration:underline}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0}
+.funnel svg{width:42px;height:30px}
+.funnel .fk{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-800)}
+.funnel .fs{font-size:12px;color:var(--ink-soft)}
+.atomic-card{border:1.5px solid var(--green-500);border-radius:17px;overflow:hidden}
+.atomic-head{
+  background:var(--teal-700);color:#fff;font-size:11.5px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:9px 18px;
+  display:flex;align-items:center;gap:8px;
+}
+.atomic-body{padding:18px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.case-id{font-family:var(--mono);font-size:11.5px;color:var(--teal-700)}
+.case-id a{color:inherit;text-decoration:none}
+.case-id a:hover{text-decoration:underline}
+.dv .k{font-size:11px;font-weight:600;color:var(--ink-soft)}
+.dv h3{font-size:21px;color:var(--green-700);letter-spacing:.01em;margin-top:2px}
+.question{font-size:13.5px;color:var(--ink);line-height:1.55}
+.mini-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8aa896}
+.cands{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+@media(max-width:460px){.cands{grid-template-columns:repeat(2,1fr)}}
+.cand{
+  border:1.5px solid #bfe3cb;background:var(--mint-50);border-radius:11px;
+  text-align:center;padding:11px 4px;
+  font-family:'Space Grotesk';font-size:18px;font-weight:700;color:var(--green-800);
+}
+.cand small{display:block;font-family:'Inter';font-size:9.5px;font-weight:600;color:#8aa896;margin-top:2px}
+.horizon{display:flex;height:32px;border-radius:9px;overflow:hidden;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+.horizon .h1{flex:0 0 42%;background:#eef2ee;color:#77917f;display:flex;align-items:center;justify-content:center}
+.horizon .h2{flex:1;background:var(--mint-100);color:var(--green-800);display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);position:relative}
+.horizon .h2::after{content:"";position:absolute;right:0;top:-4px;bottom:-4px;width:3px;background:var(--orange-600);border-radius:2px}
+.score-note{text-align:right;font-size:10px;font-weight:700;color:var(--orange-600);letter-spacing:.03em;margin-top:3px}
+.fixed-strip{
+  background:var(--mint-50);border:1px solid var(--line);border-radius:10px;
+  padding:9px 13px;font-size:12px;font-weight:600;color:var(--ink-soft);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.fixed-strip svg{flex:none;width:15px;height:15px}
+.metric-strip{
+  background:var(--teal-100);border:1px solid #bfe0dc;border-radius:10px;padding:10px 13px;
+  display:flex;align-items:center;gap:10px;
+}
+.metric-strip .mk{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-700);white-space:nowrap}
+.metric-strip code{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--teal-700);white-space:nowrap;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.metric-strip code::-webkit-scrollbar{display:none}
+.fine{font-size:11px;color:#8aa896;font-style:italic}
+
+/* ---------- panel 3 ---------- */
+.stage{border-radius:17px;overflow:hidden;border:1.5px solid}
+.stage.visible{border-color:var(--teal-700)}
+.stage.heldout{border-color:var(--orange-600)}
+.stage-head{color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;display:flex;align-items:center;gap:9px}
+.stage.visible .stage-head{background:var(--teal-700)}
+.stage.heldout .stage-head{background:var(--orange-600)}
+.stage-head svg{width:14px;height:14px;stroke:currentColor}
+.stage-body{background:#fff;padding:15px 16px;display:flex;flex-direction:column;gap:11px}
+.dir-name{font-family:var(--mono);font-size:14.5px;font-weight:600}
+.stage.visible .dir-name{color:var(--teal-700)}
+.stage.heldout .dir-name{color:var(--orange-600)}
+.file-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.file{
+  display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;
+  background:#fff;padding:8px 11px;font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);min-width:0;
+}
+.file svg{flex:none;width:14px;height:14px;stroke:#67907a}
+.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leak{
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--red-100);border:1px solid #f3cfcf;border-radius:9px;padding:8px 13px;
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--red-600);text-transform:uppercase;
+}
+.unlock-note{font-size:11px;color:#b98a63;font-style:italic}
+.agent-flow{display:flex;flex-direction:column;align-items:center;gap:9px;padding:4px 0}
+.agent-circle{
+  width:86px;height:86px;border-radius:50%;background:var(--green-800);
+  display:grid;place-items:center;color:#fff;
+  box-shadow:0 0 0 9px #d9efe0,0 0 0 18px #ebf7ef;
+}
+.agent-circle svg{width:30px;height:30px;stroke:currentColor}
+.agent-circle b{font-size:9.5px;letter-spacing:.14em;margin-top:3px}
+.agent-inner{display:flex;flex-direction:column;align-items:center}
+.agent-desc{font-size:12px;color:var(--ink-soft);text-align:center;font-weight:500}
+.score-card{background:var(--mint-50);border:1px solid #cfe8d6;border-radius:15px;padding:17px 18px;display:flex;flex-direction:column;gap:11px}
+.score-card h3{font-size:17px;color:var(--green-800);letter-spacing:.02em}
+.score-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink)}
+.score-item svg{flex:none;width:18px;height:18px}
+.catalog-strip{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--teal-100);border:1px solid #bfe0dc;border-radius:9px;padding:8px 13px;
+}
+.catalog-strip .k{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-700)}
+.catalog-strip .v{font-family:var(--mono);font-size:10.5px;color:var(--teal-700)}
+.catalog-strip .v a{color:inherit;text-decoration:none}
+.catalog-strip .v a:hover{text-decoration:underline}
+
+/* ---------- footer band ---------- */
+.band{
+  margin:34px 0 26px;background:var(--green-900);border-radius:22px;color:#fff;
+  padding:26px 30px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+  box-shadow:var(--shadow);
+}
+.band .logo{
+  flex:none;width:56px;height:56px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;
+}
+.band .logo svg{width:26px;height:26px;stroke:#7fe0ab}
+.band-text{flex:1 1 380px;min-width:280px}
+.band-text .k{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7fe0ab}
+.band-text h2{font-size:clamp(17px,2vw,22px);margin:4px 0 6px}
+.band-text p{font-size:13px;color:#cfe8d8}
+.band-text p b{color:#fff}
+.band-tags{display:flex;gap:9px;flex-wrap:wrap}
+.band-tag{
+  display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:#eaf7ee;
+  border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;
+}
+.band-tag .d{width:6px;height:6px;border-radius:50%;background:var(--green-400)}
+.colophon{text-align:right;font-size:11px;color:#8aa896;padding-bottom:34px}
+.colophon a{color:var(--green-700)}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="head-row">
+    <div class="title-block">
+      <span class="badge dark"><span class="dot"></span>Resource · Open Benchmark</span>
+      <h1>Beyond the 10-Case Evaluation: <em>BreedSimBench</em></h1>
+      <p class="subtitle"><b>115 atomic breeding decisions</b> from <b>80 publications</b> across <b>31 simulation software families</b> (2003–2026)</p>
+    </div>
+    <div class="head-side">
+      <div class="head-badges">
+        <span class="badge pill">Curation · CC BY 4.0</span>
+        <span class="badge pill">DOI-Linked</span>
+      </div>
+      <a class="gh-btn" href="https://github.com/LinyiLynx/BreedSimBench">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+  </div>
+  <hr class="rule">
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- ============ PANEL 1 ============ -->
+    <section class="panel">
+      <span class="panel-tag"><span class="num">1</span>Cross-Simulator Coverage</span>
+
+      <div class="big-stat">
+        <div class="num">60<span> / 115</span></div>
+        <div class="desc">cases come from 30 engines beyond AlphaSimR</div>
+      </div>
+
+      <div class="share-bar" role="img" aria-label="AlphaSimR 55 cases 48 percent, other 30 engines 60 cases 52 percent">
+        <div class="a">AlphaSimR · 55 cases · 48%</div>
+        <div class="b">Other 30 engines · 60 cases · 52%</div>
+      </div>
+
+      <span class="sec-label">Multi-Case Engines</span>
+      <div class="engine-grid">
+        <div class="engine hero"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>AlphaSimR</span><span class="count"><b>55</b><i>cases</i></span></div>
+        <div class="engine"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>QMSim</span><span class="count"><b>10</b><i>cases</i></span></div>
+        <div class="engine"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>SelAction</span><span class="count"><b>7</b><i>cases</i></span></div>
+        <div class="engine"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>MoBPS</span><span class="count"><b>6</b><i>cases</i></span></div>
+        <div class="engine"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>ZPLANplus</span><span class="count"><b>5</b><i>cases</i></span></div>
+        <div class="engine"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>QuLine</span><span class="count"><b>4</b><i>cases</i></span></div>
+        <div class="engine"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>ADAM</span><span class="count"><b>2</b><i>cases</i></span></div>
+        <div class="engine"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>POPSIM</span><span class="count"><b>2</b><i>cases</i></span></div>
+        <div class="engine"><span class="name"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>QuLinePlus</span><span class="count"><b>2</b><i>cases</i></span></div>
+      </div>
+
+      <span class="sec-label">22 Single-Case Engines</span>
+      <div class="chip-grid">
+        <span class="chip"><span class="d"></span><span class="nm">AlphaSimR-MoBPS</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">APSIM-QU-GENE</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">Blib</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">breedSimulatR</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">ChromaX</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">crossword</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">CustomFramework</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">DeltaGen</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">genomicSimulation</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">GOplan</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">MATLAB-LAS</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">pSBVB</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">PyBrOpS</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">QuHybrid</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">QuMARS</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">SeqBreed</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">SimpleMating</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">SIMplyBee</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">SLiM</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">XSim</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">XSimV2</span><span class="n">1</span></span>
+        <span class="chip"><span class="d"></span><span class="nm">ZPLAN</span><span class="n">1</span></span>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <b>80 Publications · 2003–2026</b>
+          <span>24-year evidence span</span>
+        </div>
+        <div class="tl-track">
+          <i style="left:0%"></i><i style="left:35%"></i><i style="left:65%"></i><i style="left:100%"></i>
+        </div>
+        <div class="tl-years"><span>2003</span><span>2011</span><span>2018</span><span>2026</span></div>
+        <div class="species-row">
+          <span class="chip"><span class="d"></span>Crops</span>
+          <span class="chip"><span class="d"></span>Livestock</span>
+          <span class="chip"><span class="d"></span>Aquaculture</span>
+          <span class="chip"><span class="d"></span>Forestry</span>
+          <span class="chip"><span class="d"></span>Honeybee</span>
+        </div>
+      </div>
+
+      <div class="lang-line"><b>R</b> · <b>Python</b> · <b>C/C++</b> · <b>Fortran / QU-GENE</b> · <b>Julia</b> · <b>MATLAB</b> · custom frameworks</div>
+    </section>
+
+    <!-- ============ PANEL 2 ============ -->
+    <section class="panel">
+      <span class="panel-tag"><span class="num">2</span>One Case = One Decision</span>
+
+      <div class="study-card">
+        <div class="study-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 3h8l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>
+        </div>
+        <div class="study-meta">
+          <div class="k">Peer-Reviewed Study</div>
+          <h3>Coelho et al. (2024)</h3>
+          <div class="s">Sweet-corn breeding program · AlphaSimR</div>
+          <a class="doi" href="https://doi.org/10.1093/g3journal/jkae128">DOI 10.1093/g3journal/jkae128</a>
+        </div>
+      </div>
+
+      <div class="funnel">
+        <svg viewBox="0 0 42 30" fill="none">
+          <path d="M2 2h38L26 15v11l-10 4V15L2 2z" fill="#11533a"/>
+        </svg>
+        <span class="fk">Atomic Curation</span>
+        <span class="fs">separate the decision variable from invariant science</span>
+      </div>
+
+      <div class="atomic-card">
+        <div class="atomic-head">Atomic Case · Model Input</div>
+        <div class="atomic-body">
+          <div class="case-id"><a href="https://github.com/LinyiLynx/BreedSimBench/tree/main/software/AlphaSimR/Coelho2024/case01_conv_parent_replacement_rate">AlphaSimR.Coelho2024.case01</a></div>
+          <div class="dv">
+            <div class="k">Decision variable</div>
+            <h3>PARENTAL SUBSTITUTION RATE</h3>
+          </div>
+          <p class="question">Which replacement rate maximizes the mean additive breeding value of all 50 post-update public parents at the scored year-20 update?</p>
+
+          <span class="mini-label">Candidates</span>
+          <div class="cands">
+            <div class="cand">25%<small>13 new · 37 kept</small></div>
+            <div class="cand">50%<small>25 new · 25 kept</small></div>
+            <div class="cand">75%<small>37 new · 13 kept</small></div>
+            <div class="cand">100%<small>50 new · 0 kept</small></div>
+          </div>
+
+          <div>
+            <span class="mini-label">Shared Horizon</span>
+            <div class="horizon" style="margin-top:6px">
+              <div class="h1">15-y pipeline fill</div>
+              <div class="h2">20 scored annual updates</div>
+            </div>
+            <div class="score-note">score here ⤴</div>
+          </div>
+
+          <span class="mini-label">Fixed Science</span>
+          <div class="fixed-strip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1e9e63" stroke-width="2.2"><circle cx="12" cy="12" r="10" fill="#1e9e63" stroke="none"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff"/></svg>
+            50 public parents · same biology + operations · 1 evaluation scenario
+          </div>
+
+          <div class="metric-strip">
+            <span class="mk">Primary Metric</span>
+            <code>parent_pool_mean_after_20_years</code>
+          </div>
+
+          <p class="fine">Candidates differ only on this decision variable; all other assumptions are held constant.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PANEL 3 ============ -->
+    <section class="panel">
+      <span class="panel-tag"><span class="num">3</span>Closed-Book Evaluation</span>
+
+      <div class="stage visible">
+        <div class="stage-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Model Input · Visible
+        </div>
+        <div class="stage-body">
+          <div class="dir-name">model_input/</div>
+          <div class="file-grid">
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 3h8l4 4v14H7V3z"/><path d="M15 3v4h4"/></svg><span>prompt.txt</span></div>
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 3h8l4 4v14H7V3z"/><path d="M15 3v4h4"/></svg><span>context.txt</span></div>
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg><span>breeding figure(s)</span></div>
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg><span>optimization_task.json</span></div>
+          </div>
+          <div class="leak"><span>No Answer Leakage</span><span>no winner · no ranking · no published outcome</span></div>
+        </div>
+      </div>
+
+      <div class="agent-flow">
+        <div class="agent-circle">
+          <div class="agent-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>
+            <b>AGENT</b>
+          </div>
+        </div>
+        <div class="agent-desc">reconstructs the mechanism · tests candidates · returns a ranking</div>
+      </div>
+
+      <div class="stage heldout">
+        <div class="stage-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 5h16v4H4zM4 11h16v4H4zM4 17h16v4H4z" opacity=".01"/><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M4 14h16"/></svg>
+          Reference · Held Out
+        </div>
+        <div class="stage-body">
+          <div class="dir-name">literature_reference/</div>
+          <div class="file-grid">
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg><span>candidate_results.csv</span></div>
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 3h8l4 4v14H7V3z"/><path d="M15 3v4h4"/></svg><span>reference_summary.md</span></div>
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 3h8l4 4v14H7V3z"/><path d="M15 3v4h4"/></svg><span>result_sources.md</span></div>
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 3h8l4 4v14H7V3z"/><path d="M15 3v4h4"/></svg><span>important_discussion.txt</span></div>
+          </div>
+          <div class="unlock-note">Unlocked only after inference. It is the score layer, not model context.</div>
+        </div>
+      </div>
+
+      <div class="score-card">
+        <h3>REPRODUCIBLE SCORE</h3>
+        <div class="score-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1e9e63"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+          Winner / ranking agreement
+        </div>
+        <div class="score-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1e9e63"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+          Scenario-level consistency
+        </div>
+        <div class="score-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1e9e63"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+          Provenance-aware interpretation
+        </div>
+        <div class="catalog-strip">
+          <span class="k">Machine-Readable Catalogs</span>
+          <span class="v">
+            <a href="https://github.com/LinyiLynx/BreedSimBench/blob/main/catalog/cases.csv">cases.csv</a> ·
+            <a href="https://github.com/LinyiLynx/BreedSimBench/blob/main/catalog/studies.csv">studies.csv</a> ·
+            <a href="https://github.com/LinyiLynx/BreedSimBench/blob/main/catalog/software.csv">software.csv</a> ·
+            <a href="https://github.com/LinyiLynx/BreedSimBench/blob/main/catalog/summary.json">summary.json</a>
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ FOOTER BAND ============ -->
+  <div class="band">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#7fe0ab" stroke="none"/></svg>
+    </div>
+    <div class="band-text">
+      <div class="k">What makes BreedSimBench unique?</div>
+      <h2>It benchmarks scientific reconstruction — not access to the paper.</h2>
+      <p>Real literature → one-decision cases → leakage-safe inference → <b>open, source-linked answer keys</b>.</p>
+    </div>
+    <div class="band-tags">
+      <span class="band-tag"><span class="d"></span>Literature-Derived</span>
+      <span class="band-tag"><span class="d"></span>Atomic Cases</span>
+      <span class="band-tag"><span class="d"></span>Closed-Book</span>
+      <span class="band-tag"><span class="d"></span>Cross-Engine</span>
+      <span class="band-tag"><span class="d"></span>Provenance</span>
+    </div>
+  </div>
+
+  <p class="colophon wrap">Source: <a href="https://github.com/LinyiLynx/BreedSimBench">BreedSimBench catalog snapshot</a> · 2026-08-18 · Curated prompts and catalogs under CC BY 4.0; original papers remain under their publishers' licenses.</p>
+</main>
+
+</body>
+</html>
